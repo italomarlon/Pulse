@@ -135,7 +135,7 @@ pub unsafe extern "C" fn halljoy_tab_strip_draw_v1(
         if rect.width() == 0 || rect.height() == 0 {
             continue;
         }
-        border(dc, rect);
+        // Vice City: no box per tab; only the selected pill stands out.
         let distance = (index as f32 - position).abs();
         unsafe {
             SetTextColor(dc, blend(frame.muted, frame.text, 1.0 - distance));

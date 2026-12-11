@@ -1691,7 +1691,7 @@ static void Ksp_DrawToggleRow(HWND parent, HDC hdc, Gdiplus::Graphics& g, const 
     auto lerpByte = [](BYTE a, BYTE b, float v) -> BYTE {
         return (BYTE)std::clamp((int)std::lround((float)a + ((float)b - (float)a) * v), 0, 255);
     };
-    COLORREF off = RGB(70, 70, 70);
+    COLORREF off = RGB(58, 47, 82);
     COLORREF on = enabled ? UiTheme::Color_Accent() : UiTheme::Color_Border();
     COLORREF track = RGB(
         lerpByte(GetRValue(off), GetRValue(on), t),
@@ -1706,7 +1706,7 @@ static void Ksp_DrawToggleRow(HWND parent, HDC hdc, Gdiplus::Graphics& g, const 
     int x1 = sw.right - S(parent, 2) - thumbD;
     int tx = x0 + (int)std::lround((double)(x1 - x0) * (double)t);
 
-    Gdiplus::SolidBrush br(enabled ? Gdiplus::Color(255, 240, 240, 240) : Gdiplus::Color(255, 135, 135, 135));
+    Gdiplus::SolidBrush br(enabled ? Gdiplus::Color(255, 237, 233, 246) : Gdiplus::Color(255, 150, 140, 170));
     g.FillEllipse(&br, (Gdiplus::REAL)tx, (Gdiplus::REAL)(sw.top + S(parent, 2)), (Gdiplus::REAL)thumbD, (Gdiplus::REAL)thumbD);
 
     RECT trc{ sw.right + S(parent, 10), rc.top, rc.right, rc.bottom };

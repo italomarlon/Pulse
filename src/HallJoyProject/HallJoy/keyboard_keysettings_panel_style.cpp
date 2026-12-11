@@ -192,7 +192,7 @@ static void DrawToggleOwnerDraw_Impl(const DRAWITEMSTRUCT* dis, const wchar_t* l
     float rr = sh * 0.5f;
 
     Color onC = disabled ? Gp(UiTheme::Color_Border()) : Gp(UiTheme::Color_Accent());
-    Color offC = Gp(RGB(70, 70, 70));
+    Color offC = Gp(RGB(58, 47, 82));
     Color trackC = LerpColor(offC, onC, t);
 
     FillRound(g, track, rr, trackC);
@@ -203,7 +203,7 @@ static void DrawToggleOwnerDraw_Impl(const DRAWITEMSTRUCT* dis, const wchar_t* l
     float thumbX = thumbX0 + (thumbX1 - thumbX0) * t;
 
     RectF thumb(thumbX, track.Y + 2.0f, thumbD, thumbD);
-    SolidBrush brThumb(disabled ? Gp(UiTheme::Color_TextMuted()) : Gp(RGB(240, 240, 240)));
+    SolidBrush brThumb(disabled ? Gp(UiTheme::Color_TextMuted()) : Gp(RGB(237, 233, 246)));
     g.FillEllipse(&brThumb, thumb);
 
     // REMOVED: focus accent outline
@@ -423,7 +423,7 @@ static void DrawComboListItem_Impl(const DRAWITEMSTRUCT* dis)
     bool disabled = (dis->itemState & ODS_DISABLED) != 0;
 
     Color fill = selected ? Gp(UiTheme::Color_Accent()) : Gp(UiTheme::Color_ControlBg());
-    Color textC = selected ? Gp(RGB(12, 12, 12)) : (disabled ? Gp(UiTheme::Color_TextMuted()) : Gp(UiTheme::Color_Text()));
+    Color textC = selected ? Gp(RGB(11, 8, 18)) : (disabled ? Gp(UiTheme::Color_TextMuted()) : Gp(UiTheme::Color_Text()));
 
     SolidBrush br(fill);
     g.FillRectangle(&br, r);

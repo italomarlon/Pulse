@@ -725,14 +725,14 @@ static void DrawSupportQr(Gdiplus::Graphics& g, HWND hWnd, const RECT& tile)
 {
     // Warm rose paper and burgundy ink match the card. Keep the required
     // quiet zone, without an extra decorative frame or padding.
-    CustomPage_DrawRoundRect(g, tile, (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(250, 229, 186) : RGB(210, 215, 224)) : RGB(239, 209, 216), (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(250, 229, 186) : RGB(210, 215, 224)) : RGB(239, 209, 216), (float)S(hWnd, 5));
+    CustomPage_DrawRoundRect(g, tile, (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(250, 229, 186) : RGB(221, 215, 235)) : RGB(239, 209, 216), (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(250, 229, 186) : RGB(221, 215, 235)) : RGB(239, 209, 216), (float)S(hWnd, 5));
     constexpr int kModules = 29, kQuiet = 4;
     // Snap every boundary to a pixel instead of rounding the module size down:
     // the code fills its tile at every DPI, with no blur or gaps between cells.
     constexpr int total = kModules + kQuiet * 2;
     const int size = static_cast<int>(tile.right - tile.left);
     const auto edge = [size](int module) { return MulDiv(module, size, total); };
-    Gdiplus::SolidBrush ink((FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? Gdiplus::Color(255, 62, 42, 12) : Gdiplus::Color(255, 38, 43, 52)) : Gdiplus::Color(255, 73, 31, 43));
+    Gdiplus::SolidBrush ink((FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? Gdiplus::Color(255, 62, 42, 12) : Gdiplus::Color(255, 30, 23, 44)) : Gdiplus::Color(255, 73, 31, 43));
     const auto smoothing = g.GetSmoothingMode();
     g.SetSmoothingMode(Gdiplus::SmoothingModeNone);
     for (int y = 0; y < kModules; ++y)
@@ -824,7 +824,7 @@ static LRESULT CALLBACK SupportBannerProc(HWND hWnd, UINT msg, WPARAM wParam, LP
         CustomPage_DrawRoundRect(g, rc, (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(53, 42, 24) : RGB(35, 38, 44)) : RGB(51, 30, 35), (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(140, 102, 40) : RGB(100, 110, 125)) : RGB(118, 61, 72),
             (float)S(hWnd, 8));
         RECT accent{S(hWnd, 1), S(hWnd, 13), S(hWnd, 4), rc.bottom - S(hWnd, 13)};
-        CustomPage_DrawRoundRect(g, accent, (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(239, 179, 70) : RGB(155, 166, 185)) : RGB(214, 103, 122), (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(239, 179, 70) : RGB(155, 166, 185)) : RGB(214, 103, 122), 1.0f);
+        CustomPage_DrawRoundRect(g, accent, (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(239, 179, 70) : RGB(163, 155, 181)) : RGB(214, 103, 122), (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(239, 179, 70) : RGB(163, 155, 181)) : RGB(214, 103, 122), 1.0f);
         CustomPage_DrawText(hdc, FrozenSupportVisible() ? FrozenSupportTitle() : UnsupportedVisible() ? UnsupportedTitle() : std::wstring(UiText(L"No supported analogue keyboard detected")), layout.title,
             (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(255, 205, 112) : RGB(210, 218, 230)) : RGB(245, 164, 182), DT_LEFT | DT_TOP | DT_SINGLELINE | DT_END_ELLIPSIS);
 
@@ -850,7 +850,7 @@ static LRESULT CALLBACK SupportBannerProc(HWND hWnd, UINT msg, WPARAM wParam, LP
             const bool hot = g_supportBannerHot == SupportBannerAction::Dismiss;
             CustomPage_DrawRoundRect(g, layout.close, hot ? RGB(68,55,38) : RGB(53,42,24),
                 hot ? UiTheme::Color_TextMuted() : RGB(140,102,40), static_cast<float>(S(hWnd,5)));
-            Gdiplus::Pen pen(Gdiplus::Color(255,235,235,235), static_cast<float>(S(hWnd,2)));
+            Gdiplus::Pen pen(Gdiplus::Color(255, 237, 233, 246), static_cast<float>(S(hWnd,2)));
             const int inset = S(hWnd,9);
             const int left=static_cast<int>(layout.close.left)+inset, right=static_cast<int>(layout.close.right)-inset;
             const int top=static_cast<int>(layout.close.top)+inset, bottom=static_cast<int>(layout.close.bottom)-inset;
@@ -1348,7 +1348,7 @@ static LRESULT CALLBACK PausePreviewProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM 
         HGDIOBJ old = SelectObject(dc, bitmap);
         {
             Gdiplus::Graphics g(dc); g.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
-            g.Clear(Gdiplus::Color(255, 26, 26, 26));
+            g.Clear(Gdiplus::Color(255, 21, 16, 31));
             const double phase = (GetTickCount64() - state->epoch) % 2400 / 2400.0;
             const double pulse = state->timer ? (1.0 - std::cos(phase * 6.283185307179586)) * 0.5 : 0.0;
             const COLORREF accent = RGB(222, 167, 82);

@@ -367,7 +367,7 @@ void CustomPageSurface_DrawScrollbar(HWND hWnd, HDC hdc, const CustomPageSurface
     g.SetSmoothingMode(SmoothingModeAntiAlias);
     g.SetPixelOffsetMode(PixelOffsetModeHighQuality);
     float rr = (float)(tr.right - tr.left) * 0.5f;
-    CpDrawRoundRect(g, tr, RGB(44, 44, 48), RGB(44, 44, 48), rr, 180);
+    CpDrawRoundRect(g, tr, RGB(34, 27, 48), RGB(34, 27, 48), rr, 180);
     CpDrawRoundRect(g, th, UiTheme::Color_Accent(), UiTheme::Color_Accent(), rr, dragging ? 240 : 205);
 }
 
@@ -919,7 +919,7 @@ bool CustomPageSurface_TestRetainedCache()
             CustomPageSurface surface;
             surface.contentHeight = contentHeight;
             surface.scrollY = oldScroll;
-            Scene scene{0, RGB(97, 152, 213)};
+            Scene scene{0, RGB(139, 92, 246)};
             const auto start = CustomPageSurface_QpcNow();
             for (int i = 0; i < frames; ++i)
             {

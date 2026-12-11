@@ -134,7 +134,7 @@ struct State {
         const int zero=axis?(left+right)/2:left;
         const int tip=axis?zero+int(std::lround(value*(right-left)/2.)):left+int(std::lround(value*(right-left)));
         RECT bar{left,barTop,right,barBottom};fill(bar,RGB(39,49,65));
-        if(edges.known && tip!=zero)fill(RECT{std::min(zero,tip),barTop,std::max(zero,tip),barBottom},value<0?RGB(77,154,255):RGB(47,205,173));
+        if(edges.known && tip!=zero)fill(RECT{std::min(zero,tip),barTop,std::max(zero,tip),barBottom},value<0?RGB(139, 92, 246):RGB(47,205,173));
         for(int i=0;i<=10;++i){
             const int x=left+(right-left)*i/10;
             fill(RECT{x,barTop,x+unit(i==5 && axis?2:1),barBottom},i==5 && axis?RGB(194,207,228):RGB(64,79,99));

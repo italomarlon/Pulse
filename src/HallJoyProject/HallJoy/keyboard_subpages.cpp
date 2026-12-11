@@ -983,9 +983,9 @@ static void OverlayPage_DrawButton(const DRAWITEMSTRUCT* dis)
 
     COLORREF bg = UiTheme::Color_ControlBg();
     if (pressed)
-        bg = RGB(42, 42, 44);
+        bg = RGB(34, 27, 48);
     else if (hot && !disabled)
-        bg = RGB(40, 40, 42);
+        bg = RGB(34, 27, 48);
 
     HBRUSH br = CreateSolidBrush(bg);
     FillRect(hdc, &rc, br);
@@ -1488,7 +1488,7 @@ static void OverlayPage_DrawScrollbar(HWND hWnd, HDC hdc, InputOverlayPageState*
     Gdiplus::RectF track((float)tr.left, (float)tr.top, (float)(tr.right - tr.left), (float)(tr.bottom - tr.top));
     Gdiplus::GraphicsPath trackPath;
     AddRoundRectPath(trackPath, track, track.Width * 0.5f);
-    Gdiplus::SolidBrush trackBrush(Gp(RGB(44, 44, 48), 180));
+    Gdiplus::SolidBrush trackBrush(Gp(RGB(34, 27, 48), 180));
     g.FillPath(&trackBrush, &trackPath);
 
     Gdiplus::RectF thumb((float)th.left, (float)th.top, (float)(th.right - th.left), (float)(th.bottom - th.top));
@@ -4911,7 +4911,7 @@ static INT_PTR CALLBACK Layout_SaveDialogProc(HWND dialog, UINT msg, WPARAM wPar
         wchar_t label[64]{}; GetWindowTextW(item->hwndItem, label, 64);
         if (item->CtlID == IDYES) {
             CustomPage_DrawRoundRect(g, item->rcItem,
-                (item->itemState & ODS_SELECTED) ? RGB(32, 68, 94) : RGB(40, 86, 117),
+                (item->itemState & ODS_SELECTED) ? RGB(46, 28, 80) : RGB(59, 35, 99),
                 UiTheme::Color_Accent(), 5.0f);
             CustomPage_DrawText(item->hDC, label, item->rcItem, UiTheme::Color_Text(), DT_CENTER | DT_VCENTER | DT_SINGLELINE);
         } else CustomPage_DrawButton(g, item->hDC, item->rcItem, label,
@@ -5202,9 +5202,9 @@ static void Layout_DrawFlatButton(const DRAWITEMSTRUCT* dis)
 
     COLORREF bg = UiTheme::Color_ControlBg();
     if (pressed)
-        bg = RGB(42, 42, 44);
+        bg = RGB(34, 27, 48);
     else if (hot)
-        bg = RGB(40, 40, 42);
+        bg = RGB(34, 27, 48);
 
     HBRUSH br = CreateSolidBrush(bg);
     FillRect(hdc, &rc, br);
@@ -5306,7 +5306,7 @@ static void Layout_DrawCanvas(HWND hWnd, HDC hdc, LayoutPageState* st, Bitmap* s
         }
         if (r.GetRight() + 4 < canvas.X || r.X - 4 > canvas.GetRight() ||
             r.GetBottom() + 4 < canvas.Y || r.Y - 4 > canvas.GetBottom()) continue;
-        SolidBrush fill(sel ? Gp(UiTheme::Color_Accent(), 210) : Gp(RGB(48, 48, 52), 230));
+        SolidBrush fill(sel ? Gp(UiTheme::Color_Accent(), 210) : Gp(RGB(46, 37, 64), 230));
         GraphicsPath shape;
         if (k.notchW) {
             const float nx = r.X + r.Width*k.notchW/k.w, ny = r.Y + r.Height*k.notchY/k.h;
@@ -5333,7 +5333,7 @@ static void Layout_DrawCanvas(HWND hWnd, HDC hdc, LayoutPageState* st, Bitmap* s
             }
         }
 
-        Pen keyBorder(sel ? Gp(RGB(245, 245, 245)) : Gp(UiTheme::Color_Border()), sel ? 2.0f : 1.0f);
+        Pen keyBorder(sel ? Gp(RGB(237, 233, 246)) : Gp(UiTheme::Color_Border()), sel ? 2.0f : 1.0f);
         g.DrawPath(&keyBorder, &shape);
         if (sel && r.Width >= 16 && r.Height >= 16)
         {
@@ -5352,7 +5352,7 @@ static void Layout_DrawCanvas(HWND hWnd, HDC hdc, LayoutPageState* st, Bitmap* s
             float em = std::clamp(r.Height * 0.30f, 10.0f, 24.0f);
             RectF labelRect = r;
             if (k.notchW) { const float offset = r.Width*k.notchW/k.w; labelRect.X += offset; labelRect.Width -= offset; }
-            const COLORREF color = sel ? RGB(12, 12, 12) : UiTheme::Color_Text();
+            const COLORREF color = sel ? RGB(11, 8, 18) : UiTheme::Color_Text();
             auto drawText = [&](Graphics& target, const RectF& area) {
                 FontFamily family(L"Segoe UI");
                 Font font(&family, em, FontStyleRegular, UnitPixel);
@@ -6160,7 +6160,7 @@ LRESULT CALLBACK KeyboardSubpages_LayoutPageProc(HWND hWnd, UINT msg, WPARAM wPa
             if (dis->CtlID == ID_LAYOUT_SAVE && enabled)
             {
                 CustomPage_DrawRoundRect(g, dis->rcItem,
-                    (dis->itemState & ODS_SELECTED) ? RGB(30, 65, 91) : RGB(40, 86, 117),
+                    (dis->itemState & ODS_SELECTED) ? RGB(46, 28, 80) : RGB(59, 35, 99),
                     UiTheme::Color_Accent(), 5.0f);
                 CustomPage_DrawText(dis->hDC, label, dis->rcItem, UiTheme::Color_Text(), DT_CENTER | DT_VCENTER | DT_SINGLELINE);
             }
@@ -7286,7 +7286,7 @@ static void PremiumSlider_Paint(HWND hWnd, HDC hdc)
     float rr = track.Height * 0.5f;
 
     {
-        SolidBrush br(Gp(RGB(55, 55, 55)));
+        SolidBrush br(Gp(RGB(46, 37, 64)));
         GraphicsPath p;
         AddRoundRectPath(p, track, rr);
         g.FillPath(&br, &p);
@@ -7319,8 +7319,8 @@ static void PremiumSlider_Paint(HWND hWnd, HDC hdc)
     float knobX = track.X + track.Width * t;
     float knobR = std::clamp((float)h * 0.22f, 7.0f, 12.0f);
 
-    SolidBrush knobFill(Gp(RGB(235, 235, 235)));
-    Pen knobBorder(Gp(RGB(15, 15, 15), 220), 1.5f);
+    SolidBrush knobFill(Gp(RGB(237, 233, 246)));
+    Pen knobBorder(Gp(RGB(14, 10, 22), 220), 1.5f);
 
     RectF knob(knobX - knobR, (REAL)cy - knobR, knobR * 2.0f, knobR * 2.0f);
     g.FillEllipse(&knobFill, knob);
@@ -7741,11 +7741,11 @@ static void Global_DrawActionButton(const DRAWITEMSTRUCT* dis, bool danger = fal
 
         COLORREF bg = danger ? RGB(108, 35, 43) : UiTheme::Color_ControlBg();
         if (disabled)
-            bg = danger ? RGB(69, 40, 44) : RGB(35, 35, 37);
+            bg = danger ? RGB(69, 40, 44) : RGB(30, 23, 44);
         else if (pressed)
-            bg = danger ? RGB(82, 28, 34) : RGB(42, 42, 44);
+            bg = danger ? RGB(82, 28, 34) : RGB(34, 27, 48);
         else if (hot)
-            bg = danger ? RGB(128, 41, 50) : RGB(40, 40, 42);
+            bg = danger ? RGB(128, 41, 50) : RGB(34, 27, 48);
 
         FillRect(hdc, &rc, UiTheme::Brush_PanelBg());
 
@@ -7869,7 +7869,7 @@ static void GlobalToast_EnsureWindow(HWND hPage, GlobalSettingsPageState* st)
                     GraphicsPath p;
                     AddRoundRectPath(p, r, rad);
 
-                    SolidBrush brFill(Color(245, 34, 34, 34));
+                    SolidBrush brFill(Color(245, 30, 23, 44));
                     g.FillPath(&brFill, &p);
 
                     Pen pen(Color(255, 255, 90, 90), 2.0f);
@@ -8427,7 +8427,7 @@ static void Global_RenderContent(HWND hWnd, HDC hdc, const RECT&, void* user)
     }
 
     // Retained card: no child-window repaint races, timers or network activity.
-    CustomPage_DrawRoundRect(g, st->rcCommunity, UiTheme::Color_PanelBg(), RGB(66, 73, 96),
+    CustomPage_DrawRoundRect(g, st->rcCommunity, UiTheme::Color_PanelBg(), RGB(58, 47, 82),
         (float)S(hWnd, 7));
     const bool stackedCommunity = st->rcDiscord.top >= st->rcCommunity.top + S(hWnd, 60);
     const int communityTextRight = stackedCommunity ? st->rcCommunity.right - S(hWnd, 14)
@@ -9917,14 +9917,14 @@ static void Mouse_DrawVisualization(HWND hWnd, HDC hdc, MouseSettingsPageState* 
 
     Pen toTarget(Gp(UiTheme::Color_Accent(), 140), 1.2f);
     g.DrawLine(&toTarget, cx, cy, tx, ty);
-    Pen toOut(Gp(RGB(90, 180, 255), 210), 1.8f);
+    Pen toOut(Gp(RGB(192, 132, 252), 210), 1.8f);
     g.DrawLine(&toOut, cx, cy, ox, oy);
 
     SolidBrush anchorBrush(Gp(UiTheme::Color_Text(), 240));
     g.FillEllipse(&anchorBrush, cx - 3.0f, cy - 3.0f, 6.0f, 6.0f);
     SolidBrush targetBrush(Gp(UiTheme::Color_Accent(), 235));
     g.FillEllipse(&targetBrush, tx - 4.0f, ty - 4.0f, 8.0f, 8.0f);
-    SolidBrush outBrush(Gp(RGB(90, 180, 255), 235));
+    SolidBrush outBrush(Gp(RGB(192, 132, 252), 235));
     g.FillEllipse(&outBrush, ox - 4.0f, oy - 4.0f, 8.0f, 8.0f);
 
     wchar_t l1[160]{};
@@ -11148,7 +11148,7 @@ static void DrawSnappyToggleOwnerDraw_Impl(const DRAWITEMSTRUCT* dis)
     float rr = sh * 0.5f;
 
     Gdiplus::Color onC = disabled ? Gp(UiTheme::Color_Border()) : Gp(UiTheme::Color_Accent());
-    Gdiplus::Color offC = Gp(RGB(70, 70, 70));
+    Gdiplus::Color offC = Gp(RGB(58, 47, 82));
     auto lerpC = [&](const Gdiplus::Color& a, const Gdiplus::Color& b, float tt)
         {
             tt = std::clamp(tt, 0.0f, 1.0f);
@@ -11170,7 +11170,7 @@ static void DrawSnappyToggleOwnerDraw_Impl(const DRAWITEMSTRUCT* dis)
 
     {
         Gdiplus::RectF thumb(thumbX, track.Y + 2.0f, thumbD, thumbD);
-        Gdiplus::SolidBrush brThumb(disabled ? Gp(UiTheme::Color_TextMuted()) : Gp(RGB(240, 240, 240)));
+        Gdiplus::SolidBrush brThumb(disabled ? Gp(UiTheme::Color_TextMuted()) : Gp(RGB(237, 233, 246)));
         g.FillEllipse(&brThumb, thumb);
     }
 
@@ -12120,7 +12120,7 @@ static void Config_DrawCustomCombo(HWND hWnd, HDC hdc, Gdiplus::Graphics& g,
         PremiumCombo::PaintRetainedFace(combo, hdc, rc, false);
         return;
     }
-    CustomPage_DrawRoundRect(g, rc, UiTheme::Color_ControlBg(), enabled ? UiTheme::Color_Border() : RGB(52, 52, 52), 4.0f, enabled ? 255 : 150);
+    CustomPage_DrawRoundRect(g, rc, UiTheme::Color_ControlBg(), enabled ? UiTheme::Color_Border() : RGB(46, 37, 64), 4.0f, enabled ? 255 : 150);
     RECT trc = rc;
     trc.left += S(hWnd, 8);
     trc.right -= S(hWnd, 26);
@@ -12128,7 +12128,7 @@ static void Config_DrawCustomCombo(HWND hWnd, HDC hdc, Gdiplus::Graphics& g,
     int cx = rc.right - S(hWnd, 14);
     int cy = (rc.top + rc.bottom) / 2;
     POINT pts[3]{ { cx - S(hWnd, 4), cy - S(hWnd, 2) }, { cx, cy + S(hWnd, 2) }, { cx + S(hWnd, 4), cy - S(hWnd, 2) } };
-    HPEN pen = CreatePen(PS_SOLID, S(hWnd, 2), enabled ? UiTheme::Color_TextMuted() : RGB(80, 80, 80));
+    HPEN pen = CreatePen(PS_SOLID, S(hWnd, 2), enabled ? UiTheme::Color_TextMuted() : RGB(76, 62, 104));
     HGDIOBJ old = SelectObject(hdc, pen);
     Polyline(hdc, pts, 3);
     SelectObject(hdc, old);
@@ -12925,7 +12925,7 @@ static void DrawCpWeightHintIfNeeded(HWND hWnd, HDC hdc)
         fmt.SetLineAlignment(StringAlignmentCenter);
         fmt.SetFormatFlags(StringFormatFlagsNoWrap);
 
-        SolidBrush txt(Color(255, 20, 20, 20));
+        SolidBrush txt(Color(255, 17, 13, 25));
         g.DrawString(L"!", -1, &font, icon, &fmt, &txt);
     }
 

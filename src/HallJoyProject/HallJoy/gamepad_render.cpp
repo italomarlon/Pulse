@@ -16,7 +16,7 @@ static HPEN PenBorder()
 
 static HPEN PenMid()
 {
-    static HPEN p = CreatePen(PS_SOLID, 1, RGB(90, 90, 90));
+    static HPEN p = CreatePen(PS_SOLID, 1, RGB(76, 62, 104));
     return p;
 }
 

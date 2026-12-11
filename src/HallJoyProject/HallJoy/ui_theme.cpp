@@ -9,13 +9,13 @@
 namespace UiTheme
 {
     // ---- Palette (tweak here) ----
-    static constexpr COLORREF C_WINDOW_BG = RGB(18, 18, 18);
-    static constexpr COLORREF C_PANEL_BG = RGB(26, 26, 26);
-    static constexpr COLORREF C_CONTROL_BG = RGB(34, 34, 34);
-    static constexpr COLORREF C_TEXT = RGB(235, 235, 235);
-    static constexpr COLORREF C_TEXT_MUTED = RGB(160, 160, 160);
-    static constexpr COLORREF C_BORDER = RGB(70, 70, 70);
-    static constexpr COLORREF C_ACCENT = RGB(80, 160, 255);
+    static constexpr COLORREF C_WINDOW_BG = RGB(11, 8, 18);
+    static constexpr COLORREF C_PANEL_BG = RGB(17, 13, 25);
+    static constexpr COLORREF C_CONTROL_BG = RGB(26, 20, 40);
+    static constexpr COLORREF C_TEXT = RGB(237, 233, 246);
+    static constexpr COLORREF C_TEXT_MUTED = RGB(163, 155, 181);
+    static constexpr COLORREF C_BORDER = RGB(46, 37, 64);
+    static constexpr COLORREF C_ACCENT = RGB(139, 92, 246);
 
     COLORREF Color_WindowBg() { return C_WINDOW_BG; }
     COLORREF Color_PanelBg() { return C_PANEL_BG; }
@@ -24,6 +24,27 @@ namespace UiTheme
     COLORREF Color_TextMuted() { return C_TEXT_MUTED; }
     COLORREF Color_Border() { return C_BORDER; }
     COLORREF Color_Accent() { return C_ACCENT; }
+    COLORREF Color_Selection() { return RGB(192, 132, 252); }
+
+    COLORREF Color_DepthAt(float depth01)
+    {
+        struct Stop { float at; int r, g, b; };
+        static constexpr Stop stops[] = { {0.0f, 139, 92, 246}, {0.6f, 240, 71, 154}, {1.0f, 255, 138, 61} };
+        if (!(depth01 > 0.0f)) depth01 = 0.0f;
+        if (depth01 > 1.0f) depth01 = 1.0f;
+        for (int i = 1; i < 3; ++i)
+        {
+            if (depth01 <= stops[i].at)
+            {
+                const Stop& a = stops[i - 1];
+                const Stop& b = stops[i];
+                const float t = (depth01 - a.at) / (b.at - a.at);
+                return RGB((int)(a.r + (b.r - a.r) * t + 0.5f), (int)(a.g + (b.g - a.g) * t + 0.5f),
+                    (int)(a.b + (b.b - a.b) * t + 0.5f));
+            }
+        }
+        return RGB(255, 138, 61);
+    }
 
     HBRUSH Brush_WindowBg()
     {

@@ -37,7 +37,7 @@
 #include "win_util.h"
 #include "key_settings.h"
 
-static constexpr COLORREF KEY_INNER_BG = RGB(28, 28, 28);
+static constexpr COLORREF KEY_INNER_BG = RGB(26, 20, 40);
 
 DWORD KeyboardRender_AnimationTick()
 {
@@ -1143,7 +1143,7 @@ void KeyboardRender_DrawKeyD2D(ID2D1RenderTarget* rt, const KeyboardRenderKey& k
             contour = Polygon(points.data(), (int)points.size(), 0.5f);
         }
         for (int i = 0; i < 3; ++i) {
-            auto* brush = Brush(rt, Rgb(RGB(255, 170, 90), alphas[i] * selT / 255.0f));
+            auto* brush = Brush(rt, Rgb(UiTheme::Color_Selection(), alphas[i] * selT / 255.0f));
             if (contour) rt->DrawGeometry(contour, brush, widths[i], RoundJoin());
             else rt->DrawRectangle(r, brush, widths[i], RoundJoin());
         }
@@ -1155,7 +1155,7 @@ void KeyboardRender_DrawKeyD2D(ID2D1RenderTarget* rt, const KeyboardRenderKey& k
 #endif
         SafeRelease(contour);
     }
-    const COLORREF borderC = selT > 0.0f ? LerpColor(UiTheme::Color_Border(), RGB(255, 170, 90), selT)
+    const COLORREF borderC = selT > 0.0f ? LerpColor(UiTheme::Color_Border(), UiTheme::Color_Selection(), selT)
                                          : UiTheme::Color_Border();
     if (!notch.x) Outline(rt, rc, Rgb(borderC));
 
@@ -1174,10 +1174,10 @@ void KeyboardRender_DrawKeyD2D(ID2D1RenderTarget* rt, const KeyboardRenderKey& k
         const auto fill = RectF(inner);
         const float whole = plan.wholeRows, partial = plan.partialRow;
         if (whole > 0.0f)
-            rt->FillRectangle(D2D1::RectF(fill.left, top, fill.right, top + whole), Brush(rt, Rgb(UiTheme::Color_Accent())));
+            rt->FillRectangle(D2D1::RectF(fill.left, top, fill.right, top + whole), Brush(rt, Rgb(UiTheme::Color_DepthAt(v01))));
         if (partial > 0.002f)
             rt->FillRectangle(D2D1::RectF(fill.left, top + whole, fill.right, top + whole + 1.0f),
-                Brush(rt, Rgb(UiTheme::Color_Accent(), partial)));
+                Brush(rt, Rgb(UiTheme::Color_DepthAt(v01), partial)));
         const float flashRows = whole + (partial > 0.002f ? 1.0f : 0.0f); // pixel-aligned height
         if (flashAlpha > 0.01f && flashRows > 0.0f) {
             if (auto* flash = FlashBrush(rt, flashAlpha * 200.0f / 255.0f)) {
@@ -1202,7 +1202,7 @@ void KeyboardRender_DrawKeyD2D(ID2D1RenderTarget* rt, const KeyboardRenderKey& k
             notchBorder = Polygon(points.data(), (int)points.size(), 0.5f);
         }
         if (notchBorder)
-            rt->DrawGeometry(notchBorder, Brush(rt, Rgb(key.selected ? RGB(255, 170, 90) : UiTheme::Color_Border())), 1.0f);
+            rt->DrawGeometry(notchBorder, Brush(rt, Rgb(key.selected ? UiTheme::Color_Selection() : UiTheme::Color_Border())), 1.0f);
         SafeRelease(notchBorder);
         inner.left += notch.x;
     }
@@ -1309,7 +1309,7 @@ static bool TestKeyPaintPixels()
     const auto paint = [&](const KeyboardRenderKey& key, DWORD now, bool rust) {
         g_rustKeyPaint = rust;
         target->BeginDraw();
-        target->Clear(D2D1::ColorF(0.13f, 0.14f, 0.15f));
+        target->Clear(D2D1::ColorF(17 / 255.0f, 13 / 255.0f, 25 / 255.0f));
         KeyboardRender_DrawKeyD2D(target, key, now);
         const HRESULT result = target->EndDraw();
         GdiFlush();

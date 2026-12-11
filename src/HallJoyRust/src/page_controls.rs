@@ -143,13 +143,13 @@ pub extern "C" fn halljoy_page_button_plan_v1(
     out: &mut PaintPlan,
 ) {
     let fill = if pressed {
-        rgb(42, 42, 44)
+        rgb(34, 27, 48)
     } else if hot {
-        rgb(40, 40, 42)
+        rgb(42, 32, 62)
     } else {
         theme.background
     };
-    let radius = if chip { 10.0 } else { 3.0 };
+    let radius = if chip { 10.0 } else { 8.0 };
     let alpha = if enabled { 255 } else { 150 };
     *out = PaintPlan::default();
     out.push(face(*bounds, radius, fill, theme.border, alpha));
@@ -261,7 +261,7 @@ pub extern "C" fn halljoy_page_slider_plan_v1(
     out.push(rounded(
         track,
         radius,
-        argb(rgb(55, 55, 55), 255),
+        argb(rgb(46, 37, 64), 255),
         argb(border, 255),
         1.0,
     ));
@@ -284,8 +284,8 @@ pub extern "C" fn halljoy_page_slider_plan_v1(
             width: diameter,
             height: diameter,
         },
-        fill: argb(rgb(235, 235, 235), 255),
-        stroke: argb(rgb(15, 15, 15), 220),
+        fill: argb(rgb(237, 233, 246), 255),
+        stroke: argb(rgb(14, 10, 22), 220),
         stroke_width: 1.5,
         ..Command::default()
     });

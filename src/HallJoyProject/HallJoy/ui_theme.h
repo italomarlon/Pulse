@@ -24,6 +24,11 @@ namespace UiTheme
     COLORREF Color_Border();
     COLORREF Color_Accent();
 
+    // Vice City accents: selection ring and the depth gradient
+    // (purple -> pink -> orange as a key goes down).
+    COLORREF Color_Selection();
+    COLORREF Color_DepthAt(float depth01);
+
     // --- Brushes ---
     HBRUSH Brush_WindowBg();
     HBRUSH Brush_PanelBg();

@@ -146,8 +146,8 @@ void CustomPage_DrawButton(Graphics& g, HDC hdc, const RECT& rc, const std::wstr
         return;
     }
 #endif
-    COLORREF fill = pressed ? RGB(42, 42, 44) : (hot ? RGB(40, 40, 42) : UiTheme::Color_ControlBg());
-    CustomPage_DrawRoundRect(g, rc, fill, UiTheme::Color_Border(), 3.0f, enabled ? 255 : 150);
+    COLORREF fill = pressed ? RGB(34, 27, 48) : (hot ? RGB(42, 32, 62) : UiTheme::Color_ControlBg());
+    CustomPage_DrawRoundRect(g, rc, fill, UiTheme::Color_Border(), 8.0f, enabled ? 255 : 150);
     CustomPage_DrawText(hdc, text, rc, enabled ? UiTheme::Color_Text() : UiTheme::Color_TextMuted(),
         DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
 }
@@ -231,7 +231,7 @@ void CustomPage_DrawSlider(Graphics& g, HWND, const RECT& rc, int minV, int maxV
 
     GraphicsPath tp;
     CpcAddRoundRectPath(tp, track, track.Height * 0.5f);
-    SolidBrush trackBr(CpcColor(RGB(55, 55, 55)));
+    SolidBrush trackBr(CpcColor(RGB(46, 37, 64)));
     g.FillPath(&trackBr, &tp);
     Pen border(CpcColor(UiTheme::Color_Border()), 1.0f);
     g.DrawPath(&border, &tp);
@@ -248,8 +248,8 @@ void CustomPage_DrawSlider(Graphics& g, HWND, const RECT& rc, int minV, int maxV
 
     float knobX = track.X + track.Width * t;
     float knobR = std::clamp((float)h * 0.22f, 7.0f, 12.0f);
-    SolidBrush knobFill(CpcColor(RGB(235, 235, 235)));
-    Pen knobBorder(CpcColor(RGB(15, 15, 15), 220), 1.5f);
+    SolidBrush knobFill(CpcColor(RGB(237, 233, 246)));
+    Pen knobBorder(CpcColor(RGB(14, 10, 22), 220), 1.5f);
     g.FillEllipse(&knobFill, RectF(knobX - knobR, (REAL)cy - knobR, knobR * 2.0f, knobR * 2.0f));
     g.DrawEllipse(&knobBorder, RectF(knobX - knobR, (REAL)cy - knobR, knobR * 2.0f, knobR * 2.0f));
 }
@@ -312,7 +312,7 @@ bool CustomPage_TestRustControls()
         {
             g_rustPageControls = rust;
             Graphics graphics(target.dc);
-            if (graphics.Clear(Color(255, 18, 19, 20)) != Ok) return false;
+            if (graphics.Clear(Color(255, 14, 10, 22)) != Ok) return false;
             graphics.SetSmoothingMode(SmoothingModeAntiAlias);
             graphics.SetPixelOffsetMode(quality ? PixelOffsetModeHighQuality : PixelOffsetModeDefault);
             if (clipped)

@@ -118,8 +118,8 @@ public:
             if (!tip_) return;
             owner_ = page;
             SetWindowTheme(tip_, L"", L"");
-            SendMessageW(tip_, TTM_SETTIPBKCOLOR, RGB(38, 38, 40), 0);
-            SendMessageW(tip_, TTM_SETTIPTEXTCOLOR, RGB(235, 235, 235), 0);
+            SendMessageW(tip_, TTM_SETTIPBKCOLOR, RGB(34, 27, 48), 0);
+            SendMessageW(tip_, TTM_SETTIPTEXTCOLOR, RGB(237, 233, 246), 0);
         }
         SendMessageW(tip_,WM_SETFONT,reinterpret_cast<WPARAM>(UiLocaleFont(static_cast<HFONT>(GetStockObject(DEFAULT_GUI_FONT)),WinUtil_GetDpiForWindowCompat(page))),FALSE);
         SendMessageW(tip_, TTM_SETMAXTIPWIDTH, 0, WinUtil_ScalePx(page, 380));

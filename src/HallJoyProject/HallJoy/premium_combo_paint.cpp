@@ -157,7 +157,7 @@ namespace FloppyCfg
     static constexpr float kBottomBarMarginLeft = 0.15f;
     static constexpr float kBottomBarMarginRight = 0.15f;
 
-    static constexpr COLORREF kColorBody = RGB(50, 50, 55);
+    static constexpr COLORREF kColorBody = RGB(46, 37, 64);
     static constexpr COLORREF kColorAccent = RGB(255, 140, 0);
     static constexpr COLORREF kColorBorder = RGB(160, 160, 170);
 
@@ -674,7 +674,7 @@ static void PaintPopup_Impl(HWND hwndPopup, State* st, HDC hdc)
 
         if (hotRow || sel || confirming)
         {
-            COLORREF c = confirming ? RGB(61, 34, 40) : hotRow ? UiTheme::Color_Accent() : RGB(55, 55, 55);
+            COLORREF c = confirming ? RGB(61, 34, 40) : hotRow ? UiTheme::Color_Accent() : RGB(46, 37, 64);
             HBRUSH br = CreateSolidBrush(c);
             FillRect(hdc, &row, br);
             DeleteObject(br);
@@ -708,7 +708,7 @@ static void PaintPopup_Impl(HWND hwndPopup, State* st, HDC hdc)
                 }
                 const bool hot = st->hotBtnIndex == idx && st->hotBtnKind == kind;
                 HBRUSH brush = CreateSolidBrush(destructive ? (hot ? RGB(167, 62, 77) : RGB(126, 47, 59))
-                    : (hot ? RGB(65, 57, 60) : RGB(43, 38, 40)));
+                    : (hot ? RGB(58, 47, 82) : RGB(34, 27, 48)));
                 HGDIOBJ oldBrush = SelectObject(hdc, brush), oldPen = SelectObject(hdc, GetStockObject(NULL_PEN));
                 RoundRect(hdc, button.left, button.top, button.right, button.bottom, S(hwndPopup, 6), S(hwndPopup, 6));
                 SelectObject(hdc, oldPen); SelectObject(hdc, oldBrush); DeleteObject(brush);
@@ -741,7 +741,7 @@ static void PaintPopup_Impl(HWND hwndPopup, State* st, HDC hdc)
             {
                 bool btnHot = (st->hotBtnIndex == idx && st->hotBtnKind == PremiumCombo::ItemButtonKind::Rename);
                 COLORREF iconC = btnHot ? Brighten(UiTheme::Color_TextMuted(), 35) : UiTheme::Color_TextMuted();
-                if (hotRow) iconC = RGB(12, 12, 12);
+                if (hotRow) iconC = RGB(11, 8, 18);
                 DrawIconRename(hdc, rRen, iconC);
             }
 
@@ -749,13 +749,13 @@ static void PaintPopup_Impl(HWND hwndPopup, State* st, HDC hdc)
             {
                 bool btnHot = (st->hotBtnIndex == idx && st->hotBtnKind == PremiumCombo::ItemButtonKind::Delete);
                 COLORREF iconC = btnHot ? RGB(255, 80, 80) : UiTheme::Color_TextMuted();
-                if (hotRow && !btnHot) iconC = RGB(25, 25, 25);
+                if (hotRow && !btnHot) iconC = RGB(21, 16, 31);
                 DrawIconDelete(hdc, rDel, iconC);
             }
         }
 
         if (hotRow && !confirming)
-            SetTextColor(hdc, RGB(12, 12, 12));
+            SetTextColor(hdc, RGB(11, 8, 18));
         else
             SetTextColor(hdc, UiTheme::Color_Text());
 
@@ -780,7 +780,7 @@ static void PaintPopup_Impl(HWND hwndPopup, State* st, HDC hdc)
             const RECT track = scroll.track;
 
             {
-                HBRUSH br = CreateSolidBrush(RGB(42, 42, 42));
+                HBRUSH br = CreateSolidBrush(RGB(34, 27, 48));
                 FillRect(hdc, &track, br);
                 DeleteObject(br);
             }
@@ -788,7 +788,7 @@ static void PaintPopup_Impl(HWND hwndPopup, State* st, HDC hdc)
             const RECT thumb = scroll.thumb;
 
             {
-                HBRUSH br = CreateSolidBrush(RGB(90, 90, 90));
+                HBRUSH br = CreateSolidBrush(RGB(76, 62, 104));
                 FillRect(hdc, &thumb, br);
                 DeleteObject(br);
             }

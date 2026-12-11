@@ -192,14 +192,14 @@ unsafe extern "system" {
 const fn rgb(r: u32, g: u32, b: u32) -> u32 {
     r | g << 8 | b << 16
 }
-const BG: u32 = rgb(24, 25, 28);
-const PANEL: u32 = rgb(34, 36, 41);
-const KEY: u32 = rgb(43, 46, 52);
-const ALT_ROW: u32 = rgb(38, 40, 45);
-const EDGE: u32 = rgb(54, 59, 67);
-const ACCENT: u32 = rgb(91, 166, 255);
-const TEXT: u32 = rgb(228, 230, 235);
-const MUTED: u32 = rgb(164, 170, 182);
+const BG: u32 = rgb(11, 8, 18);
+const PANEL: u32 = rgb(21, 16, 31);
+const KEY: u32 = rgb(30, 23, 44);
+const ALT_ROW: u32 = rgb(26, 20, 40);
+const EDGE: u32 = rgb(46, 37, 64);
+const ACCENT: u32 = rgb(139, 92, 246);
+const TEXT: u32 = rgb(237, 233, 246);
+const MUTED: u32 = rgb(163, 155, 181);
 const COLORS: [u32; 6] = [BG, PANEL, KEY, ALT_ROW, EDGE, ACCENT];
 
 fn wide(text: &str) -> Vec<u16> {

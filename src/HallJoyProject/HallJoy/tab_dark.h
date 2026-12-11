@@ -135,7 +135,7 @@ namespace TabDark
 
     static HPEN PenAccent()
     {
-        static HPEN p = CreatePen(PS_SOLID, 2, UiTheme::Color_Accent());
+        static HPEN p = CreatePen(PS_SOLID, 3, UiTheme::Color_Accent());
         return p;
     }
 
@@ -207,12 +207,7 @@ namespace TabDark
             if (!TabCtrl_GetItemRect(hTab, i, &rci))
                 continue;
 
-            // border
-            HGDIOBJ oldPen = SelectObject(hdc, PenBorder());
-            HGDIOBJ oldBrush = SelectObject(hdc, GetStockObject(HOLLOW_BRUSH));
-            Rectangle(hdc, rci.left, rci.top, rci.right, rci.bottom);
-            SelectObject(hdc, oldBrush);
-            SelectObject(hdc, oldPen);
+            // Vice City: no box per tab; only the selected pill stands out.
 
             // text: full colour under the highlight, muted elsewhere
             wchar_t text[128]{};

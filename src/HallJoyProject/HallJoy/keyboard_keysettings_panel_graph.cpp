@@ -594,7 +594,7 @@ static void RenderGraphContent(Graphics& g, const RectF& inner, const KeyDeadzon
     float yMaxScr = inner.GetBottom() - inner.Height * yMax;
 
     {
-        SolidBrush zoneBrush(Color(40, 200, 200, 200));
+        SolidBrush zoneBrush(Color(40, 184, 176, 201));
 
         if (xLow > inner.X) g.FillRectangle(&zoneBrush, inner.X, inner.Y, xLow - inner.X, inner.Height);
         if (xHigh < inner.GetRight()) g.FillRectangle(&zoneBrush, xHigh, inner.Y, inner.GetRight() - xHigh, inner.Height);
@@ -805,13 +805,13 @@ static void RenderGraphToDC(HDC dc, int w, int h, const KeyDeadzone& ks, bool mo
 
     // Outer background
     {
-        SolidBrush bg(Color(255, 16, 16, 16));
+        SolidBrush bg(Color(255, 14, 10, 22));
         g.FillRectangle(&bg, bounds);
     }
 
     // Inner plot background
     {
-        SolidBrush plotBg(Color(255, 28, 28, 28));
+        SolidBrush plotBg(Color(255, 26, 20, 40));
         g.FillRectangle(&plotBg, inner);
     }
 
@@ -934,7 +934,7 @@ static void DrawLiveMarkerOverlay(Graphics& g, const RectF& inner, const KeyDead
 
     {
         Color fill = GpFromColorRef(UiTheme::Color_Accent(), 255);
-        Color ring = Color(255, 20, 20, 20);
+        Color ring = Color(255, 17, 13, 25);
         float rOuter = 5.6f;
         float rInner = 3.2f;
         SolidBrush brFill(fill);
@@ -1359,7 +1359,7 @@ static void DrawGraphRetainedContent(HDC hdc, const KspGraphFrame& frame, bool d
     if(!drawThreshold || !KeySettingsPanel_ShowButtonThreshold())return;
     // Output/Y coordinates: threshold is AFTER the curve.
     Graphics marker(hdc);
-    Pen thresholdPen(Color(190,140,190,255),1.0f);
+    Pen thresholdPen(Color(190, 192, 132, 252),1.0f);
     thresholdPen.SetDashStyle(DashStyleDash);
     // Use the curve's plot area, not the surrounding padded graph frame.
     const RectF inner = GraphInnerFromBounds(bounds);

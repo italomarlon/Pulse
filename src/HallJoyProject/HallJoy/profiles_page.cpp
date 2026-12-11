@@ -339,7 +339,7 @@ void Render(HWND h, HDC hdc, const RECT&, void* user) {
         const auto& name = st->names[i];
         const bool sel = prof::Same(name, st->selected), hot = st->hotId == ID_CARD + int(i);
         const bool isActive = prof::Same(name, active);
-        CustomPage_DrawRoundRect(g, rc, sel ? RGB(46, 46, 50) : hot ? RGB(40, 40, 42) : UiTheme::Color_ControlBg(),
+        CustomPage_DrawRoundRect(g, rc, sel ? RGB(46, 37, 64) : hot ? RGB(34, 27, 48) : UiTheme::Color_ControlBg(),
             sel ? UiTheme::Color_Accent() : UiTheme::Color_Border(), (float)S(h, 6));
         if (isActive) {
             const int d = S(h, 8);
@@ -395,7 +395,7 @@ void Render(HWND h, HDC hdc, const RECT&, void* user) {
             if (HICON icon = IconFor(st, rule.exe))
                 DrawIconEx(hdc, row.icon.left, row.icon.top, icon, row.icon.right - row.icon.left, row.icon.bottom - row.icon.top, 0, nullptr, DI_NORMAL);
             else {
-                CustomPage_DrawRoundRect(g, row.icon, RGB(60, 60, 64), UiTheme::Color_Border(), (float)S(h, 5));
+                CustomPage_DrawRoundRect(g, row.icon, RGB(58, 47, 82), UiTheme::Color_Border(), (float)S(h, 5));
                 const std::wstring letter(1, rule.exe.empty() ? L'?' : static_cast<wchar_t>(towupper(prof::FileName(rule.exe)[0])));
                 CustomPage_DrawText(hdc, letter, row.icon, text, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
             }
@@ -416,7 +416,7 @@ void Render(HWND h, HDC hdc, const RECT&, void* user) {
             CustomPage_DrawText(hdc, UiText(L"Recently in focus (click to add):"), st->recentLabel, muted, one);
             for (std::size_t i = 0; i < st->chips.size(); ++i) {
                 const bool hot = st->hotId == ID_RECENT + int(i);
-                CustomPage_DrawRoundRect(g, st->chips[i].rc, hot ? RGB(46, 46, 50) : UiTheme::Color_ControlBg(),
+                CustomPage_DrawRoundRect(g, st->chips[i].rc, hot ? RGB(46, 37, 64) : UiTheme::Color_ControlBg(),
                     hot ? UiTheme::Color_Accent() : UiTheme::Color_Border(), (float)S(h, 12));
                 CustomPage_DrawText(hdc, st->chips[i].label, st->chips[i].rc, text, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
             }
@@ -1040,12 +1040,12 @@ LRESULT CALLBACK SelectorProc(HWND h, UINT m, WPARAM w, LPARAM l) {
             HGDIOBJ oldFont = SelectObject(mem, GetStockObject(DEFAULT_GUI_FONT));
             Graphics g(mem); g.SetSmoothingMode(SmoothingModeAntiAlias);
             const bool chipHot = s->hot == 1, buttonHot = s->hot == 2;
-            const COLORREF chipFill = chipHot ? RGB(46, 46, 50) : UiTheme::Color_ControlBg();
+            const COLORREF chipFill = chipHot ? RGB(46, 37, 64) : UiTheme::Color_ControlBg();
             const COLORREF chipBorder = svc::Automatic() ? StatusColor() : UiTheme::Color_Border();
             if (s->mode == SelectorMode::Icon) {
                 CustomPage_DrawRoundRect(g, s->chip, chipFill, chipBorder, (float)S(h, 4));
                 DrawDot(g, s->chip, S(h, 8), StatusColor());
-                CustomPage_DrawRoundRect(g, s->button, buttonHot ? RGB(46, 46, 50) : UiTheme::Color_ControlBg(), UiTheme::Color_Border(), (float)S(h, 4));
+                CustomPage_DrawRoundRect(g, s->button, buttonHot ? RGB(46, 37, 64) : UiTheme::Color_ControlBg(), UiTheme::Color_Border(), (float)S(h, 4));
                 const auto name = GlobalProfiles_GetActiveName();
                 const std::wstring letter(1, name.empty() ? L'?' : static_cast<wchar_t>(towupper(name[0])));
                 CustomPage_DrawText(mem, letter, s->button, UiTheme::Color_Text(), DT_CENTER | DT_VCENTER | DT_SINGLELINE);
