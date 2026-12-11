@@ -23,6 +23,8 @@ inline constexpr int kWidthPx = 208;      // at 96 DPI
 inline constexpr int kRowHeightPx = 40;
 inline constexpr int kRowsTopPx = 76;
 
+inline int Px(HWND hwnd, int value) { return WinUtil_ScalePx(hwnd, value); }
+
 struct State
 {
     int hot = -1;
@@ -50,8 +52,6 @@ inline RECT PauseButtonRect(HWND hwnd)
     const RECT card = CardRect(hwnd);
     return RECT{ card.left + Px(hwnd, 12), card.bottom - Px(hwnd, 44), card.right - Px(hwnd, 12), card.bottom - Px(hwnd, 12) };
 }
-
-inline int Px(HWND hwnd, int value) { return WinUtil_ScalePx(hwnd, value); }
 
 inline int Width(HWND parent) { return Px(parent, kWidthPx); }
 
