@@ -234,8 +234,9 @@ bool KeyboardPageMain_TestRustTabStrip()
                 RECT last{};
                 ok &= TabCtrl_GetItemRect(tab, TabCtrl_GetItemCount(tab) - 1, &last) != FALSE;
                 const int x = (last.left + last.right) / 2, y = last.bottom - 1;
-                ok &= GetPixel(rust.dc, x, y) == UiTheme::Color_Border() &&
-                    GetPixel(reference.dc, x, y) == UiTheme::Color_Border();
+                // Pulse draws no box per tab: an unselected tab's edge is the strip background.
+                ok &= GetPixel(rust.dc, x, y) == UiTheme::Color_PanelBg() &&
+                    GetPixel(reference.dc, x, y) == UiTheme::Color_PanelBg();
             }
             for (int pixel = 0; pixel < width * height && ok; ++pixel)
                 ok = (reference.pixels[pixel] & 0x00ffffff) == (rust.pixels[pixel] & 0x00ffffff);
