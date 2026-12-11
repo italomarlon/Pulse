@@ -206,7 +206,7 @@ namespace
 
             constexpr wchar_t kHexDigits[] = L"0123456789ABCDEF";
             directory.assign(tempPath);
-            directory.append(L"HallJoy-ViGEm-");
+            directory.append(L"Pulse-ViGEm-");
             directory.reserve(directory.size() + random.size() * 2u);
             for (const unsigned char byte : random)
             {

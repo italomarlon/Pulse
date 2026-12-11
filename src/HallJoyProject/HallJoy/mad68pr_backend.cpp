@@ -2232,7 +2232,7 @@ void Mad68WorkerOnFault(
     g_uiState.store(static_cast<int>(UiState::Stopped), std::memory_order_release);
     StabilityTrace_WriteCritical(L"ERROR", L"mad68", L"worker.fault",
         L"kind=%u neutralized=1", static_cast<unsigned>(record.kind));
-    OutputDebugStringA("[HallJoy] MAD68 native worker exception: ");
+    OutputDebugStringA("[Pulse] MAD68 native worker exception: ");
     OutputDebugStringA(record.message[0] ? record.message : "unknown");
     OutputDebugStringA("\n");
 }
@@ -2688,14 +2688,14 @@ void Mad68ProR_GetStatusText(wchar_t* buffer, std::size_t chars)
     if (strategy >= 0)
     {
         _snwprintf_s(buffer, chars, _TRUNCATE,
-            L"HallJoy — MAD68 Pro R | %s | fw:%04X | keys:%u/68 | steady:%s cycles:%u | try:%d/%u | W:%s A:%s S:%s D:%s",
+            L"Pulse — MAD68 Pro R | %s | fw:%04X | keys:%u/68 | steady:%s cycles:%u | try:%d/%u | W:%s A:%s S:%s D:%s",
             UiStateName(state), version, coverage, steady ? L"yes" : L"no", cycles, strategy + 1,
             static_cast<unsigned>(kStrategies.size()), w, a, s, d);
     }
     else
     {
         _snwprintf_s(buffer, chars, _TRUNCATE,
-            L"HallJoy — MAD68 Pro R | %s | fw:%04X | keys:%u/68 | steady:%s cycles:%u | W:%s A:%s S:%s D:%s",
+            L"Pulse — MAD68 Pro R | %s | fw:%04X | keys:%u/68 | steady:%s cycles:%u | W:%s A:%s S:%s D:%s",
             UiStateName(state), version, coverage, steady ? L"yes" : L"no", cycles, w, a, s, d);
     }
 }

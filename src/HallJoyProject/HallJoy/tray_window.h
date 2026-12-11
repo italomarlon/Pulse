@@ -64,7 +64,7 @@ struct MenuState {
 inline HMENU CreateMenu(const MenuState& state) {
     HMENU menu = CreatePopupMenu();
     if (!menu) return nullptr;
-    AppendMenuW(menu, MF_STRING, static_cast<UINT>(Action::Open), UiText(L"Open HallJoy"));
+    AppendMenuW(menu, MF_STRING, static_cast<UINT>(Action::Open), UiText(L"Open Pulse"));
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING | (state.engineEnabled ? MF_ENABLED : MF_GRAYED),
         static_cast<UINT>(state.paused ? Action::Resume : Action::Pause), state.engineText);
@@ -200,7 +200,7 @@ private:
         data.hWnd = window_; data.uID = 1;
         data.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
         data.uCallbackMessage = Callback; data.hIcon = Paused() && pausedIcon_ ? pausedIcon_ : icon_;
-        lstrcpynW(data.szTip, Paused() ? UiText(L"HallJoy - Paused") : L"HallJoy", ARRAYSIZE(data.szTip));
+        lstrcpynW(data.szTip, Paused() ? UiText(L"Pulse - Paused") : L"Pulse", ARRAYSIZE(data.szTip));
         return data;
     }
     bool Add() {

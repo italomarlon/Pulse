@@ -668,7 +668,7 @@ void ExportProfile(HWND h, Page* st) {
     const auto suggested = st->selected + prof::kExportExtension;
     std::copy(suggested.begin(), suggested.end(), path.begin());
     OPENFILENAMEW of{ sizeof(of) };
-    const auto filters = FileDialogFilters({{UiText(L"HallJoy profile (*.hjprofile)"), L"*.hjprofile"}});
+    const auto filters = FileDialogFilters({{UiText(L"Pulse profile (*.hjprofile)"), L"*.hjprofile"}});
     of.hwndOwner = h; of.lpstrFilter = filters.c_str();
     of.lpstrDefExt = L"hjprofile"; of.lpstrFile = path.data(); of.nMaxFile = static_cast<DWORD>(path.size());
     of.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
@@ -682,7 +682,7 @@ void ImportProfile(HWND h, Page* st) {
     std::wstring path(32768, L'\0');
     OPENFILENAMEW of{ sizeof(of) };
     const auto filters = FileDialogFilters({
-        {UiText(L"HallJoy profile (*.hjprofile)"), L"*.hjprofile"}, {UiText(L"All files"), L"*.*"}});
+        {UiText(L"Pulse profile (*.hjprofile)"), L"*.hjprofile"}, {UiText(L"All files"), L"*.*"}});
     of.hwndOwner = h; of.lpstrFilter = filters.c_str();
     of.lpstrFile = path.data(); of.nMaxFile = static_cast<DWORD>(path.size());
     of.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;

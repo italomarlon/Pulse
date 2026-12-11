@@ -334,12 +334,12 @@ void IniUtil_ReportSaveFailure(
         wchar_t message[1024]{};
         swprintf_s(
             message,
-            L"HallJoy could not save %ls.\n\nStage: %ls\nWindows error: %lu\nFile: %ls\n\nThe previous file was kept unchanged.",
+            L"Pulse could not save %ls.\n\nStage: %ls\nWindows error: %lu\nFile: %ls\n\nThe previous file was kept unchanged.",
             kind,
             stage,
             static_cast<unsigned long>(result.nativeError),
             path);
-        MessageBoxW(GetActiveWindow(), message, UiText(L"HallJoy - save failed"), MB_OK | MB_ICONERROR);
+        MessageBoxW(GetActiveWindow(), message, UiText(L"Pulse - save failed"), MB_OK | MB_ICONERROR);
     }
 #endif
 }

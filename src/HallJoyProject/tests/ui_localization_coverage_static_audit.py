@@ -35,7 +35,7 @@ SINKS = {
 }
 # Product identity is an application name, not prose. Symbols such as X never match
 # the prose filter below. User values flowing as variables are deliberately retained.
-PRODUCT_NAMES = {"HallJoy", "ViGEmBus", "Discord", "OBS"}
+PRODUCT_NAMES = {"HallJoy", "Pulse", "ViGEmBus", "Discord", "OBS"}
 # The tester uses a dedicated formatted telemetry branch for these protocols,
 # so the generic status payload is never rendered for them.
 DEDICATED_TELEMETRY = {

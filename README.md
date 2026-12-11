@@ -1,4 +1,27 @@
-# HallJoy — Gamepad Mode for Analog Keyboards
+# Pulse
+
+Pulse turns analog and Hall Effect keyboards into a virtual Xbox controller,
+with a new purple "Vice City" look, mouse buttons on the controller (one input
+device for games such as Rocket League) and bug fixes.
+
+**Based on HallJoy.** Pulse is a modified version of
+[HallJoy](https://github.com/PashOK7/HallJoy) by PashOK7, distributed under the
+GNU Affero General Public License v3.0 (see `LICENSE`). Pulse is not made or
+endorsed by the HallJoy author. Its source code stays available under the same
+license.
+
+Changes in Pulse:
+
+- new name, icon and purple palette with a sunset depth gradient on keys;
+- **Mouse buttons to controller**: bind mouse buttons in Remap without Mouse to
+  Stick; bound buttons go only to the virtual controller;
+- data is stored in `%LOCALAPPDATA%\Pulse`, separate from HallJoy.
+
+The original HallJoy documentation follows.
+
+---
+
+## HallJoy — Gamepad Mode for Analog Keyboards
 
 HallJoy is a free, open-source Windows application that turns supported analog
 and Hall Effect keyboards into a fully configurable virtual Xbox controller

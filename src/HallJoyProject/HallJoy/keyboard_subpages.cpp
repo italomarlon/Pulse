@@ -303,7 +303,7 @@ LRESULT CALLBACK KeyboardSubpages_TesterPageProc(HWND hWnd, UINT msg, WPARAM wPa
                     0x373B, (unsigned)analog.mad68ProductId, mode, (unsigned)analog.mad68FirmwareVersion,
                     (unsigned)analog.mad68Coverage, (unsigned)analog.mad68PublishedKeys);
                 textLine(x, y, buf, lineH);
-                swprintf_s(buf, L"Analog resolution: device raw 0..1600 -> HallJoy %u levels | UAP/Wooting and other native sources remain enabled",
+                swprintf_s(buf, L"Analog resolution: device raw 0..1600 -> Pulse %u levels | UAP/Wooting and other native sources remain enabled",
                     (unsigned)analog.analogOutputLevels);
                 textLine(x, y, buf, lineH);
             }
@@ -318,7 +318,7 @@ LRESULT CALLBACK KeyboardSubpages_TesterPageProc(HWND hWnd, UINT msg, WPARAM wPa
                     (unsigned)analog.hex80AvgTransactionUs,
                     (unsigned)analog.hex80MaxTransactionUs);
                 textLine(x, y, buf, lineH);
-                swprintf_s(buf, L"Analog resolution: travel 0..%u -> HallJoy %u levels | 104 slots / 26 requests | packet age %u ms",
+                swprintf_s(buf, L"Analog resolution: travel 0..%u -> Pulse %u levels | 104 slots / 26 requests | packet age %u ms",
                     (unsigned)analog.hex80TravelMax,
                     (unsigned)analog.analogOutputLevels,
                     (unsigned)analog.hex80LastPacketAgeMs);
@@ -334,7 +334,7 @@ LRESULT CALLBACK KeyboardSubpages_TesterPageProc(HWND hWnd, UINT msg, WPARAM wPa
                     (unsigned long long)analog.addressedPollSuccess,
                     (unsigned long long)analog.addressedPollAttempts);
                 textLine(x, y, buf, lineH);
-                swprintf_s(buf, L"Analog transport: FF60:0061 | HID reports %u/%u bytes | response age %u ms | HallJoy %u levels",
+                swprintf_s(buf, L"Analog transport: FF60:0061 | HID reports %u/%u bytes | response age %u ms | Pulse %u levels",
                     (unsigned)analog.addressedInputReportBytes,
                     (unsigned)analog.addressedOutputReportBytes,
                     (unsigned)analog.addressedLastResponseAgeMs,
@@ -352,7 +352,7 @@ LRESULT CALLBACK KeyboardSubpages_TesterPageProc(HWND hWnd, UINT msg, WPARAM wPa
                     (unsigned)analog.sparkAvgRouteTxUs,
                     (unsigned)analog.sparkMaxRouteTxUs);
                 textLine(x, y, buf, lineH);
-                swprintf_s(buf, L"Analog resolution: HallJoy %u levels (0.1%%) | SparkLink raw full-scale %u..%u | rows %d/%d | ok/fail %u/%u",
+                swprintf_s(buf, L"Analog resolution: Pulse %u levels (0.1%%) | SparkLink raw full-scale %u..%u | rows %d/%d | ok/fail %u/%u",
                     (unsigned)analog.analogOutputLevels,
                     (unsigned)analog.sparkObservedRawMin,
                     (unsigned)analog.sparkObservedRawMax,
@@ -372,7 +372,7 @@ LRESULT CALLBACK KeyboardSubpages_TesterPageProc(HWND hWnd, UINT msg, WPARAM wPa
                     (unsigned)analog.sayoAvgDepthIntervalUs,
                     (unsigned)analog.sayoMaxDepthIntervalUs);
                 textLine(x, y, buf, lineH);
-                swprintf_s(buf, L"Analog resolution: HallJoy %u levels (0.1%%) | Sayo raw %u levels | native HID depth polling",
+                swprintf_s(buf, L"Analog resolution: Pulse %u levels (0.1%%) | Sayo raw %u levels | native HID depth polling",
                     (unsigned)analog.analogOutputLevels,
                     (unsigned)analog.sayoDepthRawLevels);
                 textLine(x, y, buf, lineH);
@@ -436,12 +436,12 @@ LRESULT CALLBACK KeyboardSubpages_TesterPageProc(HWND hWnd, UINT msg, WPARAM wPa
                 }
                 else if (analog.sdkInitialised)
                 {
-                    swprintf_s(buf, L"Analog input: Wooting Analog SDK | devices %d | HallJoy poll target %.1f Hz | keycode mode %d",
+                    swprintf_s(buf, L"Analog input: Wooting Analog SDK | devices %d | Pulse poll target %.1f Hz | keycode mode %d",
                         analog.deviceCount,
                         (double)analog.sdkPollHz10 / 10.0,
                         analog.keycodeMode);
                     textLine(x, y, buf, lineH);
-                    swprintf_s(buf, L"Analog resolution: HallJoy %u levels (0.1%%) | SDK float source | tracked raw/out peak %u/%u",
+                    swprintf_s(buf, L"Analog resolution: Pulse %u levels (0.1%%) | SDK float source | tracked raw/out peak %u/%u",
                         (unsigned)analog.analogOutputLevels,
                         (unsigned)analog.trackedMaxRawMilli,
                         (unsigned)analog.trackedMaxOutMilli);
@@ -3882,7 +3882,7 @@ LRESULT CALLBACK KeyboardSubpages_InputOverlayPageProc(HWND hWnd, UINT msg, WPAR
         st->lblStatus = CreateWindowW(L"STATIC", L"",
             WS_CHILD | WS_VISIBLE | SS_ENDELLIPSIS, 0, 0, 100, 20, hWnd, nullptr, hInst, nullptr);
         st->lblHint = CreateWindowW(L"STATIC",
-            UiText(L"Add the URL to OBS as a Browser Source. The page renders the current HallJoy keyboard layout and HE analog depth."),
+            UiText(L"Add the URL to OBS as a Browser Source. The page renders the current Pulse keyboard layout and HE analog depth."),
             WS_CHILD | WS_VISIBLE, 0, 0, 100, 20, hWnd, nullptr, hInst, nullptr);
         st->btnToggle = CreateWindowW(L"BUTTON", L"",
             WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW, 0, 0, 100, 28, hWnd, (HMENU)(INT_PTR)OVERLAY_ID_TOGGLE, hInst, nullptr);
@@ -4558,7 +4558,7 @@ static void Layout_SetUnsaved(LayoutPageState* st, bool on)
     if (st->btnSave)
     {
         const HWND host = GetParent(GetParent(st->btnSave));
-        std::wstring title = std::wstring(UiText(L"HallJoy - Layout Editor")) + L" - ";
+        std::wstring title = std::wstring(UiText(L"Pulse - Layout Editor")) + L" - ";
         title += KeyboardLayout_GetPresetDisplayName(st->editingPresetIdx);
         if (on) { title += L" - "; title += UiText(L"Unsaved changes"); }
         Layout_SetWindowTextIfChanged(host, title.c_str());
@@ -4857,7 +4857,7 @@ static INT_PTR CALLBACK Layout_SaveDialogProc(HWND dialog, UINT msg, WPARAM wPar
     switch (msg) {
     case WM_INITDIALOG: {
         UiTheme::ApplyToTopLevelWindow(dialog);
-        SetWindowTextW(dialog, UiText(L"HallJoy - Layout Editor"));
+        SetWindowTextW(dialog, UiText(L"Pulse - Layout Editor"));
         const int width = S(dialog, 520), height = S(dialog, 202);
         RECT frame{0, 0, width, height};
         AdjustWindowRectEx(&frame, (DWORD)GetWindowLongPtrW(dialog, GWL_STYLE), FALSE,
@@ -4882,7 +4882,7 @@ static INT_PTR CALLBACK Layout_SaveDialogProc(HWND dialog, UINT msg, WPARAM wPar
         control(L"STATIC", UiText(L"Save changes to this layout?"), SS_LEFT, 101, 24, 20, 472, 28);
         control(L"STATIC", (const wchar_t*)lParam, SS_LEFT | SS_ENDELLIPSIS | SS_NOPREFIX,
             102, 24, 58, 472, 24);
-        control(L"STATIC", UiText(L"This layout is shared by HallJoy and Input Overlay."), SS_LEFT,
+        control(L"STATIC", UiText(L"This layout is shared by Pulse and Input Overlay."), SS_LEFT,
             103, 24, 94, 472, 38);
         control(L"BUTTON", UiText(L"Save changes"), BS_OWNERDRAW | WS_TABSTOP, IDYES, 24, 150, 152, 32);
         control(L"BUTTON", UiText(L"Discard changes"), BS_OWNERDRAW | WS_TABSTOP, IDNO, 184, 150, 168, 32);
@@ -6648,7 +6648,7 @@ static void LayoutEditor_OpenWindow(HWND hOwnerPage, int presetIdx)
     g_hLayoutEditorWindow = CreateWindowExW(
         WS_EX_APPWINDOW,
         L"KeyboardLayoutEditorHost",
-        UiText(L"HallJoy - Layout Editor"),
+        UiText(L"Pulse - Layout Editor"),
         WS_OVERLAPPEDWINDOW | WS_VISIBLE,
         x, y, w, h,
         hOwnerTop, nullptr, hInst, &presetIdx);
@@ -7703,8 +7703,8 @@ static const wchar_t* Global_EngineRuntimeButtonText(halljoy::runtime_command::S
     using halljoy::runtime_command::State;
     switch (state)
     {
-    case State::Active: return L"Pause HallJoy";
-    case State::Paused: return L"Resume HallJoy";
+    case State::Active: return L"Pause Pulse";
+    case State::Paused: return L"Resume Pulse";
     case State::PauseFaulted: return L"Restart required";
     case State::PauseRequested:
     case State::Neutralizing:
@@ -8417,7 +8417,7 @@ static void Global_RenderContent(HWND hWnd, HDC hdc, const RECT&, void* user)
     CustomPage_DrawCheckbox(g, hdc, hWnd, st->rcDiagnosticLogging, UiText(L"Enable logging"),
         Settings_GetDiagnosticLogging(), true);
 #endif
-    CustomPage_DrawButton(g, hdc, st->rcHallJoyFolder, UiText(L"Open HallJoy folder"),
+    CustomPage_DrawButton(g, hdc, st->rcHallJoyFolder, UiText(L"Open Pulse folder"),
         st->hotId == GLOB_ID_HALLJOY_FOLDER, st->pressedId == GLOB_ID_HALLJOY_FOLDER, true);
     CustomPage_DrawButton(g, hdc, st->rcLicenses, UiText(L"Licenses"), st->hotId == GLOB_ID_LICENSES, st->pressedId == GLOB_ID_LICENSES, true);
     if (st->loggingError != ERROR_SUCCESS) {
@@ -9080,7 +9080,7 @@ LRESULT CALLBACK KeyboardSubpages_GlobalSettingsPageProc(HWND hWnd, UINT msg, WP
             if (!Global_ChangeLanguage(static_cast<halljoy::ui_language::Language>(selected))) {
                 PremiumCombo::SetCurSel(st->cmbLanguage, static_cast<int>(previous), false);
                 MessageBoxW(hWnd, UiText(L"Could not save the language. Your previous language is still selected."),
-                    L"HallJoy", MB_OK | MB_ICONWARNING);
+                    L"Pulse", MB_OK | MB_ICONWARNING);
                 return 0;
             }
             UiLanguageApply(GetAncestor(hWnd, GA_ROOT));
@@ -9170,7 +9170,7 @@ LRESULT CALLBACK KeyboardSubpages_GlobalSettingsPageProc(HWND hWnd, UINT msg, WP
             if (status != ERROR_SUCCESS) {
                 const auto message = UiCompose(L"Could not change Windows startup (error {0}).",
                     {std::to_wstring(status)});
-                MessageBoxW(hWnd, message.c_str(), L"HallJoy", MB_OK | MB_ICONWARNING);
+                MessageBoxW(hWnd, message.c_str(), L"Pulse", MB_OK | MB_ICONWARNING);
             }
             return 0;
         }
@@ -9182,7 +9182,7 @@ LRESULT CALLBACK KeyboardSubpages_GlobalSettingsPageProc(HWND hWnd, UINT msg, WP
             // WindowUpdate is atomic and never changes the active input profile.
             if (!SettingsIni_SaveWindow(AppPaths_SettingsIni().c_str())) {
                 if (minimize) Settings_SetMinimizeToTray(oldValue); else Settings_SetCloseToTray(oldValue);
-                MessageBoxW(hWnd, UiText(L"Could not save window behavior. The previous setting is unchanged."), L"HallJoy", MB_OK | MB_ICONWARNING);
+                MessageBoxW(hWnd, UiText(L"Could not save window behavior. The previous setting is unchanged."), L"Pulse", MB_OK | MB_ICONWARNING);
             }
             CustomPageSurface_MarkDirty(hWnd, &st->surface);
             return 0;
@@ -9216,7 +9216,7 @@ LRESULT CALLBACK KeyboardSubpages_GlobalSettingsPageProc(HWND hWnd, UINT msg, WP
                 nullptr, nullptr, SW_SHOWNORMAL)) <= 32) {
                 const std::wstring error = UiCompose(L"Could not open Discord. Try again or use the invite:\n{0}", {kDiscordInviteUrl});
                 MessageBoxW(hWnd, error.c_str(),
-                    L"HallJoy", MB_OK | MB_ICONWARNING);
+                    L"Pulse", MB_OK | MB_ICONWARNING);
             }
             return 0;
         }
@@ -9237,14 +9237,14 @@ LRESULT CALLBACK KeyboardSubpages_GlobalSettingsPageProc(HWND hWnd, UINT msg, WP
             const halljoy::main_input::ModalKeyboardBlock keyboardBlock;
             const int answer = MessageBoxW(
                 hWnd,
-                UiText(L"Reset all HallJoy settings to defaults?\n\n"
-                L"HallJoy will safely back up and reset:\n"
+                UiText(L"Reset all Pulse settings to defaults?\n\n"
+                L"Pulse will safely back up and reset:\n"
                 L"  - application and Input Overlay settings\n"
                 L"  - all keyboard and gamepad bindings\n"
                 L"  - global profiles and custom layouts\n"
                 L"  - curve presets\n\n"
-                L"HallJoy will then restart automatically. Your backup will be kept in the HallJoy data folder."),
-                UiText(L"Reset all HallJoy settings"),
+                L"Pulse will then restart automatically. Your backup will be kept in the Pulse data folder."),
+                UiText(L"Reset all Pulse settings"),
                 MB_ICONWARNING | MB_YESNO | MB_DEFBUTTON2);
             if (answer != IDYES)
                 return 0;
@@ -9255,9 +9255,9 @@ LRESULT CALLBACK KeyboardSubpages_GlobalSettingsPageProc(HWND hWnd, UINT msg, WP
             {
                 wchar_t message[256]{};
                 swprintf_s(message,
-                    UiText(L"HallJoy could not prepare the factory reset. No settings were changed.\n\nWindows error: %lu"),
+                    UiText(L"Pulse could not prepare the factory reset. No settings were changed.\n\nWindows error: %lu"),
                     static_cast<unsigned long>(error));
-                MessageBoxW(hWnd, message, UiText(L"HallJoy factory reset"), MB_ICONERROR | MB_OK);
+                MessageBoxW(hWnd, message, UiText(L"Pulse factory reset"), MB_ICONERROR | MB_OK);
                 return 0;
             }
 
@@ -9619,7 +9619,7 @@ bool KeyboardSubpages_TestLayoutPicker()
         KeyboardLayout_UpdateAutomatic(true,automaticTelemetry);
         SendMessageW(page,WM_APP_KEYBOARD_LAYOUT_CHANGED,0,0);
         ok &= !KeyboardLayout_IsAutomaticLocked() && IsWindowEnabled(picker.model) &&
-            wcsstr(KeyboardLayout_GetAutomaticStatus(),L"Multiple HallJoy-supported devices")!=nullptr;
+            wcsstr(KeyboardLayout_GetAutomaticStatus(),L"Multiple Pulse-supported devices")!=nullptr;
         KeyboardLayout_SetAutomatic(automaticWasEnabled);
 
     }
@@ -11751,7 +11751,7 @@ static std::vector<std::wstring> BuildAnalogDiagnosticsLines(
     wchar_t line[768]{};
 
     if (halljoy::keyboard_support::GetStatusSnapshot().analogSourceConnected)
-        lines.emplace_back(UiText(L"Analog keyboard: connected and visible to HallJoy."));
+        lines.emplace_back(UiText(L"Analog keyboard: connected and visible to Pulse."));
     else
         lines.emplace_back(UiText(L"Analog keyboard: not currently detected. If you have an analog keyboard, ask for support in Discord."));
 
@@ -11766,7 +11766,7 @@ static std::vector<std::wstring> BuildAnalogDiagnosticsLines(
             (unsigned)t.mad68Coverage, (unsigned)t.mad68PublishedKeys);
         lines.emplace_back(line);
         _snwprintf_s(line, _countof(line), _TRUNCATE,
-            UiText(L"  Analog scale: device raw 0..1600 | HallJoy normalized output %u levels | native A0 stream"),
+            UiText(L"  Analog scale: device raw 0..1600 | Pulse normalized output %u levels | native A0 stream"),
             (unsigned)t.analogOutputLevels);
         lines.emplace_back(line);
     }
@@ -11795,7 +11795,7 @@ static std::vector<std::wstring> BuildAnalogDiagnosticsLines(
                 (unsigned long long)t.hex80PollAttempts);
             lines.emplace_back(line);
             _snwprintf_s(line, _countof(line), _TRUNCATE,
-                UiText(L"  Analog scale: travel 0..%u (%u nominal levels) -> HallJoy %u levels | observed %u keys | active %u"),
+                UiText(L"  Analog scale: travel 0..%u (%u nominal levels) -> Pulse %u levels | observed %u keys | active %u"),
                 (unsigned)t.hex80TravelMax, (unsigned)t.hex80TravelMax + 1u,
                 (unsigned)t.analogOutputLevels, (unsigned)t.hex80ObservedKeys,
                 (unsigned)t.hex80ActiveKeys);
@@ -11826,7 +11826,7 @@ static std::vector<std::wstring> BuildAnalogDiagnosticsLines(
             (unsigned)t.addressedOutputReportBytes);
         lines.emplace_back(line);
         _snwprintf_s(line, _countof(line), _TRUNCATE,
-            UiText(L"  Up to 9 requested keys per packet | dynamic 0x83 map with QBZ-compatible fallback | HallJoy output %u levels"),
+            UiText(L"  Up to 9 requested keys per packet | dynamic 0x83 map with QBZ-compatible fallback | Pulse output %u levels"),
             (unsigned)t.analogOutputLevels);
         lines.emplace_back(line);
     }
@@ -11846,7 +11846,7 @@ static std::vector<std::wstring> BuildAnalogDiagnosticsLines(
             (unsigned)t.sparkRouteOk, (unsigned)t.sparkRouteFail);
         lines.emplace_back(line);
         _snwprintf_s(line, _countof(line), _TRUNCATE,
-            UiText(L"Last route: row %u, %s | HallJoy polling interval: %u ms"),
+            UiText(L"Last route: row %u, %s | Pulse polling interval: %u ms"),
             (unsigned)t.sparkLastRouteRow, t.sparkLastRouteOk ? UiText(L"ok") : UiText(L"failed"),
             (unsigned)Settings_GetPollingMs());
         lines.emplace_back(line);
@@ -11908,7 +11908,7 @@ static std::vector<std::wstring> BuildAnalogDiagnosticsLines(
     if (t.pluginHostAvailable && hasVisiblePluginDevice)
     {
         _snwprintf_s(line, _countof(line), _TRUNCATE,
-            UiText(L"Analog host: %ls | event-driven snapshot reads %.1f Hz | successful %.1f Hz | publish age %u ms | HallJoy realtime %u ms"),
+            UiText(L"Analog host: %ls | event-driven snapshot reads %.1f Hz | successful %.1f Hz | publish age %u ms | Pulse realtime %u ms"),
             t.pluginHostReady ? UiText(L"ready") : UiText(L"not ready"),
             (double)t.pluginHostPollHz10 / 10.0,
             (double)t.pluginHostSuccessfulPollHz10 / 10.0,
@@ -12015,13 +12015,13 @@ static std::vector<std::wstring> BuildAnalogDiagnosticsLines(
             if (d.nominalRawLevels != 0)
             {
                 _snwprintf_s(line, _countof(line), _TRUNCATE,
-                    UiText(L"  Analog scale: parser %u levels/key | HallJoy normalized output %u levels"),
+                    UiText(L"  Analog scale: parser %u levels/key | Pulse normalized output %u levels"),
                     (unsigned)d.nominalRawLevels, (unsigned)t.analogOutputLevels);
             }
             else
             {
                 _snwprintf_s(line, _countof(line), _TRUNCATE,
-                    UiText(L"  Analog scale: parser does not expose source resolution | HallJoy normalized output %u levels"),
+                    UiText(L"  Analog scale: parser does not expose source resolution | Pulse normalized output %u levels"),
                     (unsigned)t.analogOutputLevels);
             }
             lines.emplace_back(line);

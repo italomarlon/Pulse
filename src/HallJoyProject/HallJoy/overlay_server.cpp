@@ -1507,7 +1507,7 @@ static bool OverlayHandleClientRequest(SOCKET client, const OverlayHttpRequest& 
         const std::string sessionToken = OverlaySessionTokenCopy();
         std::string page = OverlayHtml();
         if (const auto title = page.find("</title>"); title != std::string::npos) {
-            const auto localized = Utf8FromWide(UiText(L"HallJoy Input Overlay"));
+            const auto localized = Utf8FromWide(UiText(L"Pulse Input Overlay"));
             std::string escaped;
             for (const char ch : localized) {
                 if (ch == '&') escaped += "&amp;";
@@ -1891,7 +1891,7 @@ static void OverlayThreadOnFault(
     {
     }
 
-    OutputDebugStringA("[HallJoy] overlay worker exception: ");
+    OutputDebugStringA("[Pulse] overlay worker exception: ");
     OutputDebugStringA(record.message);
     OutputDebugStringA("\r\n");
     try

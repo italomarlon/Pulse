@@ -36,7 +36,8 @@ jobs:
 
   windows-release:
     # Local release checks are mandatory; hosted Windows builds are opt-in.
-    if: github.event_name == 'workflow_dispatch'
+    # Pulse: also build on every push so each change yields a downloadable Pulse.exe.
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -46,13 +47,15 @@ jobs:
       - name: Build production x64
         shell: powershell
         run: .\tools\build.ps1
+      - name: Name the executable Pulse.exe
+        shell: powershell
+        run: Copy-Item build/bin/Release/x64/HallJoy.exe build/bin/Release/x64/Pulse.exe
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: github.event_name == 'workflow_dispatch'
         with:
-          name: HallJoy-Windows-x64
-          retention-days: 3
+          name: Pulse-Windows-x64
+          retention-days: 7
           path: |
-            build/bin/Release/x64/HallJoy.exe
+            build/bin/Release/x64/Pulse.exe
             build/bin/Release/x64/dependency-lock.json
             build/bin/Release/x64/THIRD_PARTY_NOTICES.md
             build/bin/Release/x64/LICENSE

@@ -164,13 +164,13 @@ inline void Applied(Reason reason) {
     Backend_SetVirtualGamepadCount(Settings_GetVirtualGamepadCount());
     Backend_SetVirtualGamepadsEnabled(Settings_GetVirtualGamepadsEnabled());
     if (mainWindow) {
-        SetWindowTextW(mainWindow, (L"HallJoy - " + GlobalProfiles_GetActiveName()).c_str());
+        SetWindowTextW(mainWindow, (L"Pulse - " + GlobalProfiles_GetActiveName()).c_str());
         constexpr UINT runtimeApplied = WM_APP + 483, requestSave = WM_APP + 1;
         SendMessageW(mainWindow, runtimeApplied, 0, 0);
         PostMessageW(mainWindow, requestSave, 0, 0);
     }
     if (session.catalog.notify && reason != Reason::User) {
-        lastNotice = UiCompose(L"HallJoy profile: {0}", {GlobalProfiles_GetActiveName()});
+        lastNotice = UiCompose(L"Pulse profile: {0}", {GlobalProfiles_GetActiveName()});
         notice::Show(lastNotice);
     }
     Changed(true);
@@ -339,7 +339,7 @@ inline void ReturnToAutomatic(Reason reason = Reason::User) {
     TrackGame();
     if (target.empty() || !Switch(target, reason)) {
         if (reason != Reason::User && session.catalog.notify) {
-            lastNotice = UiText(L"HallJoy profiles: automatic");
+            lastNotice = UiText(L"Pulse profiles: automatic");
             notice::Show(lastNotice);
         }
         Changed(false);

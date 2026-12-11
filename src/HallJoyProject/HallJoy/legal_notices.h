@@ -28,13 +28,15 @@ inline std::wstring HallJoyLegalText(HINSTANCE instance, int id)
 inline INT_PTR CALLBACK HallJoyLegalDialogProc(HWND window, UINT message, WPARAM wParam, LPARAM)
 {
     if (message == WM_INITDIALOG) {
-        SetWindowTextW(window, UiText(L"HallJoy licenses"));
+        SetWindowTextW(window, UiText(L"Pulse licenses"));
         SetDlgItemTextW(window, IDOK, UiText(L"Close"));
         auto license = HallJoyLegalText(GetModuleHandleW(nullptr), IDR_HALLJOY_LICENSE);
         auto notices = HallJoyLegalText(GetModuleHandleW(nullptr), IDR_THIRD_PARTY_NOTICES);
         std::wstring text = license.empty() || notices.empty()
             ? UiCompose(L"License resources could not be loaded. See {0}", {L"https://github.com/PashOK7/HallJoy"})
-            : notices + L"\r\n\r\n" + UiText(L"HallJoy license") + L"\r\n\r\n" + license;
+            : UiCompose(L"Pulse is based on HallJoy by PashOK7, licensed under AGPL-3.0. Original source: {0}",
+                  {L"https://github.com/PashOK7/HallJoy"}) + L"\r\n\r\n" +
+              notices + L"\r\n\r\n" + UiText(L"Pulse license") + L"\r\n\r\n" + license;
         SendDlgItemMessageW(window, IDC_LICENSE_TEXT, EM_SETLIMITTEXT, 0x7ffffffe, 0);
         SetDlgItemTextW(window, IDC_LICENSE_TEXT, text.c_str());
         return TRUE;
@@ -50,5 +52,5 @@ inline void HallJoyShowLicenses(HWND owner)
 {
     if (DialogBoxParamW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(IDD_LICENSES), owner,
         HallJoyLegalDialogProc, 0) == -1)
-        MessageBoxW(owner, UiText(L"Could not open license information."), L"HallJoy", MB_OK | MB_ICONERROR);
+        MessageBoxW(owner, UiText(L"Could not open license information."), L"Pulse", MB_OK | MB_ICONERROR);
 }

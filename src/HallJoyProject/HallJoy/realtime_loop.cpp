@@ -390,7 +390,7 @@ static void RealtimeThreadOnFault(
     StabilityTrace_WriteCritical(L"ERROR", L"realtime", L"worker.fault",
         L"kind=%u neutralized=1", static_cast<unsigned>(record.kind));
 
-    OutputDebugStringA("[HallJoy] realtime worker exception: ");
+    OutputDebugStringA("[Pulse] realtime worker exception: ");
     OutputDebugStringA(record.message);
     OutputDebugStringA("\r\n");
     try

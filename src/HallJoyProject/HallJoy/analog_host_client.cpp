@@ -1532,7 +1532,7 @@ namespace
             nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_WRITE_THROUGH, nullptr);
         if (file != INVALID_HANDLE_VALUE)
         {
-            WriteUtf8(file, L"HallJoy isolated analog host crash report");
+            WriteUtf8(file, L"Pulse isolated analog host crash report");
             SYSTEMTIME st{};
             GetLocalTime(&st);
             wchar_t line[1400]{};
@@ -1632,7 +1632,7 @@ namespace
                 WriteUtf8(file, line);
             }
             WriteUtf8(file, L"dump=HallJoyAnalogHostCrashLatest.dmp");
-            WriteUtf8(file, L"effect=only the isolated analog host terminates; HallJoy remains running and restarts it");
+            WriteUtf8(file, L"effect=only the isolated analog host terminates; Pulse remains running and restarts it");
             FlushFileBuffers(file);
             CloseHandle(file);
         }
@@ -2415,7 +2415,7 @@ namespace
             SetEvent(g_client.snapshotEvent);
         StabilityTrace_WriteCritical(L"ERROR", L"analog-host", L"parent_worker.fault",
             L"worker=%s error=0x%08lX neutralized=1 restart_blocked=1", worker, error);
-        OutputDebugStringA("[HallJoy] analog-host parent worker fault: ");
+        OutputDebugStringA("[Pulse] analog-host parent worker fault: ");
         OutputDebugStringA(message ? message : "unknown");
         OutputDebugStringA("\n");
     }

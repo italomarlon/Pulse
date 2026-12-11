@@ -26,28 +26,28 @@ inline constexpr UINT StatusMessage=WM_APP+382;
 enum class Status : unsigned { Searching, NotFound, Opening, Waiting, NoData, SingleKey, TwoKeys, Ready, WaitingAnalogRelease, TypingObserved, Finishing, Done, Incomplete, AnalogActive, BatchScanning, BatchEcho, BatchCandidate, UnknownTrace, RawCaptureFull, Fault };
 inline const wchar_t* StatusTitle(Status status) noexcept {
  switch(status){
- case Status::Searching:return L"HallJoy — Alumix 104: поиск устройства…";
- case Status::NotFound:return L"HallJoy — Alumix 104 не найден. Откройте лог";
- case Status::Opening:return L"HallJoy — Alumix 104: проверка соединения…";
- case Status::Waiting:return L"HallJoy — Alumix 104: нажмите клавишу";
- case Status::NoData:return L"HallJoy — Alumix 104: поток молчит; нажмите клавишу или закройте для лога";
- case Status::SingleKey:return L"HallJoy — Alumix 104: плавно нажмите и отпустите букву";
- case Status::TwoKeys:return L"HallJoy — Alumix 104: две буквы вместе; если этап стоит — закройте для лога";
- case Status::Ready:return L"HallJoy — Alumix 104: отпустите эти две буквы; если этап стоит — закройте для лога";
- case Status::WaitingAnalogRelease:return L"HallJoy — Alumix 104: буквы отпущены; жду освобождения датчиков";
- case Status::TypingObserved:return L"HallJoy — Alumix 104: отпускание подтверждено; сохраняю лог…";
- case Status::Finishing:return L"HallJoy — Alumix 104: выключаю режим и сохраняю лог…";
- case Status::Done:return L"HallJoy — Alumix 104: всё готово; пришлите HallJoy.log";
- case Status::Incomplete:return L"HallJoy — Alumix 104: данных мало. Откройте HallJoy.log";
- case Status::AnalogActive:return L"HallJoy — Alumix 104: аналог активен; проверьте геймпад, затем пришлите лог";
- case Status::BatchScanning:return L"HallJoy — Alumix 104: нажмите 2–6 букв вместе, отпускайте по одной";
- case Status::BatchEcho:return L"HallJoy — Alumix 104: 0x68 пока эхо; нажмите 2–6 букв, затем пришлите лог";
- case Status::BatchCandidate:return L"HallJoy — Alumix 104: данные найдены; отпустите буквы по одной, затем пришлите лог";
- case Status::UnknownTrace:return L"HallJoy — Alumix 104: запись HID-кадров; только тестовые буквы 2–6, затем закройте и пришлите лог";
- case Status::RawCaptureFull:return L"HallJoy — Alumix 104: кадры записаны; закройте и пришлите HallJoy.log";
- case Status::Fault:return L"HallJoy — Alumix 104: ошибка. Откройте HallJoy.log";
+ case Status::Searching:return L"Pulse — Alumix 104: поиск устройства…";
+ case Status::NotFound:return L"Pulse — Alumix 104 не найден. Откройте лог";
+ case Status::Opening:return L"Pulse — Alumix 104: проверка соединения…";
+ case Status::Waiting:return L"Pulse — Alumix 104: нажмите клавишу";
+ case Status::NoData:return L"Pulse — Alumix 104: поток молчит; нажмите клавишу или закройте для лога";
+ case Status::SingleKey:return L"Pulse — Alumix 104: плавно нажмите и отпустите букву";
+ case Status::TwoKeys:return L"Pulse — Alumix 104: две буквы вместе; если этап стоит — закройте для лога";
+ case Status::Ready:return L"Pulse — Alumix 104: отпустите эти две буквы; если этап стоит — закройте для лога";
+ case Status::WaitingAnalogRelease:return L"Pulse — Alumix 104: буквы отпущены; жду освобождения датчиков";
+ case Status::TypingObserved:return L"Pulse — Alumix 104: отпускание подтверждено; сохраняю лог…";
+ case Status::Finishing:return L"Pulse — Alumix 104: выключаю режим и сохраняю лог…";
+ case Status::Done:return L"Pulse — Alumix 104: всё готово; пришлите HallJoy.log";
+ case Status::Incomplete:return L"Pulse — Alumix 104: данных мало. Откройте HallJoy.log";
+ case Status::AnalogActive:return L"Pulse — Alumix 104: аналог активен; проверьте геймпад, затем пришлите лог";
+ case Status::BatchScanning:return L"Pulse — Alumix 104: нажмите 2–6 букв вместе, отпускайте по одной";
+ case Status::BatchEcho:return L"Pulse — Alumix 104: 0x68 пока эхо; нажмите 2–6 букв, затем пришлите лог";
+ case Status::BatchCandidate:return L"Pulse — Alumix 104: данные найдены; отпустите буквы по одной, затем пришлите лог";
+ case Status::UnknownTrace:return L"Pulse — Alumix 104: запись HID-кадров; только тестовые буквы 2–6, затем закройте и пришлите лог";
+ case Status::RawCaptureFull:return L"Pulse — Alumix 104: кадры записаны; закройте и пришлите HallJoy.log";
+ case Status::Fault:return L"Pulse — Alumix 104: ошибка. Откройте HallJoy.log";
  }
- return L"HallJoy";
+ return L"Pulse";
 }
 inline void BindWindow(HWND window) noexcept { statusWindow.store(window,std::memory_order_release); }
 inline void Show(Status status) noexcept {

@@ -225,7 +225,7 @@ inline bool Import(const std::wstring& source,Imported& out,std::wstring& error)
     if(IniUtil_IsSessionReadOnly()){error=UiText(L"Profiles cannot be changed in this session.");return false;}
     WIN32_FILE_ATTRIBUTE_DATA info{};
     if(!GetFileAttributesExW(source.c_str(),GetFileExInfoStandard,&info)||info.nFileSizeHigh||info.nFileSizeLow>1024*1024) {
-        error=UiText(L"This file is not a HallJoy profile.");return false;
+        error=UiText(L"This file is not a Pulse profile.");return false;
     }
     const auto stage=StagePath(L"Import");
     if(!CopyFileW(source.c_str(),stage.c_str(),TRUE)){error=UiText(L"Could not read the file.");return false;}
@@ -247,7 +247,7 @@ inline bool Import(const std::wstring& source,Imported& out,std::wstring& error)
         WritePrivateProfileStringW(nullptr,nullptr,nullptr,stage.c_str());
         ok=ValidBundle(stage);
     }
-    if(!ok){DeleteFileW(stage.c_str());error=UiText(L"This file is not a valid HallJoy profile.");return false;}
+    if(!ok){DeleteFileW(stage.c_str());error=UiText(L"This file is not a valid Pulse profile.");return false;}
     out.name=UniqueName(name);
     for(auto& r:out.rules)r.profile=out.name;
     ok=!out.name.empty()&&MoveFileExW(stage.c_str(),GlobalProfiles_GetSettingsPath(out.name).c_str(),MOVEFILE_COPY_ALLOWED|MOVEFILE_WRITE_THROUGH)!=FALSE;
@@ -270,7 +270,7 @@ struct Session {
         GlobalProfiles_Prepare(GlobalProfiles_GetActiveName(),checkpoint);
     }
     bool Store(Catalog next) {
-        if(readOnly||!SaveCatalog(next)){error=UiMessage(L"Could not save game associations. Check access to the HallJoy data folder.");return false;}
+        if(readOnly||!SaveCatalog(next)){error=UiMessage(L"Could not save game associations. Check access to the Pulse data folder.");return false;}
         catalog=std::move(next);error={};return true;
     }
     bool Assign(Rule rule) {

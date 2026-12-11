@@ -333,7 +333,7 @@ bool Start()
         g_running.store(false, std::memory_order_release);
         return false;
     }
-    DebugLog_Write(L"[rog.azoth96he.start] diagnostic_worker=%u; no HallJoy input ownership", threadId);
+    DebugLog_Write(L"[rog.azoth96he.start] diagnostic_worker=%u; no Pulse input ownership", threadId);
     return true;
 }
 

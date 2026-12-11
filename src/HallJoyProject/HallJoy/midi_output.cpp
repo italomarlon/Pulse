@@ -833,7 +833,7 @@ std::wstring MidiOutput_Status() {
     case MidiOutputState::Monitor: return UiText(L"Monitor only. Select a MIDI output.");
     case MidiOutputState::MissingPort: return UiText(L"Port missing or ambiguous. Reconnect it or select another.");
     case MidiOutputState::Error: return UiCompose(faulted.load()
-        ? L"MIDI error {0}. Toggle MIDI or restart HallJoy."
+        ? L"MIDI error {0}. Toggle MIDI or restart Pulse."
         : L"MIDI error {0}. Retrying.", {std::to_wstring(errorCode.load())});
     case MidiOutputState::Disabled: return UiText(L"MIDI device disabled");
     default: return UiText(L"MIDI output paused");

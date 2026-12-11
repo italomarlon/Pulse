@@ -31,9 +31,9 @@ namespace
         if (issues & BackendInitIssue_VigemBusMissing)
             text += UiText(L"- ViGEm Bus is missing.\n");
         if (issues & BackendInitIssue_PrivateUapUnavailable)
-            text += UiText(L"- HallJoy's embedded private analog runtime could not be prepared or loaded.\n");
+            text += UiText(L"- Pulse's embedded private analog runtime could not be prepared or loaded.\n");
         if (issues & BackendInitIssue_PrivateUapIncompatible)
-            text += UiText(L"- HallJoy's embedded private analog runtime has an incompatible ABI.\n");
+            text += UiText(L"- Pulse's embedded private analog runtime has an incompatible ABI.\n");
         if (issues & BackendInitIssue_PrivateUapNoDevices)
             text += UiText(L"- The private analog runtime found no supported analog device.\n");
         if (issues & BackendInitIssue_Unknown)
@@ -46,7 +46,7 @@ namespace
     void ShowPrivateRuntimeGuidance(HWND hwnd, std::uint32_t issues)
     {
         std::wstring details = BuildIssuesText(issues);
-        details += UiText(L"\nHallJoy uses its own embedded private runtime. Installing a system-wide Wooting Analog SDK or global UAP cannot repair this path.\n\n");
+        details += UiText(L"\nPulse uses its own embedded private runtime. Installing a system-wide Wooting Analog SDK or global UAP cannot repair this path.\n\n");
         const auto runtime = EmbeddedAnalogStack_GetRuntimeInfo();
         if (!runtime.pluginPath.empty())
         {
@@ -54,8 +54,8 @@ namespace
             details += runtime.pluginPath;
             details += L"\n\n";
         }
-        details += UiText(L"Reinstall the same HallJoy build if the embedded runtime remains unavailable. Native protocol backends can continue independently when supported hardware is present.");
-        MessageBoxW(hwnd, details.c_str(), UiText(L"HallJoy private analog runtime"), MB_OK | MB_ICONWARNING);
+        details += UiText(L"Reinstall the same Pulse build if the embedded runtime remains unavailable. Native protocol backends can continue independently when supported hardware is present.");
+        MessageBoxW(hwnd, details.c_str(), UiText(L"Pulse private analog runtime"), MB_OK | MB_ICONWARNING);
         DebugLog_Write(
             L"[deps] private UAP issue; system SDK install intentionally unavailable location=%s error=%lu",
             EmbeddedAnalogStack_RuntimeLocationName(runtime.location), runtime.lastError);
@@ -76,13 +76,13 @@ namespace
         const TASKDIALOG_BUTTON buttons[] = {
             { installButton,
               UiText(L"Install ViGEmBus 1.22.0 (recommended)\n"
-              L"Run the verified installer embedded in HallJoy. Windows will ask for administrator approval.") },
+              L"Run the verified installer embedded in Pulse. Windows will ask for administrator approval.") },
             { releasePageButton,
               UiText(L"Open the official release page\n"
               L"Use the browser to download and install ViGEmBus yourself.") },
             { continueButton,
               UiText(L"Continue without virtual gamepad output\n"
-              L"HallJoy will open without creating an Xbox controller.") },
+              L"Pulse will open without creating an Xbox controller.") },
         };
 
         TASKDIALOGCONFIG dialog{};
@@ -92,12 +92,12 @@ namespace
             TDF_ALLOW_DIALOG_CANCELLATION |
             TDF_POSITION_RELATIVE_TO_WINDOW;
         dialog.dwCommonButtons = TDCBF_CANCEL_BUTTON;
-        dialog.pszWindowTitle = UiText(L"HallJoy dependency required");
+        dialog.pszWindowTitle = UiText(L"Pulse dependency required");
         dialog.pszMainIcon = TD_SHIELD_ICON;
         dialog.pszMainInstruction =
             UiText(L"ViGEmBus is required for the virtual Xbox controller");
         dialog.pszContent =
-            UiText(L"HallJoy includes the official ViGEmBus 1.22.0 installer. "
+            UiText(L"Pulse includes the official ViGEmBus 1.22.0 installer. "
             L"Its SHA-256 and Windows publisher signature are verified before launch. "
             L"No download is required.");
         dialog.cButtons = static_cast<UINT>(std::size(buttons));
@@ -121,10 +121,10 @@ namespace
 
         const int fallback = MessageBoxW(hwnd,
             UiText(L"ViGEmBus is required for the virtual Xbox controller.\n\n"
-            L"Yes: install the verified copy embedded in HallJoy.\n"
+            L"Yes: install the verified copy embedded in Pulse.\n"
             L"No: open the official ViGEmBus 1.22.0 page.\n"
             L"Cancel: continue without virtual gamepad output."),
-            UiText(L"HallJoy dependency required"),
+            UiText(L"Pulse dependency required"),
             MB_YESNOCANCEL | MB_ICONWARNING | MB_DEFBUTTON1);
         if (fallback == IDYES)
             return VigemUserAction::Install;
@@ -146,7 +146,7 @@ namespace
         {
             const auto text = UiCompose(L"Windows could not open the official ViGEmBus page.\n\n{0}",
                 {halljoy::deps::kPinnedVigemReleasePage});
-            MessageBoxW(hwnd, text.c_str(), L"HallJoy", MB_OK | MB_ICONERROR);
+            MessageBoxW(hwnd, text.c_str(), L"Pulse", MB_OK | MB_ICONERROR);
         }
         return ok;
     }
@@ -157,22 +157,22 @@ namespace
         std::wstring text;
         if (result.status == EmbeddedVigemInstallStatus::UserCancelled)
         {
-            text = UiText(L"Installation was cancelled. HallJoy will continue without virtual gamepad output.");
+            text = UiText(L"Installation was cancelled. Pulse will continue without virtual gamepad output.");
         }
         else if (result.status == EmbeddedVigemInstallStatus::TimedOut)
         {
-            text = UiText(L"The installer is still running. Finish it, then restart HallJoy.");
+            text = UiText(L"The installer is still running. Finish it, then restart Pulse.");
         }
         else if (result.status == EmbeddedVigemInstallStatus::ResourceInvalid ||
                  result.status == EmbeddedVigemInstallStatus::SignatureInvalid)
         {
-            text = UiText(L"HallJoy refused to run the embedded installer because its integrity or publisher signature could not be verified. Re-download the same HallJoy release.");
+            text = UiText(L"Pulse refused to run the embedded installer because its integrity or publisher signature could not be verified. Re-download the same Pulse release.");
         }
         else
         {
-            text = UiText(L"ViGEmBus installation did not complete successfully. You can retry by restarting HallJoy or use the official release page.");
+            text = UiText(L"ViGEmBus installation did not complete successfully. You can retry by restarting Pulse or use the official release page.");
         }
-        MessageBoxW(hwnd, text.c_str(), UiText(L"HallJoy ViGEmBus installation"),
+        MessageBoxW(hwnd, text.c_str(), UiText(L"Pulse ViGEmBus installation"),
             MB_OK | MB_ICONWARNING);
     }
 
@@ -197,8 +197,8 @@ namespace
         {
             MessageBoxW(hwnd,
                 UiText(L"ViGEmBus installation completed and Windows requires a restart.\n\n"
-                L"Restart Windows, then launch HallJoy again."),
-                UiText(L"HallJoy ViGEmBus installation"),
+                L"Restart Windows, then launch Pulse again."),
+                UiText(L"Pulse ViGEmBus installation"),
                 MB_OK | MB_ICONINFORMATION);
             return DependencyGuidanceResult::ManualInstallRequired;
         }

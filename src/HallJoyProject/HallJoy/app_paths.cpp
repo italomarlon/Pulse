@@ -93,7 +93,7 @@ namespace
                 nullptr);
             if (file != INVALID_HANDLE_VALUE)
             {
-                const char probe[] = "HallJoy";
+                const char probe[] = "Pulse";
                 DWORD written = 0;
                 const bool ok = WriteFile(file, probe, sizeof(probe), &written, nullptr) != FALSE &&
                     written == sizeof(probe) && FlushFileBuffers(file) != FALSE;
@@ -112,7 +112,7 @@ namespace
         PWSTR raw = nullptr;
         if (FAILED(SHGetKnownFolderPath(FOLDERID_LocalAppData, KF_FLAG_DEFAULT, nullptr, &raw)) || !raw)
             return {};
-        std::wstring root = (fs::path(raw) / L"HallJoy").wstring();
+        std::wstring root = (fs::path(raw) / L"Pulse").wstring();
         CoTaskMemFree(raw);
         return root;
     }

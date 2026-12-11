@@ -209,7 +209,7 @@ static DWORD WINAPI ShutdownWatchdogThreadProc(void* parameter) noexcept
     {
         // This is the final containment boundary. Do not call any logger here:
         // shutdown may be stuck while holding an arbitrary logger/CRT lock.
-        OutputDebugStringW(L"[HallJoy] shutdown watchdog deadline exceeded; terminating process\n");
+        OutputDebugStringW(L"[Pulse] shutdown watchdog deadline exceeded; terminating process\n");
         TerminateProcess(GetCurrentProcess(), kShutdownWatchdogExitCode);
     }
     return 0;
@@ -1892,8 +1892,8 @@ static LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM l
             using halljoy::tray::Action;
             const auto state = halljoy::engine_runtime::EngineRuntimeOwner_Snapshot().state;
             const bool active = state == State::Active, paused = state == State::Paused;
-            const wchar_t* text = active ? L"Pause HallJoy" : paused ? L"Resume HallJoy" :
-                state == State::PauseFaulted ? L"Restart required" : L"HallJoy is changing state...";
+            const wchar_t* text = active ? L"Pause Pulse" : paused ? L"Resume Pulse" :
+                state == State::PauseFaulted ? L"Restart required" : L"Pulse is changing state...";
             const auto action = g_tray.ContextMenu({ text, active || paused, paused, OverlayServer_IsRunning() });
             // A menu pumps messages: honor the selected action, never invert a newer state.
             const auto current = halljoy::engine_runtime::EngineRuntimeOwner_Snapshot().state;
@@ -1916,7 +1916,7 @@ static LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM l
                     g_tray.Restore();
                     const auto detail = OverlayServer_GetLastError();
                     const auto error = UiCompose(L"Input Overlay could not complete the action.\n\n{0}", {UiText(detail.c_str())});
-                    MessageBoxW(hwnd, error.c_str(), L"HallJoy", MB_OK | MB_ICONWARNING);
+                    MessageBoxW(hwnd, error.c_str(), L"Pulse", MB_OK | MB_ICONWARNING);
                 }
             }
             else if (action == Action::Exit && KeyboardUI_CloseLayoutEditor()) DestroyWindow(hwnd);
@@ -2575,7 +2575,7 @@ static LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM l
         if (Settings_GetCloseToTray() && !g_relaunchAfterExit.load(std::memory_order_acquire)) {
             SaveMainWindowPlacement(hwnd);
             if (!g_tray.Hide()) MessageBoxW(hwnd,
-                UiText(L"The system tray is unavailable. HallJoy will stay open."), L"HallJoy", MB_OK | MB_ICONWARNING);
+                UiText(L"The system tray is unavailable. Pulse will stay open."), L"Pulse", MB_OK | MB_ICONWARNING);
             return 0;
         }
         StabilityTrace_WriteCritical(L"INFO", L"app", L"window.close",
@@ -2626,9 +2626,9 @@ int App_Run(HINSTANCE hInst, int nCmdShow, bool windowsStartup)
             return 1;
 #endif
         MessageBoxW(nullptr,
-            UiText(L"HallJoy could not prepare its writable data folder or safely migrate existing settings.\n\n"
+            UiText(L"Pulse could not prepare its writable data folder or safely migrate existing settings.\n\n"
             L"No legacy files were deleted. Check folder permissions and try again."),
-            UiText(L"HallJoy storage error"),
+            UiText(L"Pulse storage error"),
             MB_ICONERROR | MB_OK);
         return 1;
     }
@@ -2662,18 +2662,18 @@ int App_Run(HINSTANCE hInst, int nCmdShow, bool windowsStartup)
         if (factoryReset.rollbackComplete)
         {
             MessageBoxW(nullptr,
-                UiText(L"HallJoy could not safely reset its settings. No partial reset was accepted.\n\n"
+                UiText(L"Pulse could not safely reset its settings. No partial reset was accepted.\n\n"
                 L"Your original files were restored. Check folder permissions and try again."),
-                UiText(L"HallJoy factory reset"),
+                UiText(L"Pulse factory reset"),
                 MB_ICONERROR | MB_OK);
         }
         else
         {
             std::wstring message =
-                L"HallJoy stopped the reset, but Windows also prevented a complete automatic rollback.\n\n"
-                L"Do not remove any files. Check this recovery folder and the HallJoy logs:\n";
+                L"Pulse stopped the reset, but Windows also prevented a complete automatic rollback.\n\n"
+                L"Do not remove any files. Check this recovery folder and the Pulse logs:\n";
             message += factoryReset.backupRoot.empty() ? AppPaths_DataRoot() : factoryReset.backupRoot;
-            MessageBoxW(nullptr, message.c_str(), UiText(L"HallJoy factory reset recovery required"),
+            MessageBoxW(nullptr, message.c_str(), UiText(L"Pulse factory reset recovery required"),
                 MB_ICONERROR | MB_OK);
         }
         return 1;
@@ -2810,9 +2810,9 @@ int App_Run(HINSTANCE hInst, int nCmdShow, bool windowsStartup)
         0,
         wc.lpszClassName,
 #if defined(HALLJOY_INPUT_PATH_DIAGNOSTIC)
-        UiText(L"HallJoy - Input path diagnostic (automatic logging)"),
+        UiText(L"Pulse - Input path diagnostic (automatic logging)"),
 #else
-        L"HallJoy",
+        L"Pulse",
 #endif
         WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
         x, y,
@@ -2870,21 +2870,21 @@ int App_Run(HINSTANCE hInst, int nCmdShow, bool windowsStartup)
 #if !defined(HALLJOY_ANALOG_SIMULATOR)
     if (startupProfile.recovered || !startupProfile.writable) {
         std::wstring message = startupProfile.writable
-            ? UiText(L"HallJoy recovered the settings it could read and reset any unavailable data.\n\n"
+            ? UiText(L"Pulse recovered the settings it could read and reset any unavailable data.\n\n"
               L"Please check your bindings before playing. Other saved profiles and layouts were not removed.")
-            : UiText(L"HallJoy is running, but Windows prevented safe recovery or saving.\n\n"
+            : UiText(L"Pulse is running, but Windows prevented safe recovery or saving.\n\n"
               L"Your existing files were not replaced without a backup. Changes in this session will not be saved.");
         if (!startupProfile.backupPath.empty()) message = UiCompose(L"{0}\n\nRecovery files:\n{1}", {message, startupProfile.backupPath});
-        MessageBoxW(hwnd, message.c_str(), UiText(L"HallJoy settings recovery"), MB_OK | MB_ICONINFORMATION);
+        MessageBoxW(hwnd, message.c_str(), UiText(L"Pulse settings recovery"), MB_OK | MB_ICONINFORMATION);
     }
 #endif
 
     if (factoryReset.status == FactoryResetApplyStatus::Applied)
     {
         const auto message = UiCompose(
-            L"All HallJoy settings were reset to defaults.\n\nYour previous settings were backed up to:\n{0}",
+            L"All Pulse settings were reset to defaults.\n\nYour previous settings were backed up to:\n{0}",
             {factoryReset.backupRoot});
-        MessageBoxW(hwnd, message.c_str(), UiText(L"HallJoy factory reset"), MB_ICONINFORMATION | MB_OK);
+        MessageBoxW(hwnd, message.c_str(), UiText(L"Pulse factory reset"), MB_ICONINFORMATION | MB_OK);
     }
 
     DebugLog_Write(L"[app] RefreshLowLevelHooks begin");

@@ -285,10 +285,10 @@ static std::wstring UnsupportedTitle() {
 static const wchar_t* UnsupportedBody() {
     const auto* name=halljoy::keyboard_support::UnsupportedName(halljoy::keyboard_support::GetStatusSnapshot().unsupportedModel);
     if(name && wcscmp(name,L"ASUS ROG Falcata")==0)
-        return UiText(L"HallJoy does not support analog input on the reviewed stock firmware (8.00.24). The keyboard still works for normal typing.");
+        return UiText(L"Pulse does not support analog input on the reviewed stock firmware (8.00.24). The keyboard still works for normal typing.");
     if(name && wcscmp(name,L"AULA F75 HE")==0)
-        return UiText(L"No usable analog input was found on the reviewed stock firmware. HallJoy support is unavailable; the keyboard keeps working normally. Research is preserved.");
-    return UiText(L"HallJoy has checked this keyboard: its firmware does not provide analog key travel that HallJoy can use, so this keyboard will not be supported. It keeps working as a normal keyboard.");
+        return UiText(L"No usable analog input was found on the reviewed stock firmware. Pulse support is unavailable; the keyboard keeps working normally. Research is preserved.");
+    return UiText(L"Pulse has checked this keyboard: its firmware does not provide analog key travel that Pulse can use, so this keyboard will not be supported. It keeps working as a normal keyboard.");
 }
 static std::wstring FrozenSupportTitle() {
     if(Mix87LimitedVisible()) return UiCompose(L"{0}: limited analog", {L"MCHOSE Mix87 III"});
@@ -341,33 +341,33 @@ static std::wstring FrozenSupportTitle() {
     }
 }
 static const wchar_t* FrozenSupportBody() {
-    if(CorsairLimitedVisible()) return UiText(L"Stock firmware 2.8.171; 0.1 mm depth steps. Close CORSAIR WEB HUB and other keyboard apps. Do not recalibrate or change switches/settings while HallJoy is active; pause and resume afterwards. Typing latency and USB behavior still need hardware testing.");
-    if(Mix87LimitedVisible()) return UiText(L"Very shallow presses are not reported by this firmware. Analog mode is saved in the keyboard and stays enabled after closing HallJoy.");
-    if(Mad68LimitedVisible()) return UiText(L"This firmware has no suitable analog protocol. This is the best available method: shallow input is lost, small changes are delayed, and normal typing is blocked. Exit HallJoy to restore typing.");
-    if(NuPhyVirtualGamepadVisible()) return UiText(L"HallJoy is not receiving analog key travel from this keyboard. Turn off Virtual Gamepad in NuPhy IO and reconnect the keyboard.");
-    if(KeyboardBusyVisible())return UiText(L"Windows reported a sharing or lock violation on a keyboard HID interface. HallJoy will retry automatically. The log records where access failed.");
+    if(CorsairLimitedVisible()) return UiText(L"Stock firmware 2.8.171; 0.1 mm depth steps. Close CORSAIR WEB HUB and other keyboard apps. Do not recalibrate or change switches/settings while Pulse is active; pause and resume afterwards. Typing latency and USB behavior still need hardware testing.");
+    if(Mix87LimitedVisible()) return UiText(L"Very shallow presses are not reported by this firmware. Analog mode is saved in the keyboard and stays enabled after closing Pulse.");
+    if(Mad68LimitedVisible()) return UiText(L"This firmware has no suitable analog protocol. This is the best available method: shallow input is lost, small changes are delayed, and normal typing is blocked. Exit Pulse to restore typing.");
+    if(NuPhyVirtualGamepadVisible()) return UiText(L"Pulse is not receiving analog key travel from this keyboard. Turn off Virtual Gamepad in NuPhy IO and reconnect the keyboard.");
+    if(KeyboardBusyVisible())return UiText(L"Windows reported a sharing or lock violation on a keyboard HID interface. Pulse will retry automatically. The log records where access failed.");
     if(CommunicationWarningVisible())return UiText(L"Another app may be interfering. Close keyboard configuration apps and browser configurator tabs, then try again. Keep software required for analog input running. If this continues, check the USB connection.");
     const auto models=halljoy::keyboard_support::GetStatusSnapshot().frozenModels;
     if(models & (halljoy::keyboard_support::WomierDepthPending | halljoy::keyboard_support::MchoseDepthPending | halljoy::keyboard_support::UrxDepthPending))
-        return UiText(L"HallJoy identified your keyboard. Press a key to check analog input. If this message stays on screen, click Open log.");
+        return UiText(L"Pulse identified your keyboard. Press a key to check analog input. If this message stays on screen, click Open log.");
     if(models & halljoy::keyboard_support::CorsairK70TklPending)
-        return UiText(L"HallJoy found the keyboard. The analog check requires stock firmware 1.12.54 and ANSI, ISO or JIS. Open log and send HallJoy.log if it fails to connect.");
+        return UiText(L"Pulse found the keyboard. The analog check requires stock firmware 1.12.54 and ANSI, ISO or JIS. Open log and send HallJoy.log if it fails to connect.");
     if(models & halljoy::keyboard_support::CorsairVanguardPending)
-        return UiText(L"HallJoy found the keyboard but has not validated its firmware, layout, calibration and live sensor data. Open log and send HallJoy.log. Only reviewed firmware 2.8.171 and ANSI/ISO/JIS layouts are admitted.");
+        return UiText(L"Pulse found the keyboard but has not validated its firmware, layout, calibration and live sensor data. Open log and send HallJoy.log. Only reviewed firmware 2.8.171 and ANSI/ISO/JIS layouts are admitted.");
     if(Alumix68Unverified())
         return UiText(L"Red Square Alumix 68 is connected, but this firmware version is not recognized. Analog input is not enabled to avoid reading the wrong data. Report the HallJoy.log on Discord so this version can be added.");
     if(models==halljoy::keyboard_support::Alumix104Research)
-        return UiText(L"Keyboard detected. Analog input is not confirmed yet. Press the test keys. When the window title asks for the log, close HallJoy and send HallJoy.log.");
+        return UiText(L"Keyboard detected. Analog input is not confirmed yet. Press the test keys. When the window title asks for the log, close Pulse and send HallJoy.log.");
     if(models & halljoy::keyboard_support::MadlionsNano68Pro)
-        return UiText(L"Tested firmware image: stock v1.08. Close FGG HUB before using HallJoy. Pause HallJoy before changing keyboard settings.");
+        return UiText(L"Tested firmware image: stock v1.08. Close FGG HUB before using Pulse. Pause Pulse before changing keyboard settings.");
     if(models & halljoy::keyboard_support::FuryCubeM30)
-        return UiText(L"Requires the first keyboard profile and reviewed firmware 1.11. Pause HallJoy before changing keyboard settings.");
+        return UiText(L"Requires the first keyboard profile and reviewed firmware 1.11. Pause Pulse before changing keyboard settings.");
     if(models & halljoy::keyboard_support::AulaWin68Standard)
-        return UiText(L"USB analog uses the factory key positions. Close the AULA web configurator before using HallJoy. This model still needs hardware testing.");
+        return UiText(L"USB analog uses the factory key positions. Close the AULA web configurator before using Pulse. This model still needs hardware testing.");
     if(models==halljoy::keyboard_support::TartarusPro)
-        return UiText(L"Support is enabled; hardware testing is incomplete. Keep Razer Synapse running. HallJoy uses factory key positions; Synapse remaps are not imported.");
+        return UiText(L"Support is enabled; hardware testing is incomplete. Keep Razer Synapse running. Pulse uses factory key positions; Synapse remaps are not imported.");
     if(models==halljoy::keyboard_support::GenericProtocol)
-        return UiText(L"This keyboard is not in HallJoy's list, but it uses a supported protocol, so analog input is enabled. Key positions come from the keyboard itself; range and behavior are not verified. Report it on Discord with HallJoy.log so the model can be added.");
+        return UiText(L"This keyboard is not in Pulse's list, but it uses a supported protocol, so analog input is enabled. Key positions come from the keyboard itself; range and behavior are not verified. Report it on Discord with HallJoy.log so the model can be added.");
     if(models==halljoy::keyboard_support::NuPhy)
         return UiText(L"The analog report mapping for this firmware is not verified. This model is not yet listed as supported. Report problems on Discord.");
     if(models==halljoy::keyboard_support::FamilyCandidate)
@@ -770,13 +770,13 @@ static LRESULT CALLBACK SupportBannerProc(HWND hWnd, UINT msg, WPARAM wParam, LP
             GetSystemDirectoryW(system, _countof(system));
             const auto editor = std::wstring(system) + L"\\notepad.exe";
             if (reinterpret_cast<INT_PTR>(ShellExecuteW(hWnd, L"open", editor.c_str(), argument.c_str(), nullptr, SW_SHOWNORMAL)) > 32) return 0;
-            MessageBoxW(hWnd, UiText(L"Could not open the log in Notepad. Use Open HallJoy folder in Global settings."), L"HallJoy", MB_ICONWARNING);
+            MessageBoxW(hWnd, UiText(L"Could not open the log in Notepad. Use Open Pulse folder in Global settings."), L"Pulse", MB_ICONWARNING);
         } else {
             wchar_t error[256]{};
             const DWORD errorCode = SupportLog_LastError();
             if (errorCode) swprintf_s(error, UiText(L"Could not save the support log. Windows error: %lu. Please try again."), errorCode);
             else wcscpy_s(error, UiText(L"Saving the support log timed out. Please try again."));
-            MessageBoxW(hWnd, error, L"HallJoy", MB_ICONWARNING);
+            MessageBoxW(hWnd, error, L"Pulse", MB_ICONWARNING);
         }
         return 0;
     }
@@ -938,17 +938,17 @@ static LRESULT CALLBACK SupportBannerProc(HWND hWnd, UINT msg, WPARAM wParam, LP
                 g_supportLogRequest = SupportLog_RequestSnapshot();
                 g_supportLogDeadline = GetTickCount64() + 12000;
                 if (!SetTimer(hWnd, kSupportLogTimer, 100, nullptr))
-                    MessageBoxW(hWnd, UiText(L"Could not open the log. Please try again."), L"HallJoy", MB_ICONWARNING);
+                    MessageBoxW(hWnd, UiText(L"Could not open the log. Please try again."), L"Pulse", MB_ICONWARNING);
             }
             else if (hit == SupportBannerAction::Copy)
             {
                 if (!SupportBanner_CopyInvite(hWnd))
-                    MessageBoxW(hWnd, UiText(L"Could not copy the Discord invite. Please try again."), L"HallJoy", MB_ICONWARNING);
+                    MessageBoxW(hWnd, UiText(L"Could not copy the Discord invite. Please try again."), L"Pulse", MB_ICONWARNING);
             }
             else if (reinterpret_cast<INT_PTR>(ShellExecuteW(hWnd, L"open", kDiscordInviteUrl,
                 nullptr, nullptr, SW_SHOWNORMAL)) <= 32)
             {
-                MessageBoxW(hWnd, UiText(L"Could not open the Discord invite. Please copy the link instead."), L"HallJoy", MB_ICONWARNING);
+                MessageBoxW(hWnd, UiText(L"Could not open the Discord invite. Please copy the link instead."), L"Pulse", MB_ICONWARNING);
             }
         }
         return 0;
@@ -1366,7 +1366,7 @@ static LRESULT CALLBACK PausePreviewProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM 
             // A failed start is not a pause the user asked for: say so.
             const int startFailure = fault ? 0 : App_EngineStartFailure();
             CustomPage_DrawText(dc, fault ? UiText(L"Restart required") : !PausePreview_CanResume(*state) ? UiText(L"Resuming…") :
-                startFailure ? UiText(L"Input could not start") : UiText(L"HallJoy is paused"),
+                startFailure ? UiText(L"Input could not start") : UiText(L"Pulse is paused"),
                 title, RGB(250, 219, 166), DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
             RECT detail{ title.left, title.bottom, title.right, rc.bottom - S(hwnd, 14) };
             SelectObject(dc, state->body ? state->body : GetStockObject(SYSTEM_FONT));

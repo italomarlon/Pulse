@@ -429,7 +429,7 @@ DWORD WINAPI Run(void*) noexcept {
 #if !defined(HALLJOY_RUST_MAPPING)
                                 const bool haveTraceEvidence = !traceEvidence.empty();
 #endif
-                                sprintf_s(header.data(),header.size(),"HallJoy " HALLJOY_VERSION_STRING_FULL " support report schema=2 utc=%04u-%02u-%02uT%02u:%02u:%02uZ bounded_history=512 bounded_state=512 no_keyboard_text=1 raw_hid_payload=%u bound_key_trace=%u midi_velocity_trace=%u",snapshotUtc.wYear,snapshotUtc.wMonth,snapshotUtc.wDay,snapshotUtc.wHour,snapshotUtc.wMinute,snapshotUtc.wSecond,rawHidPayload?1u:0u,haveTraceEvidence?1u:0u,midiEvidenceProvider.load()?1u:0u);
+                                sprintf_s(header.data(),header.size(),"Pulse " HALLJOY_VERSION_STRING_FULL " support report schema=2 utc=%04u-%02u-%02uT%02u:%02u:%02uZ bounded_history=512 bounded_state=512 no_keyboard_text=1 raw_hid_payload=%u bound_key_trace=%u midi_velocity_trace=%u",snapshotUtc.wYear,snapshotUtc.wMonth,snapshotUtc.wDay,snapshotUtc.wHour,snapshotUtc.wMinute,snapshotUtc.wSecond,rawHidPayload?1u:0u,haveTraceEvidence?1u:0u,midiEvidenceProvider.load()?1u:0u);
                                 ok=WriteLine(file,header); fileBytes=DWORD(strlen(header.data())+2);
                                 for (const auto& line : researchEvidence) { if (!ok || !(ok=WriteLine(file,line))) break; fileBytes += DWORD(strlen(line.data())+2); }
 #if defined(HALLJOY_RUST_MAPPING)

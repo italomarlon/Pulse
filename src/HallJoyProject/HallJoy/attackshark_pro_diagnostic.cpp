@@ -912,12 +912,12 @@ void SharkDiagnostic_UpdateWindow(HWND window) noexcept {
  const bool playable=shared && halljoy::sharkplay::Supported(Load(shared->identity),Load(shared->usb));
  if((state==2 || state==3) && !playable)state=5;
  if(previous==state)return;previous=state;
- const wchar_t* titles[]={L"HallJoy",L"HallJoy - ATTACK SHARK test: connect by USB; close the vendor driver",
-  L"HallJoy - ATTACK SHARK: analog active; diagnostic log recording",
-  L"HallJoy - ATTACK SHARK: movement recorded; close and send HallJoy.log",
-  L"HallJoy - ATTACK SHARK: cannot write HallJoy.log; use a writable folder",
-  L"HallJoy - ATTACK SHARK: device busy or revision unrecognized; close driver; log retained",
-  L"HallJoy - ATTACK SHARK: read interrupted; retrying; log retained"};
+ const wchar_t* titles[]={L"Pulse",L"Pulse - ATTACK SHARK test: connect by USB; close the vendor driver",
+  L"Pulse - ATTACK SHARK: analog active; diagnostic log recording",
+  L"Pulse - ATTACK SHARK: movement recorded; close and send HallJoy.log",
+  L"Pulse - ATTACK SHARK: cannot write HallJoy.log; use a writable folder",
+  L"Pulse - ATTACK SHARK: device busy or revision unrecognized; close driver; log retained",
+  L"Pulse - ATTACK SHARK: read interrupted; retrying; log retained"};
  SetWindowTextW(window,titles[std::min(state,6u)]);
 }
 

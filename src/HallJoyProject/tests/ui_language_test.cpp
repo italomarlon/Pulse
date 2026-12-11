@@ -41,7 +41,7 @@ int main() {
     constexpr const wchar_t* localizedLabels[] = {
         L"Choose brand", L"Choose model", L"Same as main layout", L"+ Create New Layout...",
         L"Save changes to this layout?", L"ViGEmBus is required for the virtual Xbox controller",
-        L"HallJoy - Paused", L"Saving the support log timed out. Please try again."
+        L"Pulse - Paused", L"Saving the support log timed out. Please try again."
     };
     for (unsigned n = 1; n < count; ++n) {
         Set(static_cast<Language>(n));

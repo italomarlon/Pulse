@@ -721,7 +721,7 @@ void Hex80WorkerOnFault(
     ClearPublishedValues();
     StabilityTrace_WriteCritical(L"ERROR", L"hex80", L"worker.fault",
         L"kind=%u neutralized=1", static_cast<unsigned>(record.kind));
-    OutputDebugStringA("[HallJoy] Hex80 native worker exception: ");
+    OutputDebugStringA("[Pulse] Hex80 native worker exception: ");
     OutputDebugStringA(record.message[0] ? record.message : "unknown");
     OutputDebugStringA("\n");
 }

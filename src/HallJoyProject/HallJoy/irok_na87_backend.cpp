@@ -2089,20 +2089,20 @@ void IrokNa87_UpdateWindow(HWND window) noexcept
 
     if(state==previous) return;
     previous=state;
-    SetWindowTextW(window,state==10?UiText(L"HallJoy - AJAZZ: dynamic key limits (preliminary); logging enabled"):
-        state==11?UiText(L"HallJoy - AJAZZ sensor diagnostic: depth events received; waiting for raw sensor coverage"):
-        state==13?UiText(L"HallJoy - AJAZZ: dynamic key limits (preliminary); logging enabled"):
-        state==12?UiText(L"HallJoy - AJAZZ diagnostic: disconnected; data saved"):
-        UiText(L"HallJoy - AJAZZ diagnostic: searching; automatic logging enabled"));
+    SetWindowTextW(window,state==10?UiText(L"Pulse - AJAZZ: dynamic key limits (preliminary); logging enabled"):
+        state==11?UiText(L"Pulse - AJAZZ sensor diagnostic: depth events received; waiting for raw sensor coverage"):
+        state==13?UiText(L"Pulse - AJAZZ: dynamic key limits (preliminary); logging enabled"):
+        state==12?UiText(L"Pulse - AJAZZ diagnostic: disconnected; data saved"):
+        UiText(L"Pulse - AJAZZ diagnostic: searching; automatic logging enabled"));
 #elif defined(HALLJOY_IROK_NA87_NATIVE) && defined(HALLJOY_DIAGNOSTIC)
     static unsigned previous=0;
     const unsigned state=Connected()?1+g_diagnosticStatus.load():Present()?4:0;
     if (state==previous) return;
     previous=state;
-    SetWindowTextW(window,state==1?UiText(L"HallJoy - NA87: analog connected"):
-        state==2?UiText(L"HallJoy - NA87: analog connected; diagnostic data collected"):
-        state==3?UiText(L"HallJoy - NA87: analog connected; limited diagnostic coverage"):
-        state==4?UiText(L"HallJoy - NA87: reconnecting"):L"HallJoy");
+    SetWindowTextW(window,state==1?UiText(L"Pulse - NA87: analog connected"):
+        state==2?UiText(L"Pulse - NA87: analog connected; diagnostic data collected"):
+        state==3?UiText(L"Pulse - NA87: analog connected; limited diagnostic coverage"):
+        state==4?UiText(L"Pulse - NA87: reconnecting"):L"Pulse");
 #else
     (void)window;
 #endif

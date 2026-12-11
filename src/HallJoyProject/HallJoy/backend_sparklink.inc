@@ -1608,7 +1608,7 @@ static void SparkWorkerOnCppFault(
     const bool releasedAny = SparkReleasePublishedInput();
     StabilityTrace_WriteCritical(L"ERROR", L"spark", L"worker.fault",
         L"kind=%u neutralized=1 released_any=%d", static_cast<unsigned>(record.kind), releasedAny ? 1 : 0);
-    OutputDebugStringA("[HallJoy] SparkLink native worker exception: ");
+    OutputDebugStringA("[Pulse] SparkLink native worker exception: ");
     OutputDebugStringA(record.message[0] ? record.message : "unknown");
     OutputDebugStringA("\n");
 }
@@ -1662,7 +1662,7 @@ static DWORD WINAPI SparkPollThreadProc(LPVOID) noexcept
     {
         const DWORD code = GetExceptionCode();
         SparkWorkerOnStructuredFault(code);
-        OutputDebugStringA("[HallJoy] SparkLink native worker structured exception\n");
+        OutputDebugStringA("[Pulse] SparkLink native worker structured exception\n");
         return 0;
     }
 }

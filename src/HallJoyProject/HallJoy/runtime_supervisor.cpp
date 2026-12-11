@@ -69,7 +69,7 @@ DWORD RuntimeSupervisorBody() noexcept
                 outputFailureLogged = true;
                 StabilityTrace_WriteCritical(L"ERROR", L"runtime-supervisor",
                     L"output.recover.blocked", L"action=restart_halljoy");
-                DebugLog_Write(L"[runtime.supervisor] output recovery blocked; restart HallJoy required");
+                DebugLog_Write(L"[runtime.supervisor] output recovery blocked; restart Pulse required");
             }
         }
         else

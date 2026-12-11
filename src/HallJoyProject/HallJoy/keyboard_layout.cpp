@@ -1958,7 +1958,7 @@ const wchar_t* KeyboardLayout_GetAutomaticStatus()
     switch (g_automaticStatus) {
     case AutomaticStatus::Disabled: return L"Manual layout; device remapping is ignored.";
     case AutomaticStatus::Searching: return L"Searching for a supported keyboard...";
-    case AutomaticStatus::Multiple: return L"Multiple HallJoy-supported devices connected. Choose a layout manually.";
+    case AutomaticStatus::Multiple: return L"Multiple Pulse-supported devices connected. Choose a layout manually.";
     case AutomaticStatus::WaitingAnalog: return L"Keyboard identified; waiting for analog data.";
     case AutomaticStatus::Matched: return L"Automatic layout selected. Device remapping is unavailable.";
     case AutomaticStatus::Remapped: return L"Automatic layout selected; device key assignments applied.";

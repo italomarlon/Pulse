@@ -1151,7 +1151,7 @@ void ResetPublished(const DeviceProfile* profile = nullptr) noexcept
     if (analogueChanged)
     {
         try { RealtimeLoop_NotifyInputChanged(); }
-        catch (...) { OutputDebugStringA("[HallJoy] Addressed neutral notification failed\n"); }
+        catch (...) { OutputDebugStringA("[Pulse] Addressed neutral notification failed\n"); }
     }
 }
 
@@ -1535,7 +1535,7 @@ void AddressedReaderOnFault(
     ResetPublished();
     StabilityTrace_WriteCritical(L"ERROR", L"addressed.reader", L"worker.fault",
         L"kind=%u neutralized=1", static_cast<unsigned>(record.kind));
-    OutputDebugStringA("[HallJoy] Addressed reader exception: ");
+    OutputDebugStringA("[Pulse] Addressed reader exception: ");
     OutputDebugStringA(record.message[0] ? record.message : "unknown");
     OutputDebugStringA("\n");
 }
@@ -1893,7 +1893,7 @@ void AddressedWorkerOnFault(
     if (g_wakeEvent) SetEvent(g_wakeEvent);
     StabilityTrace_WriteCritical(L"ERROR", L"addressed", L"worker.fault",
         L"kind=%u neutralized=1", static_cast<unsigned>(record.kind));
-    OutputDebugStringA("[HallJoy] Addressed worker exception: ");
+    OutputDebugStringA("[Pulse] Addressed worker exception: ");
     OutputDebugStringA(record.message[0] ? record.message : "unknown");
     OutputDebugStringA("\n");
 }

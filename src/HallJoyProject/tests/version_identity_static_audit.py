@@ -34,17 +34,17 @@ checks = {
         f'#define HALLJOY_VERSION_STRING "{public}"',
         f'#define HALLJOY_VERSION_STRING_FULL "{full}"',
         f'#define HALLJOY_VERSION_WSTRING L"{public}"',
-        f'#define HALLJOY_ABOUT_VERSION_STRING "HallJoy, Version {public}"')),
+        f'#define HALLJOY_ABOUT_VERSION_STRING "Pulse, Version {public}"')),
     "runtime build ID is centralized": "HALLJOY_BUILD_ID_W" in version and "HALLJOY_BUILD_ID_W" in backend,
     "file version uses the central tuple": "FILEVERSION HALLJOY_VERSION_TUPLE" in resource,
     "product version uses the central tuple": "PRODUCTVERSION HALLJOY_VERSION_TUPLE" in resource,
     "public image and support report use the central version string": (
         'VALUE "FileVersion", HALLJOY_VERSION_STRING_FULL' in resource and
         'VALUE "ProductVersion", HALLJOY_VERSION_STRING_FULL' in resource and
-        '"HallJoy " HALLJOY_VERSION_STRING_FULL " support report' in support
+        '"Pulse " HALLJOY_VERSION_STRING_FULL " support report' in support
     ),
     # The owner-approved descriptive heading remains version-independent.
-    "README uses the version-independent product name": readme.lstrip().startswith(("# HallJoy\n", "# HallJoy — Gamepad Mode for Analog Keyboards\n", "HallJoy turns ")),
+    "README uses the version-independent product name": readme.lstrip().startswith(("# Pulse\n", "# HallJoy\n", "# HallJoy — Gamepad Mode for Analog Keyboards\n", "HallJoy turns ")),
     "README omits the obsolete Russian-only validation links":
         "v1.4 release notes (Russian)" not in readme and
         "detailed hardware matrix (Russian)" not in readme and

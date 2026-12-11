@@ -808,16 +808,16 @@ int WINAPI wWinMain(
         if (conflict)
         {
             StringCchCopyW(message, sizeof(message) / sizeof(message[0]),
-                L"Another HallJoy window is already running for this Windows user.\n\n"
-                L"Close it before starting another HallJoy instance.");
+                L"Another Pulse window is already running for this Windows user.\n\n"
+                L"Close it before starting another Pulse instance.");
         }
         else
         {
             StringCchPrintfW(message, sizeof(message) / sizeof(message[0]),
-                L"HallJoy could not safely reserve its per-user runtime ownership.\n\n"
+                L"Pulse could not safely reserve its per-user runtime ownership.\n\n"
                 L"Windows error: %lu", static_cast<unsigned long>(instanceGuard.LastError()));
         }
-        MessageBoxW(nullptr, message, L"HallJoy", MB_ICONWARNING | MB_OK);
+        MessageBoxW(nullptr, message, L"Pulse", MB_ICONWARNING | MB_OK);
         return conflict ? 0 : 66;
     }
 
@@ -826,7 +826,7 @@ int WINAPI wWinMain(
     // it here, so process exit never races a driver load.
     struct WarmUpJoin { ~WarmUpJoin() { halljoy::keyboard_canvas::JoinWarmUp(); } } warmUpJoin;
     StabilityTrace_Init();
-    StabilityTrace_Write(L"INFO", L"main", L"build", L"stage=S02V1 target=HallJoy");
+    StabilityTrace_Write(L"INFO", L"main", L"build", L"stage=S02V1 target=Pulse");
     halljoy::perf::Mark("main.trace_ready");
     DebugLog_Init();
     halljoy::perf::Mark("main.debug_log_ready");
@@ -951,9 +951,9 @@ int WINAPI wWinMain(
     if (relaunchRequested && !App_RelaunchSelf())
     {
         MessageBoxW(nullptr,
-            UiText(L"HallJoy closed safely, but Windows could not restart it automatically.\n\n"
-            L"Start HallJoy again to finish the factory reset."),
-            UiText(L"HallJoy factory reset"),
+            UiText(L"Pulse closed safely, but Windows could not restart it automatically.\n\n"
+            L"Start Pulse again to finish the factory reset."),
+            UiText(L"Pulse factory reset"),
             MB_ICONWARNING | MB_OK);
     }
 

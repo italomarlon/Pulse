@@ -175,7 +175,7 @@ DWORD WINAPI EngineRuntimeOwnerThreadProc(void*) noexcept
     return halljoy::worker::RunWorkerEntryBarrier(
         []() noexcept { return static_cast<std::uint32_t>(EngineRuntimeOwnerBody()); },
         [](const halljoy::worker::WorkerExceptionRecord&) noexcept {
-            OutputDebugStringW(L"[HallJoy] engine runtime owner worker fault\n");
+            OutputDebugStringW(L"[Pulse] engine runtime owner worker fault\n");
         },
         [](const halljoy::worker::WorkerExceptionRecord&) noexcept {},
         1u);

@@ -37,7 +37,7 @@ assert "KeyboardUI_OnEngineStateChanged();" in app
 state_handler = subpages.split("if (msg == WM_APP_ENGINE_RUNTIME_STATE_CHANGED)", 1)[1].split("return 0;", 1)[0]
 assert "CustomPageSurface_MarkDirty" in state_handler
 assert "InvalidateRect(g_hPageGlobal, nullptr, FALSE)" not in ui
-assert 'L"Resume HallJoy"' in subpages and 'L"Paused"' in subpages
+assert 'L"Resume Pulse"' in subpages and 'L"Paused"' in subpages
 assert "x + S(hWnd, 210), y + S(hWnd, 32)" in subpages
 assert "Live diagnostics: Gamepad Tester" not in subpages
 assert 'SetTimer(hWnd, GLOBAL_PAUSE_PULSE_TIMER, 33, nullptr)' in subpages

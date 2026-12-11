@@ -166,7 +166,7 @@ struct State {
         EndPaint(hwnd,&ps);lastPaint=Now();dirty=false;
     }
     void Save(){
-        wchar_t path[MAX_PATH]=L"HallJoy-gamepad-timing.csv";
+        wchar_t path[MAX_PATH]=L"Pulse-gamepad-timing.csv";
         OPENFILENAMEW dialog{sizeof(dialog)};dialog.hwndOwner=hwnd;dialog.lpstrFile=path;dialog.nMaxFile=MAX_PATH;
         dialog.lpstrFilter=L"CSV (*.csv)\0*.csv\0\0";dialog.lpstrDefExt=L"csv";
         dialog.Flags=OFN_OVERWRITEPROMPT|OFN_PATHMUSTEXIST|OFN_NOCHANGEDIR;
@@ -177,7 +177,7 @@ struct State {
                <<"read_begin_qpc,read_end_qpc,gdi_submit_qpc,os_timestamp_raw,poll_gap_ms,connected,active,value\n"<<std::setprecision(17);
             const size_t first=(next+events.size()-count)%events.size();
             for(size_t i=0;i<count;++i){const auto& e=events[(first+i)%events.size()];out<<e.begin<<','<<e.end<<','<<e.submit<<','<<e.os<<','<<e.gapMs<<','<<e.connected<<','<<e.active<<','<<e.value<<'\n';}
-            out.close();if(!out)MessageBoxW(hwnd,UiText(L"Could not save the timing file."),L"HallJoy",MB_OK|MB_ICONERROR);
+            out.close();if(!out)MessageBoxW(hwnd,UiText(L"Could not save the timing file."),L"Pulse",MB_OK|MB_ICONERROR);
         }
         // A modal dialog is a sampling pause, not a giant input latency sample.
         resetTiming=true;edges.Disconnect();haveReading=false;dirty=true;
@@ -233,7 +233,7 @@ unsigned __stdcall Run(void*) noexcept {
         RegisterClassW(&wc);
         resources.timer=CreateWaitableTimerExW(nullptr,nullptr,CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,TIMER_ALL_ACCESS);
         if(!resources.timer)throw std::runtime_error("high resolution timer unavailable");
-        resources.hwnd=CreateWindowExW(0,ClassName,UiText(L"HallJoy - Camera latency test"),WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,920,600,nullptr,nullptr,wc.hInstance,&state);
+        resources.hwnd=CreateWindowExW(0,ClassName,UiText(L"Pulse - Camera latency test"),WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,920,600,nullptr,nullptr,wc.hInstance,&state);
         if(!resources.hwnd)throw std::runtime_error("latency window unavailable");
         window.store(resources.hwnd);ShowWindow(resources.hwnd,SW_SHOW);
         bool quit=false;
@@ -257,7 +257,7 @@ unsigned __stdcall Run(void*) noexcept {
         }
         return 0;
     },[](const halljoy::worker::WorkerExceptionRecord&) noexcept {
-        MessageBoxW(nullptr,UiText(L"The camera latency tester could not run. Normal gamepad output is unchanged."),L"HallJoy",MB_OK|MB_ICONERROR);
+        MessageBoxW(nullptr,UiText(L"The camera latency tester could not run. Normal gamepad output is unchanged."),L"Pulse",MB_OK|MB_ICONERROR);
     },[](const halljoy::worker::WorkerExceptionRecord&) noexcept {},1);
 }
 }
@@ -268,7 +268,7 @@ void GamepadLatency_Open(HWND owner) noexcept {
         if(worker){if(auto hwnd=window.load())PostMessageW(hwnd,Activate,0,0);return;}
         stop=CreateEventW(nullptr,TRUE,FALSE,nullptr);
         if(stop)worker=reinterpret_cast<HANDLE>(_beginthreadex(nullptr,0,Run,nullptr,0,nullptr));
-        if(!worker){if(stop)CloseHandle(stop);stop=nullptr;MessageBoxW(owner,UiText(L"Could not start the camera latency tester."),L"HallJoy",MB_OK|MB_ICONERROR);}
+        if(!worker){if(stop)CloseHandle(stop);stop=nullptr;MessageBoxW(owner,UiText(L"Could not start the camera latency tester."),L"Pulse",MB_OK|MB_ICONERROR);}
     }catch(...){}
 }
 void GamepadLatency_Stop() noexcept {

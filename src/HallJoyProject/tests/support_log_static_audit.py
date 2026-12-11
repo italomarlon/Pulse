@@ -23,7 +23,7 @@ assert 't.lastAnalogError' in log and 't.pluginHostTransportError' in log
 assert 'n.failedUpdates' in log and 'n.inputReportBytes' in log
 assert 'overlay_perf.log' not in overlay and 'SupportLog_OverlaySummary(line)' in overlay
 assert 'GLOB_ID_DIAGNOSTIC_LOGGING' in ui and 'GLOB_ID_HALLJOY_FOLDER' in ui
-assert 'L"Enable logging"' in ui and 'L"Open HallJoy folder"' in ui
+assert 'L"Enable logging"' in ui and 'L"Open Pulse folder"' in ui
 assert 'L"Continuous diagnostic logging"' not in ui
 assert 'Off by default. Crash and missing-keyboard reports are automatic.' not in ui
 assert 'const auto directory = AppPaths_DataRoot();' in ui

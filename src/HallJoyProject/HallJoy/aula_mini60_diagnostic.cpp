@@ -1059,19 +1059,19 @@ void Mini60Diagnostic_UpdateWindow(HWND window) noexcept {
     static unsigned previous=99;unsigned state=uiState.load();
     if(state && !StabilityTrace_IsEnabled())state=10;
     if(state==previous)return;previous=state;
-    const wchar_t* titles[]={L"HallJoy",L"HallJoy - MINI60: connect the keyboard by USB (not the receiver)",
-        L"HallJoy - MINI60: checking firmware and connection...",
-        L"HallJoy - MINI60: press/release 8+ keys at varied depths",
-        L"HallJoy - MINI60: hold 2+ keys; vary one key's depth",
-        L"HallJoy - MINI60: slowly release ALL keys",
-        L"HallJoy - MINI60: checking releases...",
-        L"HallJoy - MINI60: sufficient diagnostic data. Close and send HallJoy.log",
-        L"HallJoy - MINI60: completed with limitations. Close and send HallJoy.log",
-        L"HallJoy - MINI60: wired keyboard not found. Send HallJoy.log",
-        L"HallJoy - MINI60: logging or diagnostic error. Use a writable folder and restart",
-        L"HallJoy - MINI60: close AULA software to free USB; retrying...",
-        L"HallJoy - MINI60: analog active; gameplay log enabled",
-        L"HallJoy - MINI60: reconnecting; analog cleared"};
+    const wchar_t* titles[]={L"Pulse",L"Pulse - MINI60: connect the keyboard by USB (not the receiver)",
+        L"Pulse - MINI60: checking firmware and connection...",
+        L"Pulse - MINI60: press/release 8+ keys at varied depths",
+        L"Pulse - MINI60: hold 2+ keys; vary one key's depth",
+        L"Pulse - MINI60: slowly release ALL keys",
+        L"Pulse - MINI60: checking releases...",
+        L"Pulse - MINI60: sufficient diagnostic data. Close and send HallJoy.log",
+        L"Pulse - MINI60: completed with limitations. Close and send HallJoy.log",
+        L"Pulse - MINI60: wired keyboard not found. Send HallJoy.log",
+        L"Pulse - MINI60: logging or diagnostic error. Use a writable folder and restart",
+        L"Pulse - MINI60: close AULA software to free USB; retrying...",
+        L"Pulse - MINI60: analog active; gameplay log enabled",
+        L"Pulse - MINI60: reconnecting; analog cleared"};
     SetWindowTextW(window,titles[std::min(state,13u)]);
 }
 void Mini60Diagnostic_DeviceChanged(HANDLE device) noexcept {

@@ -9,7 +9,7 @@
 namespace halljoy::windows_startup {
 inline constexpr wchar_t Argument[] = L"--windows-startup";
 inline constexpr wchar_t RunKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-inline constexpr wchar_t Entry[] = L"HallJoy";
+inline constexpr wchar_t Entry[] = L"Pulse";
 
 inline std::wstring Command(std::wstring_view image) {
 #if defined(HALLJOY_RUST_MAPPING)

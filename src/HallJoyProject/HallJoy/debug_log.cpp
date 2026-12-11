@@ -308,7 +308,7 @@ static void DebugLogWriterOnFault(
     if (writeEvent)
         SetEvent(writeEvent);
 
-    OutputDebugStringA("[HallJoy] debug writer exception: ");
+    OutputDebugStringA("[Pulse] debug writer exception: ");
     OutputDebugStringA(record.message);
     OutputDebugStringA("\r\n");
 }
@@ -811,7 +811,7 @@ static LONG CALLBACK DiagnosticVectoredExceptionHandler(EXCEPTION_POINTERS* ep)
         nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_WRITE_THROUGH, nullptr);
     if (file != INVALID_HANDLE_VALUE)
     {
-        WriteUtf8Line(file, L"HallJoy diagnostic vectored exception report");
+        WriteUtf8Line(file, L"Pulse diagnostic vectored exception report");
         WriteUtf8Line(file, L"stage=first_chance_before_unhandled_filter");
 
         SYSTEMTIME st{};
@@ -885,9 +885,9 @@ static LONG WINAPI DiagnosticUnhandledExceptionFilter(EXCEPTION_POINTERS* ep)
     if (file != INVALID_HANDLE_VALUE)
     {
 #if defined(HALLJOY_DIAGNOSTIC)
-        WriteUtf8Line(file, L"HallJoy diagnostic crash report");
+        WriteUtf8Line(file, L"Pulse diagnostic crash report");
 #else
-        WriteUtf8Line(file, L"HallJoy production crash report");
+        WriteUtf8Line(file, L"Pulse production crash report");
 #endif
 
         SYSTEMTIME st{};
@@ -960,7 +960,7 @@ static void WriteSyntheticCrashReportIfMissing(DWORD watchedPid, DWORD exitCode,
     if (file == INVALID_HANDLE_VALUE)
         return;
 
-    WriteUtf8Line(file, L"HallJoy diagnostic crash report");
+    WriteUtf8Line(file, L"Pulse diagnostic crash report");
     WriteUtf8Line(file, L"source=exit_watchdog_synthetic");
     WriteUtf8Line(file, L"reason=the in-process unhandled-exception filter did not run or could not complete");
     SYSTEMTIME st{};
@@ -1072,7 +1072,7 @@ bool DebugLog_TryRunExitWatchdogCommand()
             nullptr);
         if (file != INVALID_HANDLE_VALUE)
         {
-            WriteUtf8Line(file, L"HallJoy diagnostic process exit report");
+            WriteUtf8Line(file, L"Pulse diagnostic process exit report");
 
             SYSTEMTIME st{};
             GetLocalTime(&st);

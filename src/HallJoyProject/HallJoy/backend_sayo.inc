@@ -430,7 +430,7 @@ static void SayoReaderOnCppFault(
         L"reader=%llu kind=%u neutralized=1 released_any=%d group_stop_signaled=1",
         static_cast<unsigned long long>(index),
         static_cast<unsigned>(record.kind), releasedAny ? 1 : 0);
-    OutputDebugStringA("[HallJoy] Sayo reader exception: ");
+    OutputDebugStringA("[Pulse] Sayo reader exception: ");
     OutputDebugStringA(record.message[0] ? record.message : "unknown");
     OutputDebugStringA("\n");
 }
@@ -486,7 +486,7 @@ static DWORD WINAPI SayoReaderThreadProc(LPVOID param) noexcept
     {
         const DWORD code = GetExceptionCode();
         SayoReaderOnStructuredFault(index, code);
-        OutputDebugStringA("[HallJoy] Sayo reader structured exception\n");
+        OutputDebugStringA("[Pulse] Sayo reader structured exception\n");
         return 0;
     }
 }

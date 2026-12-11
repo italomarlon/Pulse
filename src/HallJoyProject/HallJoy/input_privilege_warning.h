@@ -92,5 +92,5 @@ inline Detector detector;
 inline constexpr unsigned kChangedMessage = 0x8000 + 364;
 inline constexpr wchar_t kText[] =
     L"For correct operation of keypress indicators and Block Bound Keys, "
-    L"we recommend restarting HallJoy as administrator.";
+    L"we recommend restarting Pulse as administrator.";
 }
