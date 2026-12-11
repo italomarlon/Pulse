@@ -1,0 +1,348 @@
+{
+  "known_boards": 290,
+  "catalog_sources": [
+    {
+      "path": ".local/research/attackshark-pro/index-20260919.js",
+      "sha256": "4d19141815dd4c952f65c159ff388d4422d02c2e395253617dffd65ceafd076e",
+      "records": 35
+    },
+    {
+      "path": ".local/research/attackshark-pro/iot-main_68eaf5ce.js",
+      "sha256": "3708db6c84edce9ca8a2424d744a9ee8a1ef66a267f6f3eca019711d9bf3feca",
+      "records": 1883
+    },
+    {
+      "path": ".local/research/attackshark-pro/cn-app/resources/app/dist/static/js/main_c366b7f7.js",
+      "sha256": "cc1b0d471dab2d3f26d4be0aea445962be4da52ae1412d6935100af25acc1c53",
+      "records": 1743
+    },
+    {
+      "path": ".local/research/attackshark-pro/desktop/resources/app/dist/js/index.2e5bd916.js",
+      "sha256": "000d6f2f25cc31836e4a68cd1610b5e8c047a0d63216f623513062c26963ba07",
+      "records": 974
+    },
+    {
+      "path": ".local/research/attackshark-x68he/index-alt.js",
+      "sha256": "e9f67d61cabf56d9a13086e7f9ce0244c8828af2db65b553ab23e7fb843e0f58",
+      "records": 35
+    },
+    {
+      "path": ".local/research/attackshark-x68he/desktop/resources/app/dist/js/index.b078bf5f.js",
+      "sha256": "5a0a28c49e629e8dc6e517c7c99008c88120f5cbbe9676e54074b4eb1ce3c476",
+      "records": 615
+    },
+    {
+      "path": ".local/research/monsgeek-20260922/index.13c08899.js",
+      "sha256": "e88543d0138780139c5c8dbadeac4f3f860d728a5b3d1c39dbb430d494ccb96a",
+      "records": 611
+    },
+    {
+      "path": ".local/research/monsgeek-20260922/index.4289e208.js",
+      "sha256": "b51206558dbe3ba055ad9f01ab8045cb89bbaeb72b47e8c2bc9351d24e9afdc1",
+      "records": 1055
+    },
+    {
+      "path": ".local/research/monsgeek-20260922/main_0ed8aa02.js",
+      "sha256": "dc99520f35d96c06a6f663537512032b174a71705374c8729fe903a2689a9b5a",
+      "records": 1444
+    },
+    {
+      "path": ".local/research/monsgeek-akko-linux/protocol/hid_protocol_core.js",
+      "sha256": "9a88bd081dd54ac59c3cd9a4ce06b40a9940e1d094ab9cf1960251d3defc9801",
+      "records": 461
+    },
+    {
+      "path": ".local/research/r68-fresh-20260924/index.CUcPl2Vx.js",
+      "sha256": "d2c75924fb08618afa11934f0b7f32c1b61452ad4af88d896126bb1063e33494",
+      "records": 44
+    }
+  ],
+  "differences": [
+    {
+      "board": 2368,
+      "vid": 12625,
+      "pid": 20528,
+      "decision": "hold: factory matrix differs; not an identity-only alias",
+      "evidence": [
+        {
+          "source": ".local/research/attackshark-pro/iot-main_68eaf5ce.js",
+          "sha256": "3708db6c84edce9ca8a2424d744a9ee8a1ef66a267f6f3eca019711d9bf3feca",
+          "record": "{id:2368,vid:12625,pid:20528,usage:2,usagePage:65535,name:\"ry5088_mk666_soc_8k_002\",displayName:\"X60HE\",support_onboard:2,type:\"keyboard\",group:Ih,featureReportByteLength:65,company:\"Mambasnake\",layout:op,layer:16,fnSysLayer:{win:1,mac:1},otherSetting:Vp,magnetism:!0}"
+        },
+        {
+          "source": ".local/research/attackshark-pro/cn-app/resources/app/dist/static/js/main_c366b7f7.js",
+          "sha256": "cc1b0d471dab2d3f26d4be0aea445962be4da52ae1412d6935100af25acc1c53",
+          "record": "{id:2368,vid:12625,pid:20528,usage:2,usagePage:65535,name:\"ry5088_mk666_soc_8k_002\",displayName:\"X60HE\",support_onboard:2,type:\"keyboard\",group:Mh,featureReportByteLength:65,company:\"Mambasnake\",layout:Ef,layer:16,fnSysLayer:{win:1,mac:1},otherSetting:oh,magnetism:!0}"
+        }
+      ]
+    },
+    {
+      "board": 2398,
+      "vid": 14154,
+      "pid": 41506,
+      "decision": "approved: same full factory map; official firmware v306 confirms 1B stream packet, exact alternate USB tuple",
+      "evidence": [
+        {
+          "source": ".local/research/attackshark-pro/iot-main_68eaf5ce.js",
+          "sha256": "3708db6c84edce9ca8a2424d744a9ee8a1ef66a267f6f3eca019711d9bf3feca",
+          "record": "{id:2398,vid:14154,pid:41506,usage:2,usagePage:65535,name:\"ry5088_x78_8k_001\",displayName:\"MAG75 Max\",support_onboard:2,type:\"keyboard\",group:Ih,featureReportByteLength:65,company:\"VKMS\",layout:op,layer:16,fnSysLayer:{win:1,mac:1},otherSetting:Kp,magnetism:!0}"
+        },
+        {
+          "source": ".local/research/attackshark-pro/cn-app/resources/app/dist/static/js/main_c366b7f7.js",
+          "sha256": "cc1b0d471dab2d3f26d4be0aea445962be4da52ae1412d6935100af25acc1c53",
+          "record": "{id:2398,vid:14154,pid:41506,usage:2,usagePage:65535,name:\"ry5088_x78_8k_001\",displayName:\"MAG75 Max\",support_onboard:2,type:\"keyboard\",group:Mh,featureReportByteLength:65,company:\"VKMS\",layout:Ef,layer:16,fnSysLayer:{win:1,mac:1},otherSetting:ih,magnetism:!0}"
+        }
+      ]
+    },
+    {
+      "board": 2496,
+      "vid": 12577,
+      "pid": 20525,
+      "decision": "hold: alternate VID, same map; older client stream capability not established",
+      "evidence": [
+        {
+          "source": ".local/research/attackshark-pro/iot-main_68eaf5ce.js",
+          "sha256": "3708db6c84edce9ca8a2424d744a9ee8a1ef66a267f6f3eca019711d9bf3feca",
+          "record": "{id:2496,vid:12577,pid:20525,usage:2,usagePage:65535,name:\"ry5088_fx_x78_dm_8k_002\",displayName:\"Mechlands M75\",support_onboard:2,type:\"keyboard\",group:Ih,featureReportByteLength:65,company:\"MechLands\",layout:ip,layer:16,fnSysLayer:{win:1,mac:1},otherSetting:nh,magnetism:!0}"
+        },
+        {
+          "source": ".local/research/attackshark-pro/cn-app/resources/app/dist/static/js/main_c366b7f7.js",
+          "sha256": "cc1b0d471dab2d3f26d4be0aea445962be4da52ae1412d6935100af25acc1c53",
+          "record": "{id:2496,vid:12577,pid:20525,usage:2,usagePage:65535,name:\"ry5088_fx_x78_dm_8k_002\",displayName:\"Mechlands M75\",support_onboard:2,type:\"keyboard\",group:Mh,featureReportByteLength:65,company:\"MechLands\",layout:jf,layer:16,fnSysLayer:{win:1,mac:1},otherSetting:hh,magnetism:!0}"
+        }
+      ]
+    },
+    {
+      "board": 2592,
+      "vid": 12625,
+      "pid": 20512,
+      "decision": "hold: changed internal class identity; older client stream capability not established",
+      "evidence": [
+        {
+          "source": ".local/research/attackshark-pro/cn-app/resources/app/dist/static/js/main_c366b7f7.js",
+          "sha256": "cc1b0d471dab2d3f26d4be0aea445962be4da52ae1412d6935100af25acc1c53",
+          "record": "{id:2592,vid:12625,pid:20512,usage:2,usagePage:65535,name:\"ry5088_sg9028_8k_8k\",displayName:\"ALUX68 PRO\",support_onboard:2,type:\"keyboard\",group:Mh,featureReportByteLength:65,company:\"AJAZZMOUSE\",layout:Ef,layer:16,fnSysLayer:{win:1,mac:1},otherSetting:Jf,magnetism:!0}"
+        }
+      ]
+    },
+    {
+      "board": 2609,
+      "vid": 12625,
+      "pid": 20513,
+      "decision": "reject: board number reused by YC3123 controller; incompatible class",
+      "evidence": [
+        {
+          "source": ".local/research/attackshark-pro/cn-app/resources/app/dist/static/js/main_c366b7f7.js",
+          "sha256": "cc1b0d471dab2d3f26d4be0aea445962be4da52ae1412d6935100af25acc1c53",
+          "record": "{id:2609,vid:12625,pid:20513,usage:2,usagePage:65535,name:\"yc3123_common_magnetism\",displayName:\"YC3123 Magnetism\",support_onboard:2,type:\"keyboard\",group:Mh,featureReportByteLength:65,company:\"rongyuan\",layout:Of,layer:8,fnSysLayer:{win:2,mac:2,android:2,ios:2},otherSetting:Xf,magnetism:!0}"
+        }
+      ]
+    },
+    {
+      "board": 2634,
+      "vid": 12625,
+      "pid": 20521,
+      "decision": "approved: exact F68 tester identity and legacy OEM 1B stream enable, matching factory map; live mapped input required before connection",
+      "evidence": [
+        {
+          "source": ".local/research/attackshark-pro/iot-main_68eaf5ce.js",
+          "sha256": "3708db6c84edce9ca8a2424d744a9ee8a1ef66a267f6f3eca019711d9bf3feca",
+          "record": "{id:2634,vid:12625,pid:20521,usage:2,usagePage:65535,name:\"ry5088_freewolf_f68_8k_dm\",displayName:\"F68\",support_onboard:2,type:\"keyboard\",group:Ih,featureReportByteLength:65,company:\"FREEWOLF\",layout:op,layer:16,fnSysLayer:{win:1,mac:1},otherSetting:Lp,magnetism:!0}"
+        }
+      ]
+    },
+    {
+      "board": 2669,
+      "vid": 12625,
+      "pid": 20527,
+      "decision": "hold: matching factory map, older client parent/stream capability not yet established",
+      "evidence": [
+        {
+          "source": ".local/research/attackshark-pro/iot-main_68eaf5ce.js",
+          "sha256": "3708db6c84edce9ca8a2424d744a9ee8a1ef66a267f6f3eca019711d9bf3feca",
+          "record": "{id:2669,vid:12625,pid:20527,usage:2,usagePage:65535,name:\"ry5088_k242_8k_8k\",displayName:\"GP75HE\",support_onboard:2,type:\"keyboard\",group:Ih,featureReportByteLength:65,company:\"腹灵\",layout:op,layer:16,fnSysLayer:{win:1,mac:1},otherSetting:Up,magnetism:!0}"
+        }
+      ]
+    },
+    {
+      "board": 2683,
+      "vid": 12625,
+      "pid": 20528,
+      "decision": "approved: same exact model/region, factory matrix and stream protocol",
+      "evidence": [
+        {
+          "source": ".local/research/monsgeek-20260922/index.13c08899.js",
+          "sha256": "e88543d0138780139c5c8dbadeac4f3f860d728a5b3d1c39dbb430d494ccb96a",
+          "record": "{id:2683,vid:12625,pid:20528,keyLayout:h.Common82_SG9000,name:\"ry5088_mod007sv3he_dm_8k\",displayName:\"MOD007S V3-HE\",type:\"keyboard\",company:\"akko\",layer:4,fnSysLayer:{win:2,mac:2},magnetism:!0,lightLayout:Ee,other:{isSwitchReplaceable:!0,supportedSwitchTypes:[\"星引力\",\"磁玉\",\"磁玉pro\",\"磁玉gaming\",\"天王\",\"万磁王\"]}}"
+        },
+        {
+          "source": ".local/research/monsgeek-20260922/index.4289e208.js",
+          "sha256": "b51206558dbe3ba055ad9f01ab8045cb89bbaeb72b47e8c2bc9351d24e9afdc1",
+          "record": "{id:2683,vid:12625,pid:20528,keyLayout:m.Common82_MOD007BHE,name:\"ry5088_mod007sv3he_dm_8k\",displayName:\"MOD007S V3-HE\",type:\"keyboard\",company:\"akko\",layer:4,fnSysLayer:{win:2,mac:2},magnetism:!0,lightLayout:ke,other:{isSwitchReplaceable:!0,supportedSwitchTypes:[\"星耀\",\"星引力\",\"磁玉\",\"磁玉pro\",\"磁玉gaming\",\"天王\",\"万磁王\"],knobKeyCodes:[\"AudioVolumeDown\",\"Volume_Brightness\",\"AudioVolumeUp\"]}}"
+        },
+        {
+          "source": ".local/research/monsgeek-akko-linux/protocol/hid_protocol_core.js",
+          "sha256": "9a88bd081dd54ac59c3cd9a4ce06b40a9940e1d094ab9cf1960251d3defc9801",
+          "record": "{id:2683,vid:12625,pid:20528,keyLayout:KeyLayout.Common82_MOD007BHE,name:\"ry5088_mod007sv3he_dm_8k\",displayName:\"MOD007S V3-HE\",type:\"keyboard\",company:\"akko\",layer:4,fnSysLayer:{win:2,mac:2},magnetism:!0,lightLayout:lightAKKOLayout,other:{isSwitchReplaceable:!0,supportedSwitchTypes:[\"\\u661F\\u8000\",\"\\u661F\\u5F15\\u529B\",\"\\u78C1\\u7389\",\"\\u78C1\\u7389pro\",\"\\u78C1\\u7389gaming\",\"\\u5929\\u738B\",\"\\u4E07\\u78C1\\u738B\"],knobKeyCodes:[\"AudioVolumeDown\",\"Volume_Brightness\",\"AudioVolumeUp\"]}}"
+        }
+      ]
+    },
+    {
+      "board": 2704,
+      "vid": 12625,
+      "pid": 20528,
+      "decision": "approved: same exact model/region, factory matrix and stream protocol",
+      "evidence": [
+        {
+          "source": ".local/research/monsgeek-20260922/index.13c08899.js",
+          "sha256": "e88543d0138780139c5c8dbadeac4f3f860d728a5b3d1c39dbb430d494ccb96a",
+          "record": "{id:2704,vid:12625,pid:20528,keyLayout:h.Common83_mod007sv3he_uk,name:\"ry5088_mod007sv3he_uk_8k_dm\",displayName:\"MOD007S V3-HE UK\",type:\"keyboard\",company:\"akko\",layer:4,fnSysLayer:{win:2},magnetism:!0,lightLayout:Ee,other:{isSwitchReplaceable:!0,supportedSwitchTypes:[\"星引力\",\"磁玉\",\"磁玉pro\",\"磁玉gaming\",\"天王\",\"万磁王\"]}}"
+        },
+        {
+          "source": ".local/research/monsgeek-akko-linux/protocol/hid_protocol_core.js",
+          "sha256": "9a88bd081dd54ac59c3cd9a4ce06b40a9940e1d094ab9cf1960251d3defc9801",
+          "record": "{id:2704,vid:12625,pid:20528,keyLayout:KeyLayout.Common83_mod007sv3heuk_vb,name:\"ry5088_mod007sv3he_uk_8k_dm\",displayName:\"MOD007S V3-HE UK\",type:\"keyboard\",company:\"akko\",layer:4,fnSysLayer:{win:2,mac:2},magnetism:!0,lightLayout:lightAKKOLayout,other:{isSwitchReplaceable:!0,supportedSwitchTypes:[\"\\u661F\\u8000\",\"\\u661F\\u5F15\\u529B\",\"\\u78C1\\u7389\",\"\\u78C1\\u7389pro\",\"\\u78C1\\u7389gaming\",\"\\u5929\\u738B\",\"\\u4E07\\u78C1\\u738B\"],knobKeyCodes:[\"AudioVolumeDown\",\"Volume_Brightness\",\"AudioVolumeUp\"]}}"
+        }
+      ]
+    },
+    {
+      "board": 2763,
+      "vid": 12625,
+      "pid": 20521,
+      "decision": "hold: generic OEM MK129 versus retail Kanabo K6; needs retail/firmware binding",
+      "evidence": [
+        {
+          "source": ".local/research/attackshark-x68he/desktop/resources/app/dist/js/index.b078bf5f.js",
+          "sha256": "5a0a28c49e629e8dc6e517c7c99008c88120f5cbbe9676e54074b4eb1ce3c476",
+          "record": "{id:2763,vid:12625,pid:20521,keyLayout:c.Common87_MK25022B,name:\"ry5088_gzs_mk129us_1m_8k\",displayName:\"MK129\",type:\"keyboard\",company:\"rongyuan\",layer:3,fnSysLayer:{win:1},magnetism:!0,lightLayout:I,other:{supportedSwitchTypes:[\"磁橙\",\"磁玉\",\"磁玉pro\",\"磁玉gaming\",\"天王\",\"万磁王\"],isSwitchReplaceable:!0}}"
+        },
+        {
+          "source": ".local/research/monsgeek-20260922/index.13c08899.js",
+          "sha256": "e88543d0138780139c5c8dbadeac4f3f860d728a5b3d1c39dbb430d494ccb96a",
+          "record": "{id:2763,vid:12625,pid:20521,keyLayout:h.Common87_MK25022B,name:\"ry5088_gzs_mk129us_1m_8k\",displayName:\"MK129\",type:\"keyboard\",company:\"rongyuan\",layer:3,fnSysLayer:{win:1},magnetism:!0,lightLayout:O,other:{supportedSwitchTypes:[\"磁橙\",\"磁玉\",\"磁玉pro\",\"磁玉gaming\",\"天王\",\"万磁王\"],isSwitchReplaceable:!0}}"
+        },
+        {
+          "source": ".local/research/monsgeek-akko-linux/protocol/hid_protocol_core.js",
+          "sha256": "9a88bd081dd54ac59c3cd9a4ce06b40a9940e1d094ab9cf1960251d3defc9801",
+          "record": "{id:2763,vid:12625,pid:20521,keyLayout:KeyLayout.Common87_MK25022B,name:\"ry5088_gzs_mk129us_1m_8k\",displayName:\"MK129\",type:\"keyboard\",company:\"rongyuan\",layer:3,fnSysLayer:{win:1},magnetism:!0,lightLayout:lightXX,other:{supportedSwitchTypes:[\"\\u78C1\\u6A59\",\"\\u78C1\\u7389\",\"\\u78C1\\u7389pro\",\"\\u78C1\\u7389gaming\",\"\\u5929\\u738B\",\"\\u4E07\\u78C1\\u738B\"],isSwitchReplaceable:!0}}"
+        }
+      ]
+    },
+    {
+      "board": 2304,
+      "vid": 12625,
+      "pid": 20525,
+      "decision": "approved: FUN60 Pro revision; official class matrix identical to board 2600, same stream parent; canonical board 2600",
+      "evidence": [
+        {
+          "source": ".local/research/monsgeek-20260922/index.13c08899.js",
+          "sha256": "e88543d0138780139c5c8dbadeac4f3f860d728a5b3d1c39dbb430d494ccb96a",
+          "record": "{id:2304,vid:12625,pid:20525,keyLayout:h.Common61_gk06,name:\"ry5088_akko_fun60pro_1m_8k\",displayName:\"FUN60 PRO\",type:\"keyboard\",company:\"MonsGeek\",lightLayout:Ee,layer:4,fnSysLayer:{win:2,mac:2},magnetism:!0,other:{isSwitchReplaceable:!0,supportedSwitchTypes:[\"高特\",\"磁玉\",\"磁玉pro\",\"磁玉gaming\",\"天王\",\"万磁王\"],specialSwitchDisplayName:{高特:\"炫光\"}}"
+        },
+        {
+          "source": ".local/research/monsgeek-20260922/a0c3a7d8.js",
+          "sha256": "c721ddc06480359ef8bc31908b7a80e724b0883d51e646274ccf47628c1774e6",
+          "record": "case\"ry5088_akko_fun60pro_1m_8k\":return new i8(a); class i8 extends k (matrix sha256 5b19444ce95fc4e8654a5a5e7c26f684197376cbbd88fe5c7fc4875523de8ab4)"
+        }
+      ]
+    },
+    {
+      "board": 2307,
+      "vid": 12625,
+      "pid": 20528,
+      "decision": "approved: FUN60 Ultra TMR revision; official class matrix identical to board 2352, same stream parent, stock firmware v306 RY1B chain; canonical board 2352",
+      "evidence": [
+        {
+          "source": ".local/research/monsgeek-20260922/index.13c08899.js",
+          "sha256": "e88543d0138780139c5c8dbadeac4f3f860d728a5b3d1c39dbb430d494ccb96a",
+          "record": "{id:2307,vid:12625,pid:20528,keyLayout:h.Common61_gk06,name:\"ry5088_fun60max2_8k\",displayName:\"FUN60 Ultra\",type:\"keyboard\",company:\"MonsGeek\",layer:4,fnSysLayer:{win:2,mac:2},lightLayout:ml,magnetism:!0,other:{isSwitchReplaceable:!0,supportedSwitchTypes:[\"高特\",\"磁玉\",\"磁玉pro\",\"磁玉gaming\",\"天王\",\"万磁王\",\"机械轴\"],specialSwitchDisplayName:{高特:\"炫光\"},sleep24:{sleep:{min:0,max:18*60*60},deep:{min:10,max:18*60*60}},sleepBT:{sleep:{min:0,max:18*60*60},deep:{min:10,max:18*60*60}}}}"
+        },
+        {
+          "source": ".local/research/monsgeek-20260922/a0c3a7d8.js",
+          "sha256": "c721ddc06480359ef8bc31908b7a80e724b0883d51e646274ccf47628c1774e6",
+          "record": "case\"ry5088_fun60max2_8k\":return new v5(a); class v5 extends k (matrix sha256 70380b20136d0588a52bafde29e55f477b0a99eeb03752dd5a6bdf77860294c7)"
+        },
+        {
+          "source": ".local/research/monsgeek-firmware-20261010/extract/2307_v306/decompressed.bin",
+          "sha256": "9b5e50c59b6453c634ed7d2db69b2a3dec129f41f604ad5e760d9c5a0c3ddff8",
+          "record": "0x1B flag +0x8F9, producer 0xE170, report-5 sender 0x1187C"
+        },
+        {
+          "source": "tester log HallJoy (7).log 2026-10-20 (not in the repository)",
+          "sha256": "4fa57286faf372bd185ae7347e228a7a5b22b0d636c54eca2fd36347d882b007",
+          "record": "rongyuan.identity_pair_rejected value=2307 detail=0x31515030"
+        }
+      ]
+    },
+    {
+      "board": 3613,
+      "vid": 12625,
+      "pid": 20528,
+      "decision": "approved: EPOMAKER HE75 V2 TMR on 3151:5030; device log shows the keyboard answers board 3613 there while official registries list 5054; canonical board 3613",
+      "evidence": [
+        {
+          "source": "docs/research/usb-identity-audit/he75v2tmr-3613-device-log.txt",
+          "sha256": "df9f2b0193f4214fdab140f860ed8d1d78b07e492d887aa1f94de2c0869cc824",
+          "record": "rongyuan.connected value=3613 on hid.candidate vid=3151 pid=5030 name=\"HE75 V2 TMR\""
+        },
+        {
+          "source": ".local/research/he75v2tmr-official-20261024/gearhub-index.js",
+          "sha256": "cf7abeea31df90574cff4b9b28033ab682608c9b0bb9a39abd7947c4a7933e95",
+          "record": "{id:3613,vid:12625,pid:20564,keyLayout:u.Common82_GK8642_v2,name:\"ry5088_jc_8642_tmr_3m_8k_8k\",displayName:\"HE75 V2 TMR\",type:\"keyboard\",company:\"EPOMAKER\",layer:2,fnSysLayer:{win:1,mac:1},magnetism:!0,lightLayout:v,sideLightLayout:Jt,other:{knobKeyCodes:[\"AudioVolumeDown\",\"AudioVolumeMute\",\"AudioVolumeUp\"],isSwitchReplaceable:!0,supportedSwitchTypes:[\"云玉磁轴\",\"泰山轴\",\"磁玉pro\",\"万磁王\"],sleep24:{sleep:{min:1*60,max:1*60*60}},sleepBT:{sleep:{min:1*60,max:1*60*60},deep:{min:10*60,max:1*60*60}},travelSetting:{travel:{min:.1,max:3.3,step:.01,default:2}}}}"
+        }
+      ]
+    },
+    {
+      "board": 3719,
+      "vid": 14763,
+      "pid": 36886,
+      "decision": "approved: exact GearHub Womier board 3719 record and wired interface, device inventory in log64",
+      "evidence": [
+        {
+          "source": "docs/research/epomaker-layouts/sources/index.ad43be22.js",
+          "sha256": "5754e5fe88d8b9cc673f79b7a84ab9ab8c5570904f3368722d567826be416c1e",
+          "record": "id:3719,vid:14763,pid:36886,keyLayout:u.Common67_K2506MA,name:\"ry5088_womier_m68_he_pro_1m_8k\",displayName:\"M68 HE PRO\""
+        }
+      ]
+    },
+    {
+      "board": 2876,
+      "vid": 14234,
+      "pid": 6153,
+      "decision": "approved: official stock USB descriptor, analog handler replay and exact SyncHUB layout",
+      "evidence": [
+        {
+          "source": ".local/research/hator65-1809-20261129/2876-firmwareFile.bin",
+          "sha256": "888872ead104eab5340b6fea9c275929a6dfc5b685971b7b3e3440a22b850b07",
+          "record": "12010002000000409a370918190501020001"
+        }
+      ]
+    },
+    {
+      "board": 2919,
+      "vid": 14234,
+      "pid": 6153,
+      "decision": "approved: official stock USB descriptor, analog handler replay and exact SyncHUB layout",
+      "evidence": [
+        {
+          "source": ".local/research/hator65-1809-20261129/2919-firmwareFile.bin",
+          "sha256": "872d9e167d5ad0e741cfff0d5ebe2f1511ddc3739c3429066f765ef70d2a93f6",
+          "record": "12010002000000409a370918150501020001"
+        }
+      ]
+    },
+    {
+      "board": 2920,
+      "vid": 14234,
+      "pid": 6153,
+      "decision": "approved: official stock USB descriptor, analog handler replay and exact SyncHUB layout",
+      "evidence": [
+        {
+          "source": ".local/research/hator65-1809-20261129/2920-firmwareFile.bin",
+          "sha256": "b36d93d3f669e203e677a611bbd7821c288e5a48c63bddda970c556cf6e9c4c4",
+          "record": "12010002000000409a370918180501020001"
+        }
+      ]
+    }
+  ]
+}

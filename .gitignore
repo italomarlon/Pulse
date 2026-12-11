@@ -1,0 +1,137 @@
+# Visual Studio / MSVC
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+*.ipch
+
+# Build and generated output
+build/
+/src/HallJoyRust/target/
+dist/
+runtime/
+captures/
+tests_bin/
+perf_results/
+backups/
+**/Debug/
+**/Release/
+**/x64/
+**/x86/
+**/ARM64/
+**/bin/
+**/obj/
+
+# MSBuild intermediates and local binaries
+*.obj
+*.pdb
+*.idb
+*.iobj
+*.ipdb
+*.tlog
+*.log
+*.res
+*.ilk
+*.exp
+*.lib.recipe
+*.exe
+*.dll
+*.exe.recipe
+*.lastbuildstate
+
+# Keep the audited import library bundled with HallJoy
+!src/HallJoyProject/third_party/ViGEmClient/lib/
+!src/HallJoyProject/third_party/ViGEmClient/lib/release/
+!src/HallJoyProject/third_party/ViGEmClient/lib/release/x64/
+!src/HallJoyProject/third_party/ViGEmClient/lib/release/x64/ViGEmClient.lib
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Local protocol research and generated dependency worktrees
+.tmp_*/
+.tmp_*
+third_party/UniversalAnalogPluginFixed/Soup/
+third_party/UniversalAnalogPluginFixed/Sun/
+third_party/UniversalAnalogPluginFixed/.build-tools/
+third_party/UniversalAnalogPluginFixed/dist/
+third_party/UniversalAnalogPluginFixed/build/
+
+# Unified local build, dependency cache and preserved rollback archives
+/.local/
+/.cache/
+
+# Personal portable state; source/test fixtures elsewhere remain tracked.
+/app/
+/settings.ini
+/settings.ini.*
+/bindings.ini
+/bindings.ini.*
+/HallJoy.portable
+/GlobalProfiles/
+/Layouts/
+/CurvePresets/
+/CrashReports/
+
+# Private scratch diagnostics and credentials are never publication inputs.
+/.analysis/
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+
+# Pinned resource input, not a generated executable. Required by BUILD.cmd/CI.
+!src/HallJoyProject/third_party/ViGEmBus/ViGEmBus_1.22.0_x64_x86_arm64.exe
+
+# Local downloaded installer archives and reproducible disassembly dumps.
+/docs/research/ipi-firmware-20260914/*.zip
+/docs/research/ipi-firmware-20260914/*-firmware-thumb.txt
+/docs/research/remaining-layout-sources-20260914/atk-index-M8vylvoC.js
+
+# Local document tooling and private correspondence are not source releases.
+/outputs/
+node_modules/
+/docs/current/PWNAGE_SUPPORT_CORRESPONDENCE_2026-09-22.md
+/docs/current/PR12_REVIEW_2026-11-26.md
+
+# Acquired research stays local unless source-specific redistribution rights are reviewed.
+# Tracked history needs explicit cleanup; ignore rules alone do not remove it.
+/docs/**/*.bin
+/docs/**/*.hex
+/docs/**/*.dfu
+/docs/**/*.uf2
+/docs/**/*.elf
+/docs/**/*.asm
+/docs/**/*.gz
+/docs/**/*.js
+/docs/**/*.css
+/docs/**/*.html
+/docs/**/*.pdf
+/docs/**/*.png
+/docs/**/*.jpg
+/docs/**/*.jpeg
+/docs/**/*.svg
+/docs/research/**/*.c
+/docs/research/**/*.h
+/docs/research/**/*.cpp
+/docs/research/**/*.hpp
+/docs/research/**/*.cs
+/docs/research/**/*.rs
+/docs/research/**/*.py
+/docs/firmware/**/*.zip
+
+# Retired ABI0/SDK binaries: private rollback only; production is ABI1.
+/third_party/UniversalAnalogPluginFixed/wooting_analog_common.lib
+/third_party/UniversalAnalogPluginFixed/wooting_analog_common.a
+/src/HallJoyProject/third_party/WootingAnalogSDK091/lib/wooting_analog_sdk.dll.lib

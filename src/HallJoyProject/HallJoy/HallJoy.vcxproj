@@ -1,0 +1,807 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{2c32dca8-7c8e-4a7c-ac2e-46b7ea604942}</ProjectGuid>
+    <RootNamespace>HallJoy</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <ItemDefinitionGroup Condition="'$(HallJoyMidi)'!='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_DISABLE_MIDI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalOptions>/utf-8 /we4828 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>HALLJOY_ATTACKSHARK_NATIVE;HALLJOY_IROK_NA87_NATIVE;HALLJOY_AULA_MINI60_NATIVE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <!-- The bundled ViGEm client is an x64 /MT release library. Keep debug
+         symbols/checks but use the compatible static release CRT. -->
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <HallJoyBuildRoot>$(ProjectDir)..\..\..\build\</HallJoyBuildRoot>
+    <HallJoyBuildVariant>Standard</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyDiagnostic)'=='true'">
+    <TargetName>HallJoyDiagnostic</TargetName>
+    <HallJoyBuildVariant>Diagnostic</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyMadlionsDiagnostic)'=='true'">
+    <TargetName>HallJoyMadlionsSafeHID</TargetName>
+    <HallJoyBuildVariant>MadlionsDiagnostic</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyMad68ProRNative)'=='true'">
+    <TargetName>HallJoy</TargetName>
+    <HallJoyBuildVariant>MAD68ProRNative</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyAnalogSimulator)'=='true'">
+    <TargetName>HallJoyV14Simulator</TargetName>
+    <HallJoyBuildVariant>AnalogSimulator</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyUiAudit)'=='true'">
+    <TargetName>HallJoyUiAudit</TargetName>
+    <HallJoyBuildVariant>UiAudit</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyAulaAggressiveTrace)'=='true'">
+    <TargetName>HallJoy</TargetName>
+    <HallJoyBuildVariant>AulaAggressiveTrace</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyIrokNd75Diagnostic)'=='true'">
+    <TargetName>HallJoy-IROK-ND75-Test</TargetName>
+    <HallJoyBuildVariant>IrokNd75Diagnostic</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyIrokNa87Diagnostic)'=='true'">
+    <TargetName>HallJoy</TargetName>
+    <HallJoyBuildVariant>IrokNa87Diagnostic</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyDrunkDeerDiagnostic)'=='true'">
+    <TargetName>HallJoy-DrunkDeer-Diagnostic</TargetName>
+    <HallJoyBuildVariant>DrunkDeerDiagnostic</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyMchoseAce68Diagnostic)'=='true'">
+    <TargetName>HallJoy-MCHOSE-Ace68-Diagnostic</TargetName>
+    <HallJoyBuildVariant>MchoseAce68Diagnostic</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyRogAzoth96HeDiagnostic)'=='true'">
+    <TargetName>HallJoy-ROG-Azoth96HE-Diagnostic</TargetName>
+    <HallJoyBuildVariant>RogAzoth96HeDiagnostic</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyAulaHero84HeDiagnostic)'=='true'">
+    <TargetName>HallJoy-AULA-HERO84HE-Diagnostic</TargetName>
+    <HallJoyBuildVariant>AulaHero84HeDiagnostic</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyAulaHero84HeExperimental)'=='true'">
+    <TargetName>HallJoy-AULA-HERO84HE-Experimental</TargetName>
+    <HallJoyBuildVariant>AulaHero84HeExperimental</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyTitan68TurboDiagnostic)'=='true'">
+    <TargetName>HallJoy-Madlions-Titan68-Turbo-Diagnostic</TargetName>
+    <HallJoyBuildVariant>Titan68TurboDiagnostic</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyMad68DualTrial)'=='true'">
+    <TargetName>HallJoy-MAD68-V2-Dual-Trial</TargetName>
+    <HallJoyBuildVariant>Mad68DualTrial</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyTitan68TurboExperimental)'=='true'">
+    <TargetName>HallJoy-Madlions-Titan68-Turbo-Experimental</TargetName>
+    <HallJoyBuildVariant>Titan68TurboExperimental</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyProviderV2Qualification)'=='true'">
+    <TargetName>HallJoy</TargetName>
+    <HallJoyBuildVariant>ProviderV2Qualification</HallJoyBuildVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HallJoyRustMapping)'=='true'">
+    <TargetName>HallJoy</TargetName>
+    <HallJoyBuildVariant>RustMapping</HallJoyBuildVariant>
+    <HallJoyRustRoot>$(ProjectDir)..\..\HallJoyRust</HallJoyRustRoot>
+    <HallJoyRustTarget>$(HallJoyBuildRoot)obj\rust-mapping</HallJoyRustTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutDir>$(HallJoyBuildRoot)bin\$(HallJoyBuildVariant)\$(Configuration)\$(Platform)\</OutDir>
+    <IntDir>$(HallJoyBuildRoot)obj\$(HallJoyBuildVariant)\$(Configuration)\$(Platform)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <!-- Legacy baseline: conditional target variants intentionally leave some
+           parameters/helpers unused; compile-time policy branches are constant;
+           shared-memory ABI structs intentionally carry alignment padding. -->
+      <DisableSpecificWarnings>4100;4127;4324;4505;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>HALLJOY_DEBUG_BUILD;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <!-- Compile translation units in parallel (cl /MP); output is unchanged. -->
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\third_party\WootingAnalogSDK091\include;$(ProjectDir)..\third_party\ViGEmClient\include;$(ProjectDir)..\..\..\third_party\UniversalAnalogPluginFixed;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)..\third_party\ViGEmClient\lib\release\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>ViGEmClient.lib;setupapi.lib;ws2_32.lib;dbghelp.lib;Advapi32.lib;Synchronization.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command />
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <!-- Keep this list identical to Debug|x64. Official builds reject every
+           unexpected production warning; this is not a blanket /WX policy. -->
+      <DisableSpecificWarnings>4100;4127;4324;4505;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <!-- Compile translation units in parallel (cl /MP); output is unchanged. -->
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\third_party\WootingAnalogSDK091\include;$(ProjectDir)..\third_party\ViGEmClient\include;$(ProjectDir)..\..\..\third_party\UniversalAnalogPluginFixed;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)..\third_party\ViGEmClient\lib\release\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>ViGEmClient.lib;setupapi.lib;ws2_32.lib;dbghelp.lib;Advapi32.lib;Synchronization.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyDiagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_DIAGNOSTIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyRustMapping)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_RUST_MAPPING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(HallJoyRustRoot)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>$(HallJoyRustTarget)\x86_64-pc-windows-msvc\release\halljoy_mapping.lib;ntdll.lib;userenv.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyStabilityTrace)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyMadlionsDiagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_MADLIONS_DIAGNOSTIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyKeychronOnboardExperimental)'=='true'">
+    <ClCompile><PreprocessorDefinitions>HALLJOY_KEYCHRON_ONBOARD_EXPERIMENTAL;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyMad68ProRNative)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_MAD68PR_NATIVE;HALLJOY_PRODUCTION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyAnalogSimulator)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_MAD68PR_NATIVE;HALLJOY_ANALOG_SIMULATOR;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyAjazzDiagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_AJAZZ_DIAGNOSTIC;HALLJOY_DEVICE_SUPPORT_LOG;HALLJOY_SINGLE_LOG_DIAGNOSTIC;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyInputPathDiagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_INPUT_PATH_DIAGNOSTIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(HallJoyAttackSharkR85Diagnostic)'=='true'">
+    <HallJoyAttackSharkProDiagnostic>true</HallJoyAttackSharkProDiagnostic>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyAttackSharkR85Diagnostic)'=='true'">
+    <ClCompile><PreprocessorDefinitions>HALLJOY_ATTACKSHARK_R85_DIAGNOSTIC;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(HallJoyAttackSharkProDiagnostic)'=='true'">
+    <OutDir>$(HallJoyBuildRoot)bin\$(Configuration)\$(Platform)\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyAttackSharkProDiagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_ATTACKSHARK_PRO_DIAGNOSTIC;HALLJOY_DEVICE_SUPPORT_LOG;HALLJOY_SINGLE_LOG_DIAGNOSTIC;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(HallJoyAulaMini60Diagnostic)'=='true'">
+    <TargetName>HallJoy</TargetName>
+    <IntDir>$(ProjectDir)..\..\..\build\obj\IrokNa87Diagnostic\$(Configuration)\$(Platform)\</IntDir>
+    <OutDir>$(ProjectDir)..\..\..\build\bin\IrokNa87Diagnostic\$(Configuration)\$(Platform)\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyAulaMini60Diagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_MAD68PR_NATIVE;HALLJOY_AULA_MINI60_NATIVE;HALLJOY_AULA_MINI60_DIAGNOSTIC;HALLJOY_DIAGNOSTIC;HALLJOY_SINGLE_LOG_DIAGNOSTIC;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/MP8 /FS %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoySingleLogDiagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_SINGLE_LOG_DIAGNOSTIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyAulaAggressiveTrace)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_AULA_AGGRESSIVE_TRACE;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyIrokNd75Diagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_MAD68PR_NATIVE;HALLJOY_IROK_ND75_EXPERIMENTAL;HALLJOY_IROK_ND75_DIAGNOSTIC;HALLJOY_DIAGNOSTIC;HALLJOY_SINGLE_LOG_DIAGNOSTIC;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyIrokNa87Diagnostic)'=='true'">
+    <ClCompile>
+      <AdditionalOptions>/MP8 /FS %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>HALLJOY_MAD68PR_NATIVE;HALLJOY_IROK_NA87_NATIVE;HALLJOY_DIAGNOSTIC;HALLJOY_SINGLE_LOG_DIAGNOSTIC;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyDrunkDeerDiagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_MAD68PR_NATIVE;HALLJOY_DRUNKDEER_DIAGNOSTIC;HALLJOY_DIAGNOSTIC;HALLJOY_SINGLE_LOG_DIAGNOSTIC;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyMchoseAce68Diagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_MAD68PR_NATIVE;HALLJOY_MCHOSE_ACE68_DIAGNOSTIC;HALLJOY_DIAGNOSTIC;HALLJOY_SINGLE_LOG_DIAGNOSTIC;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyRogAzoth96HeDiagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_ROG_AZOTH96HE_DIAGNOSTIC;HALLJOY_DIAGNOSTIC;HALLJOY_SINGLE_LOG_DIAGNOSTIC;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyAulaHero84HeDiagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_AULA_HERO84HE_DIAGNOSTIC;HALLJOY_DIAGNOSTIC;HALLJOY_SINGLE_LOG_DIAGNOSTIC;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyAulaHero84HeExperimental)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_AULA_HERO84HE_EXPERIMENTAL;HALLJOY_PRODUCTION;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyTitan68TurboDiagnostic)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_TITAN68_TURBO_DIAGNOSTIC;HALLJOY_DIAGNOSTIC;HALLJOY_SINGLE_LOG_DIAGNOSTIC;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyMad68DualTrial)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_MAD68_DUAL_TRIAL;HALLJOY_PRODUCTION;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyTitan68TurboExperimental)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_TITAN68_TURBO_EXPERIMENTAL;HALLJOY_PRODUCTION;HALLJOY_STABILITY_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyProviderV2Qualification)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_MAD68PR_NATIVE;HALLJOY_PRODUCTION;HALLJOY_PROVIDER_V2_QUALIFICATION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(HallJoyUiAudit)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>HALLJOY_UI_AUDIT_TRACE;HALLJOY_DIAGNOSTIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="ui_language.h" />
+    <ClInclude Include="ui_font.h" />
+    <ClInclude Include="support_banner_session.h" />
+    <ClInclude Include="ui_language_win32.h" />
+    <ClInclude Include="ui_translations.inc" />
+    <ClInclude Include="app.h" />
+    <ClInclude Include="bounded_ini.h" />
+    <ClInclude Include="layout_ini_section.h" />
+    <ClInclude Include="ini_write_batch.h" />
+    <ClInclude Include="profile_runtime_gate.h" />
+    <ClInclude Include="analog_host_client.h" />
+    <ClInclude Include="analog_host_shared.h" />
+    <ClInclude Include="analog_simulator_backend.h" />
+    <ClInclude Include="analog_simulator_model.h" />
+    <ClInclude Include="app_deps.h" />
+    <ClInclude Include="dependency_guidance_policy.h" />
+    <ClInclude Include="embedded_vigem_installer.h" />
+    <ClInclude Include="app_paths.h" />
+    <ClInclude Include="factory_reset.h" />
+    <ClInclude Include="file_name_policy.h" />
+    <ClInclude Include="backend.h" />
+    <ClInclude Include="backend_sparklink.inc" />
+    <ClInclude Include="sparklink_hotplug_age.h" />
+    <ClInclude Include="sparklink_row_freshness.h" />
+    <ClInclude Include="monotonic_time.h" />
+    <ClInclude Include="saturating_int.h" />
+    <ClInclude Include="backend_sayo.inc" />
+    <ClInclude Include="sayo_letter_matcher.h" />
+    <ClInclude Include="sayo_o3c_protocol.h" />
+    <ClInclude Include="sayo_layout_state.h" />
+    <ClInclude Include="sparkplayjoy_layout.h" />
+    <ClInclude Include="backend_curve.h" />
+    <ClInclude Include="button_threshold.h" />
+    <ClInclude Include="bindings.h" />
+    <ClInclude Include="binding_actions.h" />
+    <ClInclude Include="curve_clipboard.h" />
+    <ClInclude Include="curve_math.h" />
+    <ClInclude Include="custom_page_controls.h" />
+    <ClInclude Include="custom_page_surface.h" />
+    <ClInclude Include="debug_log.h" />
+    <ClInclude Include="embedded_analog_stack.h" />
+    <ClInclude Include="HallJoy.h" />
+    <ClInclude Include="framework.h" />
+    <ClInclude Include="gamepad_render.h" />
+    <ClInclude Include="hid_io_operation.h" />
+    <ClInclude Include="global_profiles.h" />
+    <ClInclude Include="ini_util.h" />
+    <ClInclude Include="keyboard_bind_panel.h" />
+    <ClInclude Include="keyboard_keysettings_panel.h" />
+    <ClInclude Include="keyboard_keysettings_panel_internal.h" />
+    <ClInclude Include="keyboard_layout.h" />
+    <ClInclude Include="layout_picker.h" />
+    <ClInclude Include="first_run_layout.h" />
+    <ClInclude Include="imported_layouts.h" />
+    <ClInclude Include="keychron_catalog_layouts.h" />
+    <ClInclude Include="key_shape_win.h" />
+    <ClInclude Include="main_keyboard_input.h" />
+    <ClInclude Include="layout_sort.h" />
+    <ClInclude Include="keychron_catalog_presets.h" />
+    <ClInclude Include="lemokey_catalog_layouts.h" />
+    <ClInclude Include="drunkdeer_catalog_layouts.h" />
+    <ClInclude Include="generated\layout_pipeline\*.h" />
+    <ClInclude Include="generated\layout_pipeline\*.inc" />
+    <ClInclude Include="keychron_layout_identities.h" />
+    <ClInclude Include="keyboard_profiles.h" />
+    <ClInclude Include="keyboard_canvas.h" />
+    <ClInclude Include="keyboard_render.h" />
+    <ClInclude Include="perf_trace.h" />
+    <ClInclude Include="keyboard_ui.h" />
+    <ClInclude Include="keyboard_ui_internal.h" />
+    <ClInclude Include="keyboard_ui_state.h" />
+    <ClInclude Include="key_settings.h" />
+    <ClInclude Include="mouse_ipc.h" />
+    <ClInclude Include="overlay_server.h" />
+    <ClInclude Include="premium_combo.h" />
+    <ClInclude Include="premium_combo_internal.h" />
+    <ClInclude Include="profile_ini.h" />
+    <ClInclude Include="native_layout_state.h" />
+    <ClInclude Include="coherent_telemetry_cache.h" />
+    <ClInclude Include="irok_na87_factory.h" />
+    <ClInclude Include="physical_analog_state.h" />
+    <ClInclude Include="ipi_protocol.h" />
+    <ClInclude Include="generated\ipi_models.h" />
+    <ClInclude Include="addressed_analog_backend.h" />
+    <ClInclude Include="mad68pr_backend.h" />
+    <ClInclude Include="mad68pr_protocol.h" />
+    <ClInclude Include="hex80_backend.h" />
+    <ClInclude Include="hex80_protocol.h" />
+    <ClInclude Include="aula_win60he_backend.h" />
+    <ClInclude Include="aula_win60he_client.h" />
+    <ClInclude Include="aula_win60he_diagnostic_metrics.h" />
+    <ClInclude Include="aula_win60he_protocol.h" />
+    <ClInclude Include="aula_win60he_session_policy.h" />
+    <ClInclude Include="aula_w669_backend.h" />
+    <ClInclude Include="aula_w669_protocol.h" />
+    <ClInclude Include="irok_na87_backend.h" />
+    <ClInclude Include="irok_na87_protocol.h" />
+    <ClInclude Include="irok_na87_layout.h" />
+    <ClInclude Include="irok_na87_identity.h" />
+    <ClInclude Include="public_diagnostic_fields.h" />
+    <ClInclude Include="irok_nd75_backend.h" />
+    <ClInclude Include="irok_nd75_protocol.h" />
+    <ClInclude Include="irok_na87_diagnostic.h" />
+    <ClInclude Include="aula_mini60_diagnostic.h" />
+    <ClInclude Include="drunkdeer_nuphy_probe.h" />
+    <ClInclude Include="attackshark_pro_diagnostic.h" />
+    <ClInclude Include="attackshark_pro_diagnostic_model.h" />
+    <ClInclude Include="attackshark_pro_native_model.h" />
+    <ClInclude Include="aula_mini60_native_model.h" />
+    <ClInclude Include="aula_mini60_name.h" />
+    <ClInclude Include="aula_mini60_layout.h" />
+    <ClInclude Include="attackshark_pro_layouts.h" />
+    <ClInclude Include="attackshark_pro_layout_identity.h" />
+    <ClInclude Include="aula_mini60_diagnostic_protocol.h" />
+    <ClInclude Include="debug_event_handles.h" />
+    <ClInclude Include="diagnostic_rate_limit.h" />
+    <ClInclude Include="drunkdeer_backend.h" />
+    <ClInclude Include="drunkdeer_protocol.h" />
+    <ClInclude Include="mchose_ace68_diagnostic_backend.h" />
+    <ClInclude Include="aula_hero84he_backend.h" />
+    <ClInclude Include="mg75_pro_backend.h" />
+    <ClInclude Include="mg75_pro_protocol.h" />
+    <ClInclude Include="slice75_protocol.h" />
+    <ClInclude Include="rongyuan_snapshot_backend.h" />
+    <ClInclude Include="rongyuan_snapshot_protocol.h" />
+    <ClInclude Include="slice75_backend.h" />
+    <ClInclude Include="aula_hero84he_diagnostic_backend.h" />
+    <ClInclude Include="aula_hero84he_diagnostic_protocol.h" />
+    <ClInclude Include="raw_input_packet_size.h" />
+    <ClInclude Include="native_analog_routing.h" />
+    <ClInclude Include="addressed_poll_scheduler.h" />
+    <ClInclude Include="realtime_loop.h" />
+    <ClInclude Include="latest_value_mailbox.h" />
+    <ClInclude Include="vigem_output_scheduler.h" />
+    <ClInclude Include="vigem_child_transport.h" />
+    <ClInclude Include="vigem_output_shared.h" />
+    <ClInclude Include="vigem_output_producer_lease.h" />
+    <ClInclude Include="vigem_output_channel.h" />
+    <ClInclude Include="vigem_output_process_protocol.h" />
+    <ClInclude Include="vigem_output_process_client.h" />
+    <ClInclude Include="vigem_output_runtime.h" />
+    <ClInclude Include="vigem_output_process_host.h" />
+    <ClInclude Include="vigem_output_self_host_test.h" />
+    <ClInclude Include="process_generation_supervisor.h" />
+    <ClInclude Include="protected_native_handle.h" />
+    <ClInclude Include="remap_abxy.h" />
+    <ClInclude Include="remap_bumpers.h" />
+    <ClInclude Include="remap_dpad.h" />
+    <ClInclude Include="remap_guide.h" />
+    <ClInclude Include="remap_icons.h" />
+    <ClInclude Include="remap_panel.h" />
+    <ClInclude Include="midi_profile.h" />
+    <ClInclude Include="midi_performance.h" />
+    <ClInclude Include="midi_observation_rust.h" />
+    <ClInclude Include="midi_engine.h" />
+    <ClInclude Include="midi_touch.h" />
+    <ClInclude Include="midi_settings_page.h" />
+    <ClInclude Include="midi_output.h" />
+    <ClInclude Include="midi_tester.h" />
+    <ClInclude Include="midi_event_queue.h" />
+    <ClInclude Include="remap_hint_motion.h" />
+    <ClInclude Include="window_placement_policy.h" />
+    <ClInclude Include="window_placement_windows.h" />
+    <ClInclude Include="overlay_text_edit.h" />
+    <ClInclude Include="layout_editor_model.h" />
+    <ClInclude Include="remap_startselect.h" />
+    <ClInclude Include="remap_sticks.h" />
+    <ClInclude Include="remap_triggers.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="settings.h" />
+    <ClInclude Include="stability_trace.h" />
+    <ClInclude Include="transactional_file_store.h" />
+    <ClInclude Include="settings_ini.h" />
+    <ClInclude Include="tab_dark.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="ui_theme.h" />
+    <ClInclude Include="ui_paint_audit.h" />
+    <ClInclude Include="version.h" />
+    <ClInclude Include="win_util.h" />
+    <ClInclude Include="worker_lifecycle.h" />
+    <ClInclude Include="worker_join_policy.h" />
+    <ClInclude Include="native_backend_lifecycle_registry.h" />
+    <ClInclude Include="worker_primitives.h" />
+    <ClInclude Include="worker_exception_barrier.h" />
+    <ClInclude Include="windows_command_line.h" />
+  <ClInclude Include="analog_provider_v2.h" /><ClInclude Include="native_analog_snapshot_adapter.h" /><ClInclude Include="provider_v2_data_plane_layout.h" /><ClInclude Include="provider_v2_data_plane_windows.h" /><ClInclude Include="provider_v2_snapshot_broker.h" /><ClInclude Include="uap_parent_snapshot.h" /><ClInclude Include="provider_v2_controller_shadow.h" /><ClInclude Include="provider_v2_qualification_report.h" /><ClInclude Include="configured_xusb_builder.h" /><ClInclude Include="virtual_controller_frame.h" /><ClInclude Include="xusb_output_adapter.h" /><ClInclude Include="native_analog_backend.h" /><ClInclude Include="native_analog_catalog_size.h" /><ClInclude Include="native_analog_telemetry_collect.h" /><ClInclude Include="native_analog_backend_registry.h" /><ClInclude Include="native_analog_backends.def" /><ClInclude Include="rog_azoth96he_diagnostic_backend.h" /><ClInclude Include="runtime_supervisor.h" /><ClInclude Include="engine_runtime_owner.h" /><ClInclude Include="engine_runtime_ui_bridge.h" /><ClInclude Include="engine_runtime_transaction.h" /><ClInclude Include="runtime_command_state.h" /><ClInclude Include="instance_guard.h" /></ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="provider_v2_qualification_model.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="HallJoy.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="HallJoy.ico" />
+    <Image Include="small.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="app.cpp" />
+    <ClCompile Include="native_only_analog_host.cpp" />
+    <ClCompile Include="analog_simulator_backend.cpp">
+      <ExcludedFromBuild Condition="'$(HallJoyAnalogSimulator)'!='true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="analog_simulator_model.cpp">
+      <ExcludedFromBuild Condition="'$(HallJoyAnalogSimulator)'!='true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="app_deps.cpp" />
+    <ClCompile Include="embedded_vigem_installer.cpp" />
+    <ClCompile Include="app_paths.cpp" />
+    <ClCompile Include="factory_reset.cpp" />
+    <ClCompile Include="file_name_policy.cpp" />
+    <ClCompile Include="backend.cpp" />
+    <ClCompile Include="uap_parent_snapshot.cpp" />
+    <ClCompile Include="gamepad_latency.cpp" />
+    <ClInclude Include="gamepad_latency.h" />
+    <ClInclude Include="gamepad_latency_model.h" />
+    <ClCompile Include="keychron_onboard_gamepad.cpp" />
+    <ClInclude Include="keychron_onboard_gamepad.h" />
+    <ClInclude Include="keychron_onboard_compact.h" />
+    <ClCompile Include="keychron_onboard_channel.cpp" />
+    <ClCompile Include="keychron_onboard_backend.cpp" />
+    <ClInclude Include="keychron_onboard_client.h" />
+    <ClInclude Include="keychron_onboard_channel.h" />
+    <ClInclude Include="keychron_onboard_backend.h" />
+    <ClInclude Include="keychron_onboard_identity.h" />
+    <ClCompile Include="keychron_onboard_host_profile.cpp" />
+    <ClInclude Include="keychron_onboard_host_profile.h" />
+    <ClCompile Include="backend_curve.cpp" />
+    <ClCompile Include="bindings.cpp" />
+    <ClCompile Include="binding_actions.cpp" />
+    <ClCompile Include="curve_math.cpp" />
+    <ClCompile Include="custom_page_controls.cpp" />
+    <ClCompile Include="custom_page_surface.cpp" />
+    <ClCompile Include="debug_log.cpp" />
+    <ClCompile Include="gamepad_render.cpp" />
+    <ClCompile Include="global_profiles.cpp" />
+    <ClCompile Include="ini_util.cpp" />
+    <ClCompile Include="keyboard_bind_panel.cpp" />
+    <ClCompile Include="keyboard_keysettings_panel.cpp" />
+    <ClCompile Include="keyboard_keysettings_panel_graph.cpp" />
+    <ClCompile Include="keyboard_keysettings_panel_logic.cpp" />
+    <ClCompile Include="keyboard_keysettings_panel_style.cpp" />
+    <ClCompile Include="keyboard_layout.cpp" />
+    <ClCompile Include="keyboard_support_status.cpp" />
+    <ClCompile Include="keyboard_page_main.cpp" />
+    <ClCompile Include="keyboard_profiles.cpp" />
+    <ClCompile Include="keyboard_canvas.cpp" />
+    <ClCompile Include="keyboard_render.cpp" />
+    <ClCompile Include="perf_trace.cpp" />
+    <ClCompile Include="keyboard_subpages.cpp" />
+    <ClCompile Include="keyboard_ui.cpp" />
+    <ClCompile Include="key_settings.cpp" />
+    <ClCompile Include="main.cpp">
+      <PreprocessorDefinitions Condition="'$(HallJoyRustUiDefault)'=='true'">HALLJOY_RUST_UI_DEFAULT;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ClCompile Include="mouse_ipc.cpp" />
+    <ClCompile Include="overlay_server.cpp" />
+    <ClCompile Include="premium_combo_anim.cpp" />
+    <ClCompile Include="premium_combo_core.cpp" />
+    <ClCompile Include="premium_combo_logic.cpp" />
+    <ClCompile Include="premium_combo_paint.cpp" />
+    <ClCompile Include="profile_ini.cpp" />
+    <ClCompile Include="profiles_page.cpp" />
+    <ClCompile Include="tab_transition.cpp" />
+    <ClCompile Include="display_pacer.cpp" />
+    <ClCompile Include="input_config_summary.cpp" />
+    <ClCompile Include="input_trace.cpp" />
+    <ClCompile Include="logitech_rapid_backend.cpp" />
+    <ClCompile Include="melgeek_made68air_backend.cpp" />
+    <ClCompile Include="redsquare_alumix68_backend.cpp" />
+    <ClCompile Include="ui_popup_menu.cpp" />
+    <ClCompile Include="..\tests\profile_transaction_windows_test.cpp">
+      <ExcludedFromBuild Condition="'$(HallJoyAnalogSimulator)'!='true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="addressed_analog_backend.cpp" />
+    <ClCompile Include="mad68pr_backend.cpp" />
+    <ClCompile Include="mad68pr_protocol.cpp" />
+    <ClCompile Include="hex80_backend.cpp" />
+    <ClCompile Include="hex80_protocol.cpp" />
+    <ClCompile Include="aula_win60he_backend.cpp" />
+    <ClCompile Include="aula_win60he_client.cpp" />
+    <ClCompile Include="aula_win60he_diagnostic_metrics.cpp" />
+    <ClCompile Include="aula_win60he_protocol.cpp" />
+    <ClCompile Include="aula_win60he_session_policy.cpp" />
+    <ClCompile Include="aula_w669_backend.cpp" />
+    <ClCompile Include="aula_w669_protocol.cpp" />
+    <ClCompile Include="irok_na87_backend.cpp" />
+    <ClCompile Include="irok_nd75_backend.cpp" />
+    <ClCompile Include="irok_nd75_protocol.cpp" />
+    <ClCompile Include="irok_na87_diagnostic.cpp" />
+    <ClCompile Include="aula_mini60_diagnostic.cpp" />
+    <ClCompile Include="drunkdeer_nuphy_probe.cpp" />
+    <ClCompile Include="attackshark_pro_diagnostic.cpp" />
+    <ClCompile Include="drunkdeer_backend.cpp">
+      <ExcludedFromBuild Condition="'$(HallJoyDrunkDeerDiagnostic)'!='true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="mchose_ace68_diagnostic_backend.cpp">
+      <ExcludedFromBuild Condition="'$(HallJoyMchoseAce68Diagnostic)'!='true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="rog_azoth96he_diagnostic_backend.cpp">
+      <ExcludedFromBuild Condition="'$(HallJoyRogAzoth96HeDiagnostic)'!='true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="aula_hero84he_backend.cpp" />
+    <ClCompile Include="mg75_pro_backend.cpp" />
+    <ClCompile Include="slice75_backend.cpp" />
+    <ClCompile Include="rongyuan_snapshot_backend.cpp" />
+    <ClCompile Include="rongyuan_stream_backend.cpp" />
+    <ClCompile Include="alumix104_backend.cpp" />
+    <ClCompile Include="tartarus_backend.cpp" />
+    <ClCompile Include="neo65_backend.cpp" />
+    <ClCompile Include="corsair_vanguard_backend.cpp" />
+    <ClCompile Include="corsair_k70_tkl_backend.cpp" />
+    <ClCompile Include="aula_f75_backend.cpp" />
+    <ClCompile Include="mchose_gt75_backend.cpp" />
+    <ClInclude Include="mchose_gt75_backend.h" />
+    <ClInclude Include="mchose_gt75_client.h" />
+    <ClInclude Include="mchose_gt75_protocol.h" />
+    <ClInclude Include="mchose_gt75_factory.h" />
+    <ClInclude Include="mchose_gt75_self_test.h" />
+    <ClInclude Include="aula_f75_backend.h" />
+    <ClInclude Include="aula_f75_client.h" />
+    <ClInclude Include="aula_f75_protocol.h" />
+    <ClInclude Include="aula_f75_factory.h" />
+    <ClInclude Include="corsair_k70_tkl_protocol.h" />
+    <ClInclude Include="corsair_vanguard_backend.h" />
+    <ClInclude Include="corsair_vanguard_protocol.h" />
+    <ClInclude Include="corsair_vanguard_client.h" />
+    <ClInclude Include="generated\corsair_vanguard_data.h" />
+    <ClCompile Include="mchose_mix87_backend.cpp" />
+    <ClInclude Include="mchose_mix87_backend.h" />
+    <ClInclude Include="mchose_mix87_protocol.h" />
+    <ClCompile Include="mchose_jet75_backend.cpp" />
+    <ClInclude Include="mchose_jet75_backend.h" />
+    <ClInclude Include="mchose_jet75_protocol.h" />
+    <ClInclude Include="madlions_nano68_protocol.h" />
+    <ClInclude Include="mchose_ace60_protocol.h" />
+    <ClCompile Include="steelseries_apex_backend.cpp" />
+    <ClInclude Include="steelseries_apex_backend.h" />
+    <ClInclude Include="steelseries_apex_protocol.h" />
+    <ClInclude Include="steelseries_apex_mini_protocol.h" />
+    <ClInclude Include="rongyuan_stream_backend.h" />
+    <ClInclude Include="alumix104_backend.h" />
+    <ClInclude Include="alumix104_protocol.h" />
+    <ClInclude Include="melgeek_made68air_backend.h" />
+    <ClInclude Include="melgeek_made68air_protocol.h" />
+    <ClInclude Include="redsquare_alumix68_backend.h" />
+    <ClInclude Include="redsquare_alumix68_protocol.h" />
+    <ClInclude Include="tartarus_backend.h" />
+    <ClInclude Include="neo65_backend.h" />
+    <ClInclude Include="rongyuan_stream_protocol.h" />
+    <ClInclude Include="tartarus_protocol.h" />
+    <ClInclude Include="neo65_protocol.h" />
+    <ClInclude Include="sparklink_model_profiles.h" />
+    <ClInclude Include="sparklink_official_identities.h" />
+    <ClCompile Include="aula_hero84he_diagnostic_backend.cpp">
+      <ExcludedFromBuild Condition="'$(HallJoyAulaHero84HeDiagnostic)'!='true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="aula_hero84he_diagnostic_protocol.cpp" />
+    <ClCompile Include="mad68_dual_trial_backend.cpp" />
+    <ClCompile Include="titan68_turbo_diagnostic_backend.cpp">
+      <ExcludedFromBuild Condition="'$(HallJoyTitan68TurboDiagnostic)'!='true' and '$(HallJoyTitan68TurboExperimental)'!='true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="drunkdeer_protocol.cpp">
+      <ExcludedFromBuild Condition="'$(HallJoyDrunkDeerDiagnostic)'!='true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="native_analog_routing.cpp" />
+    <ClCompile Include="native_layout_devices.cpp" />
+    <ClInclude Include="native_layout_devices.h" />
+    <ClCompile Include="addressed_poll_scheduler.cpp" />
+    <ClCompile Include="realtime_loop.cpp" />
+    <ClCompile Include="vigem_child_transport.cpp" />
+    <ClCompile Include="vigem_output_channel.cpp" />
+    <ClCompile Include="vigem_output_process_client.cpp" />
+    <ClCompile Include="vigem_output_runtime.cpp" />
+    <ClCompile Include="vigem_output_process_host.cpp" />
+    <ClCompile Include="vigem_output_self_host_test.cpp" />
+    <ClCompile Include="process_generation_supervisor.cpp" />
+    <ClCompile Include="remap_abxy.cpp" />
+    <ClCompile Include="remap_bumpers.cpp" />
+    <ClCompile Include="remap_dpad.cpp" />
+    <ClCompile Include="remap_guide.cpp" />
+    <ClCompile Include="remap_icons.cpp" />
+    <ClCompile Include="remap_panel.cpp" />
+    <ClCompile Include="midi_output.cpp" Condition="'$(HallJoyMidi)'=='true'" />
+    <ClCompile Include="midi_settings_page.cpp" Condition="'$(HallJoyMidi)'=='true'" />
+    <ClCompile Include="remap_startselect.cpp" />
+    <ClCompile Include="remap_sticks.cpp" />
+    <ClCompile Include="remap_triggers.cpp" />
+    <ClCompile Include="settings.cpp" />
+    <ClCompile Include="support_log.cpp" />
+    <ClCompile Include="stability_trace.cpp" />
+    <ClCompile Include="settings_ini.cpp" />
+    <ClCompile Include="ui_theme.cpp" />
+    <ClCompile Include="win_util.cpp" />
+  <ClCompile Include="analog_provider_v2.cpp" /><ClCompile Include="native_analog_snapshot_adapter.cpp" /><ClCompile Include="provider_v2_data_plane_layout.cpp" /><ClCompile Include="provider_v2_snapshot_broker.cpp" /><ClCompile Include="provider_v2_controller_shadow.cpp" /><ClCompile Include="provider_v2_qualification_model.cpp" /><ClCompile Include="provider_v2_qualification_report.cpp" /><ClCompile Include="configured_xusb_builder.cpp" /><ClCompile Include="xusb_output_adapter.cpp" /><ClCompile Include="native_analog_backend_registry.cpp" /><ClCompile Include="runtime_supervisor.cpp" /><ClCompile Include="engine_runtime_owner.cpp" /><ClCompile Include="engine_runtime_ui_bridge.cpp" /><ClCompile Include="instance_guard.cpp" /></ItemGroup>
+  <ItemGroup Condition="'$(HallJoyRustMapping)'=='true'">
+    <ClInclude Include="rust_mapping_runtime.h" />
+    <ClCompile Include="rust_mapping_runtime.cpp" />
+    <ClCompile Include="keychron_depth_backend.cpp" Condition="'$(HallJoyKeychronOnboardExperimental)'=='true'" />
+    <ClCompile Include="keychron_far_backend.cpp" />
+    <ClCompile Include="wooting_rust_backend.cpp" />
+    <ClCompile Include="drunkdeer_rust_backend.cpp" />
+    <ClCompile Include="razer_rust_backend.cpp" />
+    <ClCompile Include="nuphy_rust_backend.cpp" />
+    <ClCompile Include="madlions_rust_backend.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="BuildRustMapping" BeforeTargets="PrepareForBuild" DependsOnTargets="CheckUiLocalization" Condition="'$(HallJoyRustMapping)'=='true'">
+    <Error Condition="'$(Configuration)|$(Platform)'!='Release|x64'" Text="The Rust mapping build uses Release x64." />
+    <Exec Command="cargo rustc --manifest-path &quot;$(HallJoyRustRoot)\Cargo.toml&quot; --target-dir &quot;$(HallJoyRustTarget)&quot; --target x86_64-pc-windows-msvc --release --locked --offline --jobs 2 --lib -- -Ctarget-feature=+crt-static" />
+  </Target>
+  <Target Name="CheckUiLocalization" BeforeTargets="ClCompile">
+    <Exec Command="python &quot;$(ProjectDir)..\tests\ui_localization_coverage_static_audit.py&quot; --require-complete" />
+  </Target>
+  <Target Name="CheckSourceEncoding" BeforeTargets="ClCompile">
+    <Exec Command="python &quot;$(ProjectDir)..\tests\source_encoding_static_audit.py&quot;" />
+  </Target>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

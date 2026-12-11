@@ -1,0 +1,202 @@
+# Interface languages
+
+Open **Global settings**, scroll to **Language** immediately above **Factory
+reset**, and choose a language. The selection applies immediately and is saved
+for the whole application. English is the default, including when an older
+settings file has no language key or a language code is unrecognized.
+
+| Language shown in the dropdown | Settings code |
+| --- | --- |
+| English | `en` |
+| 한국어 | `ko` |
+| 日本語 | `ja` |
+| Русский | `ru` |
+| Español | `es` |
+| Italiano | `it` |
+| Français | `fr` |
+| Deutsch | `de` |
+| 简体中文 | `zh-CN` |
+
+The dropdown uses HallJoy's existing PremiumCombo and dark retained-page
+renderer. A language change does not restart the engine or recreate the pages.
+It refreshes tab captions, marked control labels, combo display text and retained
+page caches. The language names always use their own script, so English can be
+selected even when another language is active.
+
+With a language other than English selected, hold the pointer still over these
+settings for about two seconds to see an explanation:
+
+- Global settings: language, automatic layout, engine pause/resume, logging,
+  minimize/close to tray and factory reset.
+- Configuration: Snap Stick, Last Key Priority, Block Bound Keys, axis inversion
+  and the response-curve graph.
+
+Help uses a native tooltip with a 1,800 ms hover delay and no repeating app timer.
+It hides when the pointer leaves, a button is pressed, the page scrolls or hides,
+capture changes, or the language changes. English retains the existing interface
+without these additional explanatory tooltips.
+
+## Translation boundaries
+
+The embedded catalog covers HallJoy's tabs, controls, editor feedback, support
+banners, Gamepad Tester and Configuration telemetry, recovery prompts, and
+Input Overlay controls, errors and browser title. Profile and curve-preset
+feedback keeps its message key and values so an existing message follows
+language changes. The browser receives the localized title when it requests the
+overlay page.
+
+Windows supplies its own controls in the system language, including the standard
+file picker and confirmation buttons. License bodies, diagnostic log records and
+protocol identifiers are kept in their original form. The translations are
+maintained in the project and remain open to native-speaker feedback.
+
+## System fonts and readability
+
+Russian uses Windows Segoe UI at a DPI-scaled size across tabs, retained
+controls and localized native labels. Input Overlay resolves the copy
+confirmation, clipboard errors, field validation and editing menu in the
+current language. The URL itself is displayed verbatim.
+
+The tab strip keeps its native Windows font at startup in English, Spanish,
+Italian, French and German. Returning from a language that uses a locale-specific
+font restores the original tab font and tab size. The native font test compares
+the English tab rectangle before and after switching to Russian and back.
+
+For Korean, Japanese and Simplified Chinese, the UI requests **Malgun Gothic**,
+**Yu Gothic UI** and **Microsoft YaHei UI**, respectively, from the fonts already
+installed in Windows. If the requested family is unavailable, it requests Segoe
+UI and leaves script fallback to Windows. No font is downloaded, installed,
+embedded in the EXE or copied into the distribution. These Windows fonts are
+proprietary system resources, not fonts relicensed under HallJoy's source license.
+
+Microsoft's [font redistribution FAQ](https://learn.microsoft.com/en-us/typography/fonts/font-faq)
+permits Windows applications to use system fonts for screen rendering and
+distinguishes that from redistribution or embedding, which requires separate
+rights. The families are documented in the
+[Windows 11 font list](https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list).
+Do not copy font files from Windows or another application into HallJoy.
+
+The GDI UI font cache retains explicit heading sizes and provides CJK body text
+with a minimum 13-pixel character height at 96 DPI, scaled for the target window.
+It preserves the existing fonts in the other five languages. CJK UI text drawn
+with GDI+ requests the same installed family. Key legends and model identities
+are not translated. Native font tests exercise 96/144/192 DPI, cache reuse,
+family selection, line metrics and sample glyph coverage when the family exists.
+
+## Dismissing the keyboard community banner
+
+An informational keyboard/testing invitation exposes a close button to the right
+of its QR code after the first 60 seconds of each application process. Closing it
+reclaims the banner's space for the pages below. The choice lasts only for that
+process: reconnecting a keyboard or changing language does not reset it, while
+restarting HallJoy restores the banner and the one-minute delay. The timer wakes
+once; there is no persistent preference or repeating countdown repaint.
+
+Communication errors, a keyboard held by another program, unsupported hardware,
+research-only or unavailable support, and known limited-firmware notices remain
+visible. They can replace a previously dismissed informational invitation.
+The permanent Discord card in Global settings remains available.
+
+Profiles shortcut rows allocate Clear buttons from the content's right edge,
+reserve a gap before the scrollbar, and measure the localized button caption.
+The profile selector measures its mode label and keeps both controls inset;
+dropdown backgrounds and arrow hover fills follow the rounded outer boundary.
+
+Device/model names, ANSI/ISO/JIS variants, physical key legends, user-created
+profile/layout/preset names, paths, URLs and configuration identifiers keep their
+original values. Changing the language does not alter keyboard compatibility or
+hardware support status.
+
+## Persistence and failure behavior
+
+`settings_ini.cpp` stores `Language` in the application's `[Window]` section.
+The ordinary atomic window-settings transaction writes and reads it back before
+replacement. If saving fails, the previous language and dropdown selection are
+restored. Profile-only loads ignore this key, including a manually inserted one.
+Factory reset removes the preference together with the other app settings and
+therefore returns to English on restart.
+
+## Adding or correcting UI text
+
+The source files are under `src/HallJoyProject/HallJoy/`:
+
+- `ui_language.h`: locale metadata, English fallback and refresh revision.
+- `ui_translations.inc`: UTF-8 catalog, one row per message, with nine columns in
+  the order declared at the top. `Help.*` keys identify the localized explanations.
+- `ui_language_win32.h`: explicit native-label registration, refresh broadcast
+  and retained-page hover help.
+
+Use `UiText` explicitly at presentation boundaries and `UiCompose` for messages
+with runtime values. Use `UiMessage` when a status stays visible across language
+changes, and resolve it where it is shown. Do not apply translation to settings
+keys, names stored by the user, protocol values or serialized data. Use
+`PremiumCombo::AddUiString` for fixed UI options: it translates their appearance
+while keeping canonical item text and indices for existing logic. Continue using
+`AddString` for user names, hardware and language names. Retained item models keep
+English source text and translate when painting, so switching back to English
+does not retain a translation from an earlier language.
+
+Use `UiLabel` or `UiCreateWindow` only for fixed UI captions that need live
+updates. Never register edit-box contents or user-created names. Keep closed
+combo faces in the retained page; show a combo HWND only for its existing popup
+interaction. Help and localization do not introduce another scroll architecture.
+
+`ui_language_test.cpp` checks the nine language codes, default/fallback,
+representative translations, catalog uniqueness/completeness and printf argument
+contracts. The production-linked private-desktop picker test also exercises
+selection, saved preferences, old/unknown values, profile isolation, failed-write
+rollback and native tooltip visibility. Run the repository's normal native suite
+and release build; see the [validation record](../validation/INTERFACE_LANGUAGES_2026-11-15.md).
+
+## Localization coverage and merge readiness
+
+The normal native suite runs the inventory audit. To run it and the stricter
+merge-readiness check separately:
+
+    python src/HallJoyProject/tests/ui_localization_coverage_static_audit.py
+    python src/HallJoyProject/tests/ui_localization_coverage_static_audit.py --require-complete
+
+The audit requires nine non-empty cells per catalog row and unique message keys.
+It compares named-by-index interpolation fields and ordered printf arguments.
+It scans explicit localization calls, known native rendering and control
+arguments, and indirect producers for profile feedback, support banners, analog
+diagnostics, native keyboard status, overlay errors and resource/browser
+captions. MIDI settings, tester, output status and MIDI-enabled branches in
+the tab and Remap code also reject raw literals outside translation keys,
+including prose passed as a runtime substitution value. The guard checks
+representative regressions in these paths on each run.
+
+The audit checks placeholder keys and raw text passed as literal dropdown
+items, GDI+ drawing calls and layout/shortcut feedback. It also checks the
+retained Input Overlay item labels, curve-stat format strings and dependency
+dialog fields. Layout-picker action and category labels use AddUiString and
+retain their original catalog mapping. Manufacturer, model and user-supplied
+names use AddString. Input Overlay editor feedback stores a UiMessage and
+resolves it in the current locale. Transient shortcut and delete notices are
+dismissed when the language changes. Profile file filters localize the
+descriptive text while preserving the original file patterns.
+
+The strict command requires an empty inventory and runs in MSBuild before
+compilation, including before Cargo in the Rust working build. The inventory
+command reports stale allowlist entries. Add new indirect UI producers to
+the audit when they use presentation paths it does not yet check.
+
+Keep system-created profile identifiers (including Default), user-entered
+profile names, app names, executable paths, URLs, physical key legends and
+device model identifiers verbatim. Translate application-authored text around
+those values. Use a complete localized message with placeholders for dynamic
+prose so each language can arrange the values naturally. Preserve placeholder
+counts and test substitution. Never route arbitrary profile names through
+the translation table.
+
+Owner and native-language review still cover readability, terminology and
+visual presentation. Automated geometry checks exercise all nine languages
+at multiple window widths.
+
+## December 2 localization follow-up
+
+The catalog and native locale tests passed across all nine languages with 762
+entries. The layout editor, optional MIDI and dependency source audits passed.
+The single Rust working EXE passed 38 image checks and was restarted.
+SHA-256: 2285554c94b450d69767ec58943767e757af24a77ddb7b33b693dea947970e54.
+The pre-change sources are in .local/backups/ui-localization-20261202-231247.

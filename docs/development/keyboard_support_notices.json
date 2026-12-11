@@ -1,0 +1,1968 @@
+{
+  "schema": 1,
+  "meaning": "Implemented input path; hardware testing or minor range validation outstanding. A tester is not an admission prerequisite.",
+  "groups": [
+    {
+      "id": "AttackShark",
+      "flag": 256,
+      "protocol": 17,
+      "exclude": "5348583635414E53",
+      "models": [
+        {
+          "brand": "ATTACK SHARK",
+          "model": "Beat75",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "K85",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "K85 Pro HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "R68 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "R82 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "R82 Pro HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "R85 Ultra",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "R86 Pro HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "R98 GT",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "R98 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "R98 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "R98 Ultra",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X60 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X65",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X65 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X68 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X68 MAX",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X68 Pro HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X68 Ultra",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X82 Pro HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X85 Ultra",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X87 Ultra",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X96 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X98 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATTACK SHARK",
+          "model": "X820 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ],
+      "confirmed_devices": [
+        {
+          "token": "683D58FC5C0C5E90",
+          "pid": 20521
+        },
+        {
+          "token": "007116390F63150E",
+          "pid": 20521,
+          "brand": "ATTACK SHARK",
+          "model": "X82 HE",
+          "board": 3086
+        },
+        {
+          "token": "007116390F63150E",
+          "pid": 20528,
+          "brand": "ATTACK SHARK",
+          "model": "X82 HE",
+          "board": 3086
+        }
+      ]
+    },
+    {
+      "id": "Hero84",
+      "flag": 8,
+      "protocol": 12,
+      "models": [
+        {
+          "brand": "AULA",
+          "model": "HERO84 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AULA",
+          "model": "HERO 68 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AULA",
+          "model": "HERO 68 Air",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AULA",
+          "model": "HERO 68 MINI",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AULA",
+          "model": "WIN 68 HE Ultra",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AULA",
+          "model": "HERO 99 HE",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "AulaWin68Standard",
+      "flag": 4398046511104,
+      "protocol": 7,
+      "tokens": [
+        "70ED6CA4FED0C9F6"
+      ],
+      "models": [
+        {
+          "brand": "AULA",
+          "model": "WIN 68 HE",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "AulaRm",
+      "flag": 8192,
+      "protocol": 6,
+      "tokens": [
+        "57494E363050524F",
+        "57494E363850524F",
+        "484552363850524F"
+      ],
+      "models": [
+        {
+          "brand": "AULA",
+          "model": "WIN 60 HE PRO",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AULA",
+          "model": "WIN 68 HE PRO",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AULA",
+          "model": "WIN 68 HE MAX",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AULA",
+          "model": "HERO 68 HE PRO",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "GravaStar",
+      "flag": 512,
+      "protocol": 6,
+      "tokens": [
+        "98E6602F43E0E69C",
+        "93B5A992A4E00487"
+      ],
+      "models": [
+        {
+          "brand": "GravaStar",
+          "model": "Mercury V75 Lite",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "GravaStar",
+          "model": "Mercury V75 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "Ipi",
+      "flag": 1024,
+      "protocol": 3,
+      "tokens": [
+        "798EDA38A47F0E95",
+        "36A3739BD6AEEEF8",
+        "BEE2B020B2BFBA27"
+      ],
+      "models": [
+        {
+          "brand": "IPI / QBZ",
+          "model": "AURORA65",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IPI / QBZ",
+          "model": "AURORA65W",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IPI / QBZ",
+          "model": "Aurora75 PRO",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IPI / QBZ",
+          "model": "flash68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IPI / QBZ",
+          "model": "QBZ65",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IPI / QBZ",
+          "model": "RAIN65",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "Mg75Pro",
+      "flag": 128,
+      "protocol": 18,
+      "models": [
+        {
+          "brand": "IROK",
+          "model": "MG75 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IROK",
+          "model": "NA87 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IROK",
+          "model": "ND63",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IROK",
+          "model": "Mercury68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IROK",
+          "model": "Mercury68 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IYX",
+          "model": "MU68 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ],
+      "confirmed_devices": [
+        {
+          "token": "E6D996D6FD1177EC",
+          "pid": 63623
+        }
+      ]
+    },
+    {
+      "id": "Redragon",
+      "flag": 2048,
+      "protocol": 7,
+      "tokens": [
+        "F3B7ECFB2D628746",
+        "4B36313700000001",
+        "4B36313700000002"
+      ],
+      "models": [
+        {
+          "brand": "Redragon",
+          "model": "K673WB-RGB-M",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Redragon",
+          "model": "K617 HE",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "Slice75",
+      "flag": 16384,
+      "protocol": 20,
+      "models": [
+        {
+          "brand": "Chilkey",
+          "model": "Slice75 HE",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "RongYuan",
+      "flag": 32768,
+      "protocol": 21,
+      "models": [
+        {
+          "brand": "MonsGeek",
+          "model": "M1 V5 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EPOMAKER",
+          "model": "G84 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Akko",
+          "model": "5087 V3 HE",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ],
+      "confirmed_devices": [
+        {
+          "token": "DF4A12B312935A57",
+          "pid": 20489,
+          "board": 1674,
+          "brand": "MonsGeek",
+          "model": "MG75S HE"
+        },
+        {
+          "token": "58D32FE0DD99F70E",
+          "pid": 20521,
+          "board": 3091,
+          "brand": "MonsGeek",
+          "model": "FUN68 HE"
+        },
+        {
+          "token": "AE77612409A7F572",
+          "pid": 20521,
+          "brand": "Akko",
+          "model": "MOD68 HE",
+          "board": 3163
+        }
+      ]
+    },
+    {
+      "id": "RongYuanStream",
+      "flag": 65536,
+      "protocol": 22,
+      "retained_trial_devices": [
+        {
+          "token": "58D32FE0DD99F70E",
+          "pid": 20528,
+          "board": 2811,
+          "brand": "MonsGeek",
+          "model": "FUN68 HE"
+        },
+        {
+          "token": "0000000000000000",
+          "pid": 20525,
+          "brand": "Akko",
+          "model": "TAC75 HE",
+          "board": 2782
+        }
+      ],
+      "additional_routes": [
+        {
+          "protocol": 3,
+          "tokens": [
+            "ACC04304236981F1"
+          ],
+          "confirmed_devices": [
+            {
+              "token": "ACC04304236981F1",
+              "pid": 22,
+              "brand": "Akko",
+              "model": "TAC75 HE"
+            }
+          ]
+        }
+      ],
+      "models": [
+        {
+          "brand": "Akko",
+          "model": "5075 V5 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Akko",
+          "model": "MOD 007 V5 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Akko",
+          "model": "Ray68 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "GamaKay",
+          "model": "NS68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "GamaKay",
+          "model": "TK75 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "GamaKay",
+          "model": "TK75 TMR",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Keydous",
+          "model": "NJ80-CP V3 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Keydous",
+          "model": "NJ81-CP V3 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Keydous",
+          "model": "NJ98-CP V4 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Keydous",
+          "model": "NJ98-CP V4S TMR",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MonsGeek",
+          "model": "FUN60 Max",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MonsGeek",
+          "model": "M3 V5 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Womier",
+          "model": "M68 HE Pro",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EPOMAKER",
+          "model": "HE68 Lite",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EPOMAKER",
+          "model": "HE75 Mag",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "GamaKay",
+          "model": "NS75",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EPOMAKER",
+          "model": "HE68 Mag",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MSI",
+          "model": "STRIKE 700 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MonsGeek",
+          "model": "FUN75",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EPOMAKER",
+          "model": "HE60 Wired",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EPOMAKER",
+          "model": "HE60 Wireless",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EPOMAKER",
+          "model": "HE75 V2",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Keydous",
+          "model": "NJ68 Pro-CP",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Skyloong",
+          "model": "GK61 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Skyloong",
+          "model": "GK68 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Skyloong",
+          "model": "GK75 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Keydous",
+          "model": "NJ81-CP",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Keydous",
+          "model": "NJ98-CP",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Akko",
+          "model": "MOD007B V3 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Akko",
+          "model": "MOD007S V3 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EPOMAKER",
+          "model": "HE65 Mag",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "FL ESPORTS",
+          "model": "Blend HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "FL ESPORTS",
+          "model": "GP75 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "FL ESPORTS",
+          "model": "MK870 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "FL ESPORTS",
+          "model": "NX108",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "FL ESPORTS",
+          "model": "NX68 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "FL ESPORTS",
+          "model": "X80 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Syntech",
+          "model": "Chronos 68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Nyfter",
+          "model": "Nyfboard HE 61K",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Nyfter",
+          "model": "Nyfboard HE 82K",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AIM1",
+          "model": "MATATAKI (US)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "SAVIO",
+          "model": "ASTRAL",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "GAMEPOWER",
+          "model": "Tirus HE80",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "KYSONA",
+          "model": "KM82 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "OUSAID",
+          "model": "HG68 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MEETION",
+          "model": "Magic A68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MEETION",
+          "model": "Magic A75",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EvoFox",
+          "model": "Ronin HS65",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "AK680MC",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "ALUX60",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "ALUX68 AIR",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "ALUX68 PRO",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "NS67",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "NS67 PRO",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "NS87",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ARDOR GAMING",
+          "model": "Radiant",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ASTROMEDA",
+          "model": "AMGK80-001",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "DSPIXEL",
+          "model": "DS KEY",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "DSPIXEL",
+          "model": "Magic 80",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "HATOR",
+          "model": "Skyfall 65 MAG Ultima 8K Wireless",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "HATOR",
+          "model": "Skyfall 65 MAG Ultra 8K",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "HATOR",
+          "model": "Skyfall 80 MAG Ultima 8K Wireless",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "HATOR",
+          "model": "Skyfall 80 MAG Ultra 8K",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "KiiBOOM",
+          "model": "Cybrix29",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MAMBASNAKE",
+          "model": "M82 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MAMBASNAKE",
+          "model": "X60 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "PIIFOX",
+          "model": "DEFENDER 68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "PIIFOX",
+          "model": "ER75 PRO",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Blackstorm",
+          "model": "Renegade HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DEEP68 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DEEP80 HE (magnetic version)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DEEP80 Pro HE (magnetic version)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "SEEK75",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "ZAP68 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "ZAP68 Ultra HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "ZAP87 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "FREEWOLF",
+          "model": "F68 PRO",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "GAMEBOOSTER",
+          "model": "RAPID HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Oniverse",
+          "model": "Maegnus",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Rampage",
+          "model": "KAISEL",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Valkyrie",
+          "model": "VK Mag68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Valkyrie",
+          "model": "VK Mag68 Max",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Valkyrie",
+          "model": "VK Mag75",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Valkyrie",
+          "model": "VK Mag75 Lite",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Valkyrie",
+          "model": "VK Mag75 Max",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Valkyrie",
+          "model": "VK Mag75 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Valkyrie",
+          "model": "VK NB68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Valkyrie",
+          "model": "VK NB68 Max",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ANTGAMER",
+          "model": "AGK75 PRO",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ANTGAMER",
+          "model": "AGK75 U2",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ANTGAMER",
+          "model": "AGK87",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EDRA",
+          "model": "EK368RT",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "G TUNE",
+          "model": "GMK82",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IDEEZ",
+          "model": "SWIFT X85",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "LinkerFoo",
+          "model": "LF67R1",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MICROPACK",
+          "model": "K-68M",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ROYALAXE",
+          "model": "X68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "SARU",
+          "model": "KX69HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "SARU",
+          "model": "KX78HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Titan Nation",
+          "model": "TITAN68HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "URX",
+          "model": "Core68 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Veekos",
+          "model": "Shine60 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "BOYI",
+          "model": "H60 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MageGee",
+          "model": "AIR68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MageGee",
+          "model": "Captain87 JIS",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Sunsonny",
+          "model": "N-J100",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Royal Kludge",
+          "model": "A72HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "XINMENG",
+          "model": "Zero 68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "COLORFUL",
+          "model": "QY98 Ultra",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATWO",
+          "model": "GK7 MX",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Fuego",
+          "model": "GKB904",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "GamePro",
+          "model": "MK160B MAX",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "HAVIT",
+          "model": "KB900L",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "HAVIT",
+          "model": "KB904L",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "LOMZ",
+          "model": "75S",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "M4G",
+          "model": "MAG 68 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "UluGames",
+          "model": "Howl 75",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "XINMENG",
+          "model": "Beat65",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "XINMENG",
+          "model": "Beat68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "XINMENG",
+          "model": "Beat75",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ANGRYSHARK",
+          "model": "Final 75",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "CHERRY XTRFY",
+          "model": "K5 Pro TMR Compact",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "DARKFORCE",
+          "model": "Fib(68)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "E7",
+          "model": "68 PRO V2",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EPOMAKER",
+          "model": "G84 HE JIS",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EPOMAKER",
+          "model": "HE60 Lite",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "SMART 875 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "V99 (magnetic version)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "ZAP68 SE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "FL ESPORTS",
+          "model": "D75 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "FL ESPORTS",
+          "model": "D98 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "FL ESPORTS",
+          "model": "FL750 (magnetic version)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "FL ESPORTS",
+          "model": "Flame65S",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "FL ESPORTS",
+          "model": "GP87 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Funbey",
+          "model": "AST V68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Funbey",
+          "model": "Coke V68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Fury",
+          "model": "Kanabo K6",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "GAMEPOWER",
+          "model": "Nexa HE60 1K",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "HAWK Gaming",
+          "model": "HK550",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "HAWK Gaming",
+          "model": "HK610S",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IDJ",
+          "model": "H60HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "JEDEL",
+          "model": "KL166",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "JINGSU",
+          "model": "KA67",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "JINGSU",
+          "model": "KB98",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "JINGSU",
+          "model": "KCC04A",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "JINGSU",
+          "model": "KE87",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Koda",
+          "model": "A68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MageGee",
+          "model": "MK-BOX (magnetic version)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MechLands",
+          "model": "M75",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Ninjadog",
+          "model": "Varna Atlas",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "NOS",
+          "model": "C800 ALU (UK)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Nova Gaming",
+          "model": "GK505 Eon",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "PSYCommu",
+          "model": "PSY P1",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "SALPIDO",
+          "model": "SHOT209",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Titan Nation",
+          "model": "Storm68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Titan Nation",
+          "model": "TITAN60 PCB",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Valkyrie",
+          "model": "VK 99 Gaming (Naruto)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Womier",
+          "model": "SK61 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "XINMENG",
+          "model": "X87 TMR",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "XINMENG",
+          "model": "X98 V3 (magnetic version)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "Game Arena",
+          "model": "GKX68 MAGNUM",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IROK",
+          "model": "Mars68 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ],
+      "confirmed_devices": [
+        {
+          "token": "0x5f95bab8bcab36d1",
+          "pid": 20528,
+          "brand": "EPOMAKER",
+          "model": "HE108",
+          "board": 3365
+        },
+        {
+          "token": "0xa8f2ab22424f610f",
+          "pid": 20521,
+          "brand": "MonsGeek",
+          "model": "FUN60 Ultra TMR",
+          "board": 2352
+        },
+        {
+          "token": "0xfa1cc577fe4d36fe",
+          "pid": 20528,
+          "brand": "Womier",
+          "model": "SK75 TMR",
+          "board": 2518
+        },
+        {
+          "token": "0xb51adb7f896f227f",
+          "pid": 20528,
+          "brand": "MonsGeek",
+          "model": "M1 V5 TMR",
+          "board": 2949
+        },
+        {
+          "token": "0x425369d390861354",
+          "pid": 20528,
+          "brand": "GamaKay",
+          "model": "TK75 HE V2",
+          "board": 3167
+        },
+        {
+          "token": "0x844a661ff1f203a0",
+          "pid": 20528,
+          "brand": "MonsGeek",
+          "model": "M2 V5 HE",
+          "board": 2845
+        },
+        {
+          "token": "0x6925daef3fae6969",
+          "pid": 20564,
+          "brand": "EPOMAKER",
+          "model": "HE75 V2 TMR",
+          "board": 3613
+        },
+        {
+          "token": "0x6925daef3fae6969",
+          "pid": 20528,
+          "brand": "EPOMAKER",
+          "model": "HE75 V2 TMR",
+          "board": 3613
+        },
+        {
+          "token": "0x0c659d0f66768267",
+          "pid": 20528,
+          "brand": "EPOMAKER",
+          "model": "HE65 V2",
+          "board": 3417
+        },
+        {
+          "token": "0xaf43fe4cdbe91ebf",
+          "pid": 20528,
+          "brand": "YUNZII",
+          "model": "RT75 PRO",
+          "board": 2865
+        },
+        {
+          "token": "0xe8eb300245326b1c",
+          "pid": 20525,
+          "brand": "AJAZZ",
+          "model": "AK680 MAX HE",
+          "board": 2255
+        },
+        {
+          "token": "0xe8eb300245326b1c",
+          "pid": 20527,
+          "brand": "AJAZZ",
+          "model": "AK680 MAX HE",
+          "board": 2336
+        },
+        {
+          "token": "0xe8eb300245326b1c",
+          "pid": 20527,
+          "brand": "AJAZZ",
+          "model": "AK680 MAX HE",
+          "board": 2343
+        },
+        {
+          "token": "0xe8eb300245326b1c",
+          "pid": 20527,
+          "brand": "AJAZZ",
+          "model": "AK680 MAX HE",
+          "board": 2371
+        },
+        {
+          "token": "0xae13549fbc0d40d0",
+          "pid": 20521,
+          "brand": "FREEWOLF",
+          "model": "F68",
+          "board": 2634
+        },
+        {
+          "token": "0xae13549fbc0d40d0",
+          "pid": 20528,
+          "brand": "FREEWOLF",
+          "model": "F68",
+          "board": 2634
+        },
+        {
+          "token": "0x5f95bab8bcab36d1",
+          "pid": 20536,
+          "brand": "EPOMAKER",
+          "model": "HE108",
+          "board": 3365,
+          "transport": "receiver"
+        },
+        {
+          "token": "0x8c54fbb83457e44b",
+          "pid": 20525,
+          "brand": "MonsGeek",
+          "model": "FUN60 Pro",
+          "board": 2304
+        },
+        {
+          "token": "0x8c54fbb83457e44b",
+          "pid": 20521,
+          "brand": "MonsGeek",
+          "model": "FUN60 Pro",
+          "board": 2600
+        },
+        {
+          "token": "0x8c54fbb83457e44b",
+          "pid": 20528,
+          "brand": "MonsGeek",
+          "model": "FUN60 Pro",
+          "board": 2785
+        },
+        {
+          "token": "0x1c286e819b3e04c8",
+          "pid": 20525,
+          "brand": "Rampage",
+          "model": "ZENITH PRO",
+          "board": 2310
+        },
+        {
+          "token": "56DAC21B6B54F0C5",
+          "pid": 36886,
+          "brand": "URX",
+          "model": "Core 75HE",
+          "board": 4325
+        },
+        {
+          "token": "325613F58454977D",
+          "pid": 1,
+          "brand": "MonsGeek",
+          "model": "FUN87 HE",
+          "board": 4088
+        }
+      ]
+    },
+    {
+      "id": "TartarusPro",
+      "flag": 131072,
+      "protocol": 23,
+      "models": [
+        {
+          "brand": "Razer",
+          "model": "Tartarus Pro",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "Neo65",
+      "flag": 262144,
+      "protocol": 24,
+      "models": [
+        {
+          "brand": "Neo",
+          "model": "Neo65 Sonic HE+",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "SparkLinkV2",
+      "protocol": 4,
+      "flag": 524288,
+      "tokens": [
+        "1CA60528",
+        "1CA6052A",
+        "1CA6052C",
+        "1CA60531",
+        "1CA6052B",
+        "1CA6052D",
+        "1CA60540",
+        "1CA61C0A",
+        "1CA61C0C",
+        "1CA61C12",
+        "1CA61C14",
+        "1CA61C1A",
+        "1CA61C1F",
+        "1CA61C23",
+        "1CA61C24",
+        "1CA61C2B",
+        "1CA61C2C",
+        "1CA61C2F",
+        "1CA61C37",
+        "1CA61C3C",
+        "1CA61C3D",
+        "1CA61C45",
+        "1CA61C4A",
+        "1CA61C4C",
+        "1CA62708",
+        "1CA62709",
+        "1CA6270A",
+        "1CA65E01"
+      ],
+      "models": [
+        {
+          "brand": "IROK",
+          "model": "MG68 Plus",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IROK",
+          "model": "ND63 Ultra",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IROK",
+          "model": "ND68 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IROK",
+          "model": "RA68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IROK",
+          "model": "Mars75",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IROK",
+          "model": "Mars75 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IROK",
+          "model": "Mercury68 Max",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "IROK",
+          "model": "Mercury68 SE (JingTai V2)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "X87HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DEEP68 Pro HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DK68 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DK68 Star HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DK63 Star HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DK68 V2 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DK80 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DK68 Pro HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "ES68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "ES68 EVO",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "ES68 Lite",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DK63 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DK75 Pro HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DK75 E HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DK75 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "Gamma75 HE (EXX collaboration)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "DEEP80 Max HE (magnetic version)",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "SteelSeriesApex",
+      "flag": 1048576,
+      "protocol": 25,
+      "confirmed_devices": [
+        {
+          "token": "0000000000000000",
+          "pid": 5648
+        }
+      ],
+      "models": [
+        {
+          "brand": "SteelSeries",
+          "model": "Apex Pro Gen 3",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "SteelSeries",
+          "model": "Apex Pro Mini Wireless",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "SteelSeries",
+          "model": "Apex Pro TKL",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "SteelSeries",
+          "model": "Apex Pro TKL Gen 3",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "AtkHex80Family",
+      "flag": 16777216,
+      "protocol": 2,
+      "tokens": [
+        "0C198DF29CA9F131",
+        "122DA12FD67E0EAF",
+        "326B33923E7CB2CB",
+        "33CC0CE586CC352E",
+        "3B6C8B81F9762CB4",
+        "420C00E8C2ABAC9B",
+        "50947FC601DAF980",
+        "590523E95F3D75FE",
+        "7FD89DDD0506AFED",
+        "879AE0EED47B9613",
+        "A53EEC3221CAAE86",
+        "AA7F8F1561F93524",
+        "B20BD447BB53432F",
+        "B8F5B1060E7934B6",
+        "CD46342E663772DF"
+      ],
+      "models": [
+        {
+          "brand": "ATK",
+          "model": "60 RX",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "68 RX",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "68 V2 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "68 V3",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "EDGE 60 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "EDGE 63 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "EDGE 75 HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "RS6",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "RS6 Air",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "RS6 Cube",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "RS6 Ultra",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "RS6 Ultra+",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "RS6+",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "RS63 Air",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "RS7",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "RS7 Air",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "RS7 Turbo",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "RS7 V2",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ATK",
+          "model": "RS7 V2 Ultra",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "MchoseFamily",
+      "flag": 33554432,
+      "protocol": 29,
+      "tokens": [
+        "C19BC9D40FAC0AA4",
+        "0AC93D48E90B5C30",
+        "9B4588C88D53AF15",
+        "03762ECD7D6E5678",
+        "9F7EF505885301C3"
+      ],
+      "models": [
+        {
+          "brand": "MCHOSE",
+          "model": "Ace 60",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MCHOSE",
+          "model": "Ace 60X",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MCHOSE",
+          "model": "Ace 68",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MCHOSE",
+          "model": "Jet 75 (I revision)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MCHOSE",
+          "model": "Mix 87 (I revision)",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MCHOSE",
+          "model": "Zero75X",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ],
+      "confirmed_devices": [
+        {
+          "token": "0AC93D48E90B5C30",
+          "pid": 8474
+        },
+        {
+          "token": "9B4588C88D53AF15",
+          "pid": 8451,
+          "brand": "MCHOSE",
+          "model": "Ace 60 Pro"
+        },
+        {
+          "token": "C19BC9D40FAC0AA4",
+          "pid": 8480,
+          "brand": "MCHOSE",
+          "model": "Ace 68 Air (II revision)"
+        }
+      ]
+    },
+    {
+      "id": "MchoseArmFamily",
+      "flag": 33554432,
+      "protocol": 27,
+      "tokens": [
+        "C19BC9D40FAC0AA4",
+        "30F502E69E60CBE0"
+      ],
+      "models": [
+        {
+          "brand": "MCHOSE",
+          "model": "Ace 68 Air 2",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MCHOSE",
+          "model": "Ace 68 Turbo 8K",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MCHOSE",
+          "model": "Ace 68 V2",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MCHOSE",
+          "model": "Ace 75 8K",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ],
+      "confirmed_devices": [
+        {
+          "token": "C19BC9D40FAC0AA4",
+          "pid": 8498
+        }
+      ]
+    },
+    {
+      "id": "LogitechRapid",
+      "flag": 134217728,
+      "protocol": 30,
+      "models": [
+        {
+          "brand": "Logitech G",
+          "model": "PRO X2 RAPID",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "MelGeekMade68Air",
+      "flag": 1073741824,
+      "protocol": 32,
+      "models": [
+        {
+          "brand": "MelGeek",
+          "model": "MADE68 Air",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "GenericProtocol",
+      "flag": 536870912,
+      "protocol": 3,
+      "runtime": "generic-telemetry",
+      "note": "Flag comes from backend telemetry genericProtocol (family match, no catalog token); no NativeNotice condition is generated. See docs/current/GENERIC_PROTOCOL_SUPPORT_2026-10-07.md. Exact IPI Flash 75 PRO board 001A0010 clears the generic notice after live travel proof.",
+      "models": [
+        {
+          "brand": "FuryCube",
+          "model": "M35HE",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "ARDOR GAMING",
+          "model": "Viper",
+          "status": "Implemented; awaiting hardware testing"
+        },
+        {
+          "brand": "MCHOSE",
+          "model": "GT75",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "CorsairVanguard",
+      "flag": 4294967296,
+      "protocol": 33,
+      "models": [
+        {
+          "brand": "Corsair",
+          "model": "VANGUARD PRO 96",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "FuryCubeM30",
+      "flag": 137438953472,
+      "protocol": 29,
+      "tokens": [
+        "4753F0DAF07C430B"
+      ],
+      "models": [
+        {
+          "brand": "FuryCube",
+          "model": "M30HE",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    },
+    {
+      "id": "MadlionsNano68Pro",
+      "flag": 274877906944,
+      "protocol": 29,
+      "tokens": [
+        "70E2D18C65DFBD64"
+      ],
+      "models": [
+        {
+          "brand": "MADLIONS",
+          "model": "NANO68 Pro",
+          "status": "Implemented; awaiting hardware testing"
+        }
+      ]
+    }
+  ]
+}
