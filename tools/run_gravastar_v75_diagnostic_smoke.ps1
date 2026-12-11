@@ -91,9 +91,9 @@ try {
         throw 'HallJoy changed its own executable during the smoke run.'
     }
 
-    $trace = Join-Path $smokeRoot 'HallJoy.log'
+    $trace = Join-Path $smokeRoot 'Pulse.log'
     if (-not (Test-Path -LiteralPath $trace -PathType Leaf)) {
-        throw 'Diagnostic smoke did not create HallJoy.log.'
+        throw 'Diagnostic smoke did not create Pulse.log.'
     }
     $traceBytes = [IO.File]::ReadAllBytes($trace)
     if ([Array]::IndexOf($traceBytes, [byte]0) -ge 0) {

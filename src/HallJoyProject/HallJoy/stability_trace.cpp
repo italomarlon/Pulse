@@ -336,7 +336,7 @@ void StabilityTrace_Init() noexcept
     }
 
 #if (defined(HALLJOY_AULA_MINI60_DIAGNOSTIC) || defined(HALLJOY_DEVICE_SUPPORT_LOG)) || defined(HALLJOY_AULA_AGGRESSIVE_TRACE) || defined(HALLJOY_IROK_NA87_DIAGNOSTIC) || defined(HALLJOY_IROK_NA87_NATIVE)
-    if (!BuildPathNearExe(L"HallJoy.log", g_tracePath, _countof(g_tracePath)))
+    if (!BuildPathNearExe(L"Pulse.log", g_tracePath, _countof(g_tracePath)))
     {
         ReleaseSRWLockExclusive(&g_traceLock);
         return;

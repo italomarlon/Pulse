@@ -45,13 +45,13 @@ def main() -> int:
             "main page is relaid out immediately when source status changes")
     require("HallJoyKeyboardSupportBanner" in page and
             "No supported analogue keyboard detected" in page and
-            "Join Discord" in page and "CustomPage_DrawButton" in page and
+            "Open GitHub" in page and "CustomPage_DrawButton" in page and
             "Copy link" in page and "DrawSupportQr" in page and
-            "https://discord.gg/X5QsZJdN5a" in links and '#include "community_links.h"' in page and "ShellExecuteW" in page and
+            "https://github.com/italomarlon/Pulse/issues" in links and '#include "community_links.h"' in page and "ShellExecuteW" in page and
             "SetClipboardData(CF_UNICODETEXT" in page,
-            "absent source gets a visible Discord banner with one real invite URL and QR")
+            "absent source gets a visible banner with the Pulse project link")
     require('#include "community_links.h"' in ui and 'GLOB_ID_DISCORD, &st->rcDiscord' in ui and
-            'L"HallJoy on Discord"' in ui and 'ShellExecuteW(hWnd, L"open", kDiscordInviteUrl' in ui,
+            'L"Pulse on GitHub"' in ui and 'ShellExecuteW(hWnd, L"open", kDiscordInviteUrl' in ui,
             "Global settings has a permanent retained Discord card sharing the banner invite")
     require('std::min(x + sliderW + gap + chipW, x + S(hWnd, 480))' in ui and
             'communityRight - x < S(hWnd, 440)' in ui,

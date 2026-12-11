@@ -54,5 +54,5 @@ print('PRODUCTION_CRASH_MEMORY_PRIVACY=PASS')
 # Crash destination is resolved before a crash, never beside the ordinary EXE.
 assert 'const std::wstring& crashPath = g_productionCrashPath;' in crash
 assert 'g_productionCrashPath = AppPaths_DataRoot()' in crash
-assert 'BuildPathNearExe(L"HallJoyCrash.txt")' not in crash
+assert 'BuildPathNearExe(L"PulseCrash.txt")' not in crash
 print('PRODUCTION_CRASH_APPDATA_DESTINATION=PASS')

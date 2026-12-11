@@ -51,7 +51,7 @@ assert "/p:HallJoyStabilityTrace=true" not in build
 package_section = build[build.index("& (Join-Path $PSScriptRoot 'publish_halljoy_build.ps1')"):]
 assert "COLLECT_STABILITY_TRACE.cmd') -Destination $releaseDir" not in package_section
 assert "HallJoyStabilityTrace.log is enabled" not in build
-assert "HallJoyCrash.txt" in build
+assert "PulseCrash.txt" in build
 assert "#define DebugLog_Write(...) do { if constexpr (false)" in debug_header
 assert "#define DebugLog_WriteBuffered(...) do { if constexpr (false)" in debug_header
 assert "#define HALLJOY_DEBUG_LOG_IMPLEMENTATION 1" in debug_source

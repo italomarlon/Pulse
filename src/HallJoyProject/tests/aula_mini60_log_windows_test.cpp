@@ -9,7 +9,7 @@
 #include "stability_trace.h"
 int main(){
     wchar_t module[32768]{};assert(GetModuleFileNameW(nullptr,module,_countof(module)));
-    auto path=std::filesystem::path(module).parent_path()/L"HallJoy.log";
+    auto path=std::filesystem::path(module).parent_path()/L"Pulse.log";
     auto read=[&](){std::ifstream f(path,std::ios::binary);return std::string(std::istreambuf_iterator<char>(f),{});};
     StabilityTrace_Init();assert(StabilityTrace_IsEnabled());assert(std::filesystem::path(StabilityTrace_Path())==path);
     StabilityTrace_Write(L"INFO",L"mini60",L"test",L"keys=8 profile=PRIVATE_PROFILE_MARKER private tail");

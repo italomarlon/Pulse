@@ -372,7 +372,7 @@ void DebugLog_Init()
 #if defined(HALLJOY_SINGLE_LOG_DIAGNOSTIC)
     g_logPath = StabilityTrace_Path();
 #else
-    g_logPath = BuildPathNearExe(L"HallJoy.log");
+    g_logPath = BuildPathNearExe(L"Pulse.log");
 #endif
 #else
     g_logPath = BuildPathNearExe(L"log.txt");
@@ -844,7 +844,7 @@ static LONG CALLBACK DiagnosticVectoredExceptionHandler(EXCEPTION_POINTERS* ep)
             WriteUtf8Line(file, line);
         }
 
-        WriteUtf8Line(file, L"log=HallJoy.log");
+        WriteUtf8Line(file, L"log=Pulse.log");
         WriteUtf8Line(file, L"note=this report is written at first chance; SetUnhandledExceptionFilter is not guaranteed to run after stack corruption, fail-fast, filter replacement, or direct process termination");
         WriteUtf8Line(file, L"privacy=no minidump; no username, command line, hardware inventory, or absolute user path is intentionally collected");
         FlushFileBuffers(file);
@@ -915,7 +915,7 @@ static LONG WINAPI DiagnosticUnhandledExceptionFilter(EXCEPTION_POINTERS* ep)
 #endif
         WriteUtf8Line(file, L"source=SetUnhandledExceptionFilter");
 #if defined(HALLJOY_DIAGNOSTIC)
-        WriteUtf8Line(file, L"log=HallJoy.log");
+        WriteUtf8Line(file, L"log=Pulse.log");
 #endif
         WriteUtf8Line(file, L"privacy=no minidump; no command line, username, hardware inventory, or absolute user path is intentionally collected");
         FlushFileBuffers(file);
@@ -936,7 +936,7 @@ void DebugLog_InstallCrashHandler()
     DebugLog_Write(L"[diagnostic] crash handlers installed vectored=%p previous_uef=%p current_uef=%p; support log is privacy-sanitized",
         g_vectoredExceptionHandler, previous, DiagnosticUnhandledExceptionFilter);
 #elif defined(HALLJOY_PRODUCTION)
-    g_productionCrashPath = AppPaths_DataRoot() + L"\\HallJoyCrash.txt";
+    g_productionCrashPath = AppPaths_DataRoot() + L"\\PulseCrash.txt";
     // Zero normal-operation I/O and no vectored first-chance hook: the release
     // pays only for this one-time process setting. The handler opens its report
     // file solely after an unhandled exception has already occurred.
@@ -1041,7 +1041,7 @@ bool DebugLog_TryRunExitWatchdogCommand()
 #if defined(HALLJOY_AULA_MINI60_DIAGNOSTIC)
     if (!normalExit || exitCode != 0)
     {
-        const auto path = BuildPathNearExe(L"HallJoy.log");
+        const auto path = BuildPathNearExe(L"Pulse.log");
         HANDLE file = CreateFileW(path.c_str(), FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE,
             nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
         if (file != INVALID_HANDLE_VALUE)

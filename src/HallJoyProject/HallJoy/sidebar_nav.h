@@ -28,7 +28,28 @@ struct State
     int hot = -1;
     int pressed = -1;
     bool tracking = false;
+    bool buttonHot = false;
+    int shownStatus = -1;
 };
+
+// Engine status for the footer card: 0 starting, 1 active, 2 pausing, 3 paused.
+inline int (*StatusSource)() = nullptr;
+inline void (*TogglePause)() = nullptr;
+inline constexpr int kRowPause = 1000;
+inline constexpr UINT_PTR kStatusTimer = 1;
+
+inline RECT CardRect(HWND hwnd)
+{
+    RECT client{};
+    GetClientRect(hwnd, &client);
+    return RECT{ Px(hwnd, 12), client.bottom - Px(hwnd, 168), client.right - Px(hwnd, 12), client.bottom - Px(hwnd, 64) };
+}
+
+inline RECT PauseButtonRect(HWND hwnd)
+{
+    const RECT card = CardRect(hwnd);
+    return RECT{ card.left + Px(hwnd, 12), card.bottom - Px(hwnd, 44), card.right - Px(hwnd, 12), card.bottom - Px(hwnd, 12) };
+}
 
 inline int Px(HWND hwnd, int value) { return WinUtil_ScalePx(hwnd, value); }
 
@@ -44,6 +65,11 @@ inline RECT RowRect(HWND hwnd, int index)
 
 inline int HitRow(HWND hwnd, POINT point)
 {
+    if (StatusSource && TogglePause)
+    {
+        const RECT button = PauseButtonRect(hwnd);
+        if (PtInRect(&button, point)) return kRowPause;
+    }
     const int count = KeyboardPageMain_NavCount();
     for (int i = 0; i < count; ++i)
     {
@@ -131,6 +157,30 @@ inline void Paint(HWND hwnd, HDC target)
                 RoundRect(g, row, (float)Px(hwnd, 9), fill);
             }
         }
+
+        if (StatusSource)
+        {
+            const RECT card = CardRect(hwnd);
+            Gdiplus::SolidBrush cardEdge(Gp(RGB(34, 27, 48)));
+            RoundRect(g, card, (float)Px(hwnd, 12), cardEdge);
+            const RECT cardInner{ card.left + 1, card.top + 1, card.right - 1, card.bottom - 1 };
+            Gdiplus::SolidBrush cardFill(Gp(RGB(21, 16, 31)));
+            RoundRect(g, cardInner, (float)Px(hwnd, 11), cardFill);
+            const int status = StatusSource();
+            const COLORREF dot = status == 1 ? RGB(52, 211, 153) : status == 3 ? RGB(251, 191, 36) : RGB(163, 155, 181);
+            Gdiplus::SolidBrush dotBrush(Gp(dot));
+            const int d = Px(hwnd, 8);
+            g.FillEllipse(&dotBrush, card.left + Px(hwnd, 14), card.top + Px(hwnd, 18), d, d);
+            if (TogglePause)
+            {
+                const RECT button = PauseButtonRect(hwnd);
+                Gdiplus::SolidBrush buttonEdge(Gp(st && st->buttonHot ? RGB(139, 92, 246) : RGB(58, 47, 82)));
+                RoundRect(g, button, (float)Px(hwnd, 8), buttonEdge);
+                const RECT buttonInner{ button.left + 1, button.top + 1, button.right - 1, button.bottom - 1 };
+                Gdiplus::SolidBrush buttonFill(Gp(st && st->buttonHot ? RGB(42, 32, 62) : RGB(21, 16, 31)));
+                RoundRect(g, buttonInner, (float)Px(hwnd, 7), buttonFill);
+            }
+        }
     }
 
     SetBkMode(dc, TRANSPARENT);
@@ -162,6 +212,24 @@ inline void Paint(HWND hwnd, HDC target)
         SelectObject(dc, i == selected ? itemBold : item);
         SetTextColor(dc, i == selected ? RGB(255, 255, 255) : RGB(184, 176, 201));
         DrawTextW(dc, label, -1, &row, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS);
+    }
+
+    if (StatusSource)
+    {
+        const int status = StatusSource();
+        const RECT card = CardRect(hwnd);
+        SelectObject(dc, itemBold);
+        SetTextColor(dc, UiTheme::Color_Text());
+        RECT statusRc{ card.left + Px(hwnd, 30), card.top + Px(hwnd, 10), card.right - Px(hwnd, 10), card.top + Px(hwnd, 34) };
+        DrawTextW(dc, status == 3 || status == 2 ? UiText(L"Paused") : UiText(L"Active"), -1, &statusRc,
+            DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+        if (TogglePause)
+        {
+            RECT button = PauseButtonRect(hwnd);
+            SelectObject(dc, item);
+            DrawTextW(dc, status == 3 || status == 2 ? UiText(L"Resume Pulse") : UiText(L"Pause Pulse"), -1, &button,
+                DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS);
+        }
     }
 
     SelectObject(dc, footerFont);
@@ -212,13 +280,21 @@ inline LRESULT CALLBACK Proc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
                 TRACKMOUSEEVENT track{ sizeof(track), TME_LEAVE, hwnd, 0 };
                 st->tracking = TrackMouseEvent(&track) != FALSE;
             }
-            const int hot = HitRow(hwnd, POINT{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) });
-            if (hot != st->hot) { st->hot = hot; InvalidateRect(hwnd, nullptr, FALSE); }
+            int hot = HitRow(hwnd, POINT{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) });
+            const bool buttonHot = hot == kRowPause;
+            if (buttonHot) hot = -1;
+            if (hot != st->hot || buttonHot != st->buttonHot)
+            {
+                st->hot = hot;
+                st->buttonHot = buttonHot;
+                InvalidateRect(hwnd, nullptr, FALSE);
+            }
+            if (buttonHot) { SetCursor(LoadCursorW(nullptr, IDC_HAND)); return 0; }
             SetCursor(LoadCursorW(nullptr, hot >= 0 ? IDC_HAND : IDC_ARROW));
         }
         return 0;
     case WM_MOUSELEAVE:
-        if (st) { st->tracking = false; st->hot = -1; InvalidateRect(hwnd, nullptr, FALSE); }
+        if (st) { st->tracking = false; st->hot = -1; st->buttonHot = false; InvalidateRect(hwnd, nullptr, FALSE); }
         return 0;
     case WM_SETCURSOR:
         if (LOWORD(lParam) == HTCLIENT) return TRUE; // set in WM_MOUSEMOVE
@@ -235,11 +311,26 @@ inline LRESULT CALLBACK Proc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
         {
             ReleaseCapture();
             const int row = HitRow(hwnd, POINT{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) });
-            if (row >= 0 && row == st->pressed) KeyboardPageMain_NavSelect(row);
+            if (row == kRowPause && st->pressed == kRowPause && TogglePause) TogglePause();
+            else if (row >= 0 && row == st->pressed) KeyboardPageMain_NavSelect(row);
             st->pressed = -1;
             InvalidateRect(hwnd, nullptr, FALSE);
         }
         return 0;
+    case WM_CREATE:
+        SetTimer(hwnd, kStatusTimer, 400, nullptr);
+        return 0;
+    case WM_TIMER:
+        if (wParam == kStatusTimer && st && StatusSource)
+        {
+            const int status = StatusSource();
+            if (status != st->shownStatus) { st->shownStatus = status; InvalidateRect(hwnd, nullptr, FALSE); }
+            return 0;
+        }
+        break;
+    case WM_DESTROY:
+        KillTimer(hwnd, kStatusTimer);
+        break;
     case WM_DPICHANGED_AFTERPARENT:
         InvalidateRect(hwnd, nullptr, FALSE);
         return 0;

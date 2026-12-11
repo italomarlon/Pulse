@@ -41,7 +41,7 @@ require("Get-HallJoyStateSnapshot" in runner and "Write-StateSnapshot" in runner
         "state-after.json" in runner,
         "LocalAppData file set and SHA-256 values are persisted and invariant")
 require("forbiddenProductionLogs" in runner and "HallJoyStabilityTrace.log" in runner and
-        "HallJoyDiagnostic.log" in runner and "HallJoyCrash.txt" in runner and
+        "HallJoyDiagnostic.log" in runner and "PulseCrash.txt" in runner and
         "cycle-{0:D4}-stability.log" in runner and "stability trace contains ERROR" in runner,
         "each cycle retains the expected stability trace while rejecting diagnostic/crash logs and trace errors")
 require("continuous_log_files = 0" in runner and "crash_report = $false" in runner and

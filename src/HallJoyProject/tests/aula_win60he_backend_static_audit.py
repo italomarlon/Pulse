@@ -220,10 +220,10 @@ def main() -> int:
     require("HallJoyAulaAggressiveTrace" in project and
             "HALLJOY_AULA_AGGRESSIVE_TRACE;HALLJOY_STABILITY_TRACE" in project,
         "the isolated diagnostic build flag enables aggressive and stability traces")
-    require("BuildPathNearExe(L\"HallJoy.log\"" in stability and
+    require("BuildPathNearExe(L\"Pulse.log\"" in stability and
             "64u * 1024u * 1024u" in stability and
             "HALLJOY_AULA_AGGRESSIVE_TRACE" in stability,
-        "the aggressive EXE owns one large HallJoy.log beside itself")
+        "the aggressive EXE owns one large Pulse.log beside itself")
     require(all(token not in diagnostic_builder for token in (
         "collect_aula_diagnostic_trace", "COLLECT_AULA_DIAGNOSTIC_TRACE",
         "analyze_stability_trace.py", "HallJoy.portable", "Compress-Archive")),
@@ -317,7 +317,7 @@ def main() -> int:
             "selection=opened", "proof phase=%s ok=%u stage=%s", "last_tx=%s last_rx=%s",
             "claim=blocked reason=", "session=connected", "session=ended phase=%s",
             "&RecordLastReports")),
-        "ordinary HallJoy.log names every AULA 6x21 stage: discovery, open error, proof, claim and session")
+        "ordinary Pulse.log names every AULA 6x21 stage: discovery, open error, proof, claim and session")
     busy_set = backend.find("const bool busy = std::strcmp(failedStage, \"exclusive_open\") == 0")
     require(busy_set >= 0 and
             "openError == ERROR_SHARING_VIOLATION || openError == ERROR_LOCK_VIOLATION" in backend[busy_set:busy_set + 300] and

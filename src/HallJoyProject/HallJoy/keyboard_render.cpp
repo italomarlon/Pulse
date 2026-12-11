@@ -1129,7 +1129,18 @@ void KeyboardRender_DrawKeyD2D(ID2D1RenderTarget* rt, const KeyboardRenderKey& k
     // same per-primitive as aliased; only the fractional fill edge blends.
     if (rt->GetAntialiasMode() != D2D1_ANTIALIAS_MODE_PER_PRIMITIVE)
         rt->SetAntialiasMode(D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
-    rt->FillRectangle(RectF(rc), Brush(rt, Rgb(UiTheme::Color_ControlBg())));
+    // Pulse: rounded keys; keys with a binding get a purple face.
+    const bool boundFace = iconCount > 0;
+    const COLORREF keyFace = boundFace ? RGB(33, 23, 58) : UiTheme::Color_ControlBg();
+    const float keyRadius = std::clamp(6.0f * (float)dpi / 96.0f, 3.0f, 8.0f); // stays outside the 3 px inner inset
+    const D2D1_ROUNDED_RECT keyShape = D2D1::RoundedRect(
+        D2D1::RectF(rc.left + 0.5f, rc.top + 0.5f, rc.right - 0.5f, rc.bottom - 0.5f), keyRadius, keyRadius);
+    if (notch.x) {
+        rt->FillRectangle(RectF(rc), Brush(rt, Rgb(keyFace)));
+    } else {
+        rt->FillRectangle(RectF(rc), Brush(rt, Rgb(UiTheme::Color_PanelBg())));
+        rt->FillRoundedRectangle(keyShape, Brush(rt, Rgb(keyFace)));
+    }
 
     ID2D1PathGeometry* notchBorder = nullptr;
     if (selT > 0.001f) {
@@ -1145,7 +1156,7 @@ void KeyboardRender_DrawKeyD2D(ID2D1RenderTarget* rt, const KeyboardRenderKey& k
         for (int i = 0; i < 3; ++i) {
             auto* brush = Brush(rt, Rgb(UiTheme::Color_Selection(), alphas[i] * selT / 255.0f));
             if (contour) rt->DrawGeometry(contour, brush, widths[i], RoundJoin());
-            else rt->DrawRectangle(r, brush, widths[i], RoundJoin());
+            else rt->DrawRoundedRectangle(D2D1::RoundedRect(r, keyRadius, keyRadius), brush, widths[i], RoundJoin());
         }
 #if defined(HALLJOY_RUST_MAPPING)
         if (g_rustKeyPaint) {
@@ -1155,9 +1166,10 @@ void KeyboardRender_DrawKeyD2D(ID2D1RenderTarget* rt, const KeyboardRenderKey& k
 #endif
         SafeRelease(contour);
     }
-    const COLORREF borderC = selT > 0.0f ? LerpColor(UiTheme::Color_Border(), UiTheme::Color_Selection(), selT)
-                                         : UiTheme::Color_Border();
-    if (!notch.x) Outline(rt, rc, Rgb(borderC));
+    const COLORREF restBorder = boundFace ? RGB(76, 52, 120) : UiTheme::Color_Border();
+    const COLORREF borderC = selT > 0.0f ? LerpColor(restBorder, UiTheme::Color_Selection(), selT)
+                                         : restBorder;
+    if (!notch.x) rt->DrawRoundedRectangle(keyShape, Brush(rt, Rgb(borderC)), 1.0f);
 
     RECT inner = plan.inner;
     ID2D1PathGeometry* innerShape = nullptr;
@@ -1168,7 +1180,7 @@ void KeyboardRender_DrawKeyD2D(ID2D1RenderTarget* rt, const KeyboardRenderKey& k
         if (innerShape && SUCCEEDED(rt->CreateLayer(&innerLayer)))
             rt->PushLayer(D2D1::LayerParameters(D2D1::InfiniteRect(), innerShape, D2D1_ANTIALIAS_MODE_ALIASED), innerLayer);
     }
-    rt->FillRectangle(RectF(inner), Brush(rt, Rgb(KEY_INNER_BG)));
+    rt->FillRectangle(RectF(inner), Brush(rt, Rgb(boundFace ? keyFace : KEY_INNER_BG)));
     if (realKey && v01 > 0.0f) {
         const float top = (float)inner.top;
         const auto fill = RectF(inner);

@@ -37,15 +37,15 @@ inline const wchar_t* StatusTitle(Status status) noexcept {
  case Status::WaitingAnalogRelease:return L"Pulse — Alumix 104: буквы отпущены; жду освобождения датчиков";
  case Status::TypingObserved:return L"Pulse — Alumix 104: отпускание подтверждено; сохраняю лог…";
  case Status::Finishing:return L"Pulse — Alumix 104: выключаю режим и сохраняю лог…";
- case Status::Done:return L"Pulse — Alumix 104: всё готово; пришлите HallJoy.log";
- case Status::Incomplete:return L"Pulse — Alumix 104: данных мало. Откройте HallJoy.log";
+ case Status::Done:return L"Pulse — Alumix 104: всё готово; пришлите Pulse.log";
+ case Status::Incomplete:return L"Pulse — Alumix 104: данных мало. Откройте Pulse.log";
  case Status::AnalogActive:return L"Pulse — Alumix 104: аналог активен; проверьте геймпад, затем пришлите лог";
  case Status::BatchScanning:return L"Pulse — Alumix 104: нажмите 2–6 букв вместе, отпускайте по одной";
  case Status::BatchEcho:return L"Pulse — Alumix 104: 0x68 пока эхо; нажмите 2–6 букв, затем пришлите лог";
  case Status::BatchCandidate:return L"Pulse — Alumix 104: данные найдены; отпустите буквы по одной, затем пришлите лог";
  case Status::UnknownTrace:return L"Pulse — Alumix 104: запись HID-кадров; только тестовые буквы 2–6, затем закройте и пришлите лог";
- case Status::RawCaptureFull:return L"Pulse — Alumix 104: кадры записаны; закройте и пришлите HallJoy.log";
- case Status::Fault:return L"Pulse — Alumix 104: ошибка. Откройте HallJoy.log";
+ case Status::RawCaptureFull:return L"Pulse — Alumix 104: кадры записаны; закройте и пришлите Pulse.log";
+ case Status::Fault:return L"Pulse — Alumix 104: ошибка. Откройте Pulse.log";
  }
  return L"Pulse";
 }

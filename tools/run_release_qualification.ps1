@@ -191,7 +191,7 @@ if ((Get-FileHash -LiteralPath $profileExePath -Algorithm SHA256).Hash -ne $exeH
 New-Item -ItemType File -Path (Join-Path $portableRuntimeRoot 'HallJoy.portable') | Out-Null
 $output = $portableRuntimeRoot
 $trace = Join-Path $output 'HallJoyStabilityTrace.log'
-$forbiddenProductionLogs = @((Join-Path $output 'HallJoyDiagnostic.log'), (Join-Path $output 'HallJoyAddressedAnalogTrace.log'), (Join-Path $output 'HallJoyCrash.txt'))
+$forbiddenProductionLogs = @((Join-Path $output 'HallJoyDiagnostic.log'), (Join-Path $output 'HallJoyAddressedAnalogTrace.log'), (Join-Path $output 'PulseCrash.txt'))
 $results = [System.Collections.Generic.List[object]]::new()
 
 foreach ($logPath in $forbiddenProductionLogs) {

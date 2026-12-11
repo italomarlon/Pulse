@@ -21,7 +21,7 @@ MOVED_DOCS = {
 def main() -> int:
     errors = []
     for relative in (
-        "HallJoy.exe", "HallJoyUniversalAnalogHost.dll", "HallJoy.log",
+        "HallJoy.exe", "HallJoyUniversalAnalogHost.dll", "Pulse.log",
         ".analysis", "_backups", "._backups", "_build_checks", "build/output",
         "src/HallJoyProject/x64", "src/HallJoyProject/HallJoy/x64",
         "src/HallJoyProject/HallJoy/HallJoy", "src/HallJoyProject/runtime",

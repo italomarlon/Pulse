@@ -79,8 +79,8 @@ int main() {
         if(CreateDirectoryW(candidate.c_str(),nullptr)) directory=candidate;
     }
     Check(!directory.empty());
-    const std::wstring path=directory+L"\\HallJoy.log";
-    const auto mirrorDir = directory+L"\\mirror", mirrorPath=mirrorDir+L"\\HallJoy.log";
+    const std::wstring path=directory+L"\\Pulse.log";
+    const auto mirrorDir = directory+L"\\mirror", mirrorPath=mirrorDir+L"\\Pulse.log";
     try {
         SupportLog_SetInputConfigProvider([](char* text, std::size_t capacity) noexcept {
             snprintf(text, capacity, "global_invert=1 triggers=2 triggers_inverted=2"); });
@@ -380,7 +380,7 @@ int main() {
         Check(SupportLog_Start((directory+L"\\absent\\child").c_str()));
         Sleep(1300); Check(SupportLog_LastError()!=0);
         Check(CreateDirectoryW((directory+L"\\absent").c_str(),nullptr));
-        const auto recovered = directory+L"\\absent\\child\\HallJoy.log";
+        const auto recovered = directory+L"\\absent\\child\\Pulse.log";
         Await(recovered,"support report schema=2");
         Check(SupportLog_LastError()==0);
         Check(SupportLog_Stop());
@@ -390,7 +390,7 @@ int main() {
         // A blocked mirror must not stop the primary; recovery remains independent.
         const auto blocked=directory+L"\\blocked";
         Check(CreateDirectoryW(blocked.c_str(),nullptr));
-        const auto blockedLog=blocked+L"\\HallJoy.log";
+        const auto blockedLog=blocked+L"\\Pulse.log";
         HANDLE lock=CreateFileW(blockedLog.c_str(),GENERIC_WRITE,0,nullptr,CREATE_ALWAYS,0,nullptr);
         Check(lock!=INVALID_HANDLE_VALUE);
         Check(SupportLog_Start(directory.c_str(),blocked.c_str()));
@@ -458,7 +458,7 @@ int main() {
         // This report intentionally remains the same file as the first record
         // arrives: copying a continuous file must include subsequent RF trace.
         const auto rfDir=directory+L"\\receiver";
-        const auto rfLog=rfDir+L"\\HallJoy.log";
+        const auto rfLog=rfDir+L"\\Pulse.log";
         enabled=false;receiverTraceMarker=1;
         SupportLog_SetReceiverTraceProvider(&TestReceiverTraceProvider);
         Check(SupportLog_Start(rfDir.c_str(),rfDir.c_str()));
@@ -481,7 +481,7 @@ int main() {
         DeleteFileW(rfLog.c_str());RemoveDirectoryW(rfDir.c_str());
 #endif
         // MIDI capture must survive immediate normal exit without an Open log request.
-        const auto midiDir=directory+L"\\midi-autosave",midiLog=midiDir+L"\\HallJoy.log";
+        const auto midiDir=directory+L"\\midi-autosave",midiLog=midiDir+L"\\Pulse.log";
         const bool loggingBeforeMidi=enabled.load();
         enabled=false;
         SupportLog_SetMidiEvidenceProvider([]() noexcept {

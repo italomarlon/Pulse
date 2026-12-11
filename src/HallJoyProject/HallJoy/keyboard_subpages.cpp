@@ -8436,7 +8436,7 @@ static void Global_RenderContent(HWND hWnd, HDC hdc, const RECT&, void* user)
     // Centre the pair as one block, not two independently padded rectangles.
     RECT communityTitle{ st->rcCommunity.left + S(hWnd, 14), 0, communityTextRight, 0 };
     RECT communityBody = communityTitle;
-    DrawTextW(hdc, UiText(L"HallJoy on Discord"), -1, &communityTitle,
+    DrawTextW(hdc, UiText(L"Pulse on GitHub"), -1, &communityTitle,
         DT_LEFT | DT_SINGLELINE | DT_CALCRECT);
     DrawTextW(hdc, UiText(L"Get help, share feedback and follow updates."), -1, &communityBody,
         DT_LEFT | DT_WORDBREAK | DT_CALCRECT);
@@ -8454,16 +8454,16 @@ static void Global_RenderContent(HWND hWnd, HDC hdc, const RECT&, void* user)
     communityTitle.right = communityTextRight;
     communityBody = RECT{ communityTitle.left, communityTitle.bottom + communityGap,
         communityTextRight, communityTitle.bottom + communityGap + communityBodyHeight };
-    CustomPage_DrawText(hdc, UiText(L"HallJoy on Discord"), communityTitle, UiTheme::Color_Text(),
+    CustomPage_DrawText(hdc, UiText(L"Pulse on GitHub"), communityTitle, UiTheme::Color_Text(),
         DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
     CustomPage_DrawText(hdc, UiText(L"Get help, share feedback and follow updates."), communityBody,
         UiTheme::Color_TextMuted(), DT_LEFT | DT_WORDBREAK | DT_END_ELLIPSIS);
     const bool discordPressed = st->pressedId == GLOB_ID_DISCORD;
     const bool discordHot = st->hotId == GLOB_ID_DISCORD;
     CustomPage_DrawRoundRect(g, st->rcDiscord,
-        discordPressed ? RGB(60, 67, 132) : discordHot ? RGB(85, 94, 181) : RGB(70, 78, 154),
+        discordPressed ? RGB(91, 60, 180) : discordHot ? RGB(139, 92, 246) : RGB(110, 72, 210),
         RGB(111, 122, 214), (float)S(hWnd, 4));
-    CustomPage_DrawText(hdc, UiText(L"Join Discord"), st->rcDiscord, RGB(245, 246, 255),
+    CustomPage_DrawText(hdc, UiText(L"Open GitHub"), st->rcDiscord, RGB(245, 246, 255),
         DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 
     RECT factoryLabel{ st->rcFactoryReset.left, st->rcFactoryReset.top - S(hWnd, 25),
@@ -9214,7 +9214,7 @@ LRESULT CALLBACK KeyboardSubpages_GlobalSettingsPageProc(HWND hWnd, UINT msg, WP
         {
             if (reinterpret_cast<INT_PTR>(ShellExecuteW(hWnd, L"open", kDiscordInviteUrl,
                 nullptr, nullptr, SW_SHOWNORMAL)) <= 32) {
-                const std::wstring error = UiCompose(L"Could not open Discord. Try again or use the invite:\n{0}", {kDiscordInviteUrl});
+                const std::wstring error = UiCompose(L"Could not open the page. Try again or use the link:\n{0}", {kDiscordInviteUrl});
                 MessageBoxW(hWnd, error.c_str(),
                     L"Pulse", MB_OK | MB_ICONWARNING);
             }
@@ -11753,7 +11753,7 @@ static std::vector<std::wstring> BuildAnalogDiagnosticsLines(
     if (halljoy::keyboard_support::GetStatusSnapshot().analogSourceConnected)
         lines.emplace_back(UiText(L"Analog keyboard: connected and visible to Pulse."));
     else
-        lines.emplace_back(UiText(L"Analog keyboard: not currently detected. If you have an analog keyboard, ask for support in Discord."));
+        lines.emplace_back(UiText(L"Analog keyboard: not currently detected. If you have an analog keyboard, ask for support on GitHub."));
 
     if (t.mad68Present)
     {

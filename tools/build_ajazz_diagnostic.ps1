@@ -18,7 +18,7 @@ foreach ($check in @('--halljoy-shark-self-test', '--halljoy-mini60-self-test', 
     if (-not $process.WaitForExit(30000)) { Stop-Process -InputObject $process -Force; throw "Candidate check timed out: $check" }
     if ($process.ExitCode -ne 0) { throw "Candidate check failed: $check ($($process.ExitCode))" }
     if ($check -eq '--halljoy-na87-native-self-test') {
-        $log = Get-Content -LiteralPath (Join-Path $candidateDir 'HallJoy.log') -Raw
+        $log = Get-Content -LiteralPath (Join-Path $candidateDir 'Pulse.log') -Raw
         if (-not $log.Contains('ajazz_log_route_self_test=PASS') -or -not $log.Contains('event=log_route.self_test') -or -not $log.Contains('key_code=250 samples=4095,2048,0')) {
             throw 'AJAZZ diagnostic log routing check failed.'
         }

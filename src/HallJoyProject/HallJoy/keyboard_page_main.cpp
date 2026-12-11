@@ -352,13 +352,13 @@ static const wchar_t* FrozenSupportBody() {
     if(models & (halljoy::keyboard_support::WomierDepthPending | halljoy::keyboard_support::MchoseDepthPending | halljoy::keyboard_support::UrxDepthPending))
         return UiText(L"Pulse identified your keyboard. Press a key to check analog input. If this message stays on screen, click Open log.");
     if(models & halljoy::keyboard_support::CorsairK70TklPending)
-        return UiText(L"Pulse found the keyboard. The analog check requires stock firmware 1.12.54 and ANSI, ISO or JIS. Open log and send HallJoy.log if it fails to connect.");
+        return UiText(L"Pulse found the keyboard. The analog check requires stock firmware 1.12.54 and ANSI, ISO or JIS. Open log and send Pulse.log if it fails to connect.");
     if(models & halljoy::keyboard_support::CorsairVanguardPending)
-        return UiText(L"Pulse found the keyboard but has not validated its firmware, layout, calibration and live sensor data. Open log and send HallJoy.log. Only reviewed firmware 2.8.171 and ANSI/ISO/JIS layouts are admitted.");
+        return UiText(L"Pulse found the keyboard but has not validated its firmware, layout, calibration and live sensor data. Open log and send Pulse.log. Only reviewed firmware 2.8.171 and ANSI/ISO/JIS layouts are admitted.");
     if(Alumix68Unverified())
-        return UiText(L"Red Square Alumix 68 is connected, but this firmware version is not recognized. Analog input is not enabled to avoid reading the wrong data. Report the HallJoy.log on Discord so this version can be added.");
+        return UiText(L"Red Square Alumix 68 is connected, but this firmware version is not recognized. Analog input is not enabled to avoid reading the wrong data. Report Pulse.log on GitHub so this version can be added.");
     if(models==halljoy::keyboard_support::Alumix104Research)
-        return UiText(L"Keyboard detected. Analog input is not confirmed yet. Press the test keys. When the window title asks for the log, close Pulse and send HallJoy.log.");
+        return UiText(L"Keyboard detected. Analog input is not confirmed yet. Press the test keys. When the window title asks for the log, close Pulse and send Pulse.log.");
     if(models & halljoy::keyboard_support::MadlionsNano68Pro)
         return UiText(L"Tested firmware image: stock v1.08. Close FGG HUB before using Pulse. Pause Pulse before changing keyboard settings.");
     if(models & halljoy::keyboard_support::FuryCubeM30)
@@ -368,17 +368,17 @@ static const wchar_t* FrozenSupportBody() {
     if(models==halljoy::keyboard_support::TartarusPro)
         return UiText(L"Support is enabled; hardware testing is incomplete. Keep Razer Synapse running. Pulse uses factory key positions; Synapse remaps are not imported.");
     if(models==halljoy::keyboard_support::GenericProtocol)
-        return UiText(L"This keyboard is not in Pulse's list, but it uses a supported protocol, so analog input is enabled. Key positions come from the keyboard itself; range and behavior are not verified. Report it on Discord with HallJoy.log so the model can be added.");
+        return UiText(L"This keyboard is not in Pulse's list, but it uses a supported protocol, so analog input is enabled. Key positions come from the keyboard itself; range and behavior are not verified. Report it on GitHub with Pulse.log so the model can be added.");
     if(models==halljoy::keyboard_support::NuPhy)
-        return UiText(L"The analog report mapping for this firmware is not verified. This model is not yet listed as supported. Report problems on Discord.");
+        return UiText(L"The analog report mapping for this firmware is not verified. This model is not yet listed as supported. Report problems on GitHub.");
     if(models==halljoy::keyboard_support::FamilyCandidate)
-        return UiText(L"This USB identity is shared by several keyboard models. Exact model support is unverified. Join Discord to help identify and test it.");
+        return UiText(L"This USB identity is shared by several keyboard models. Exact model support is unverified. Open GitHub to help identify and test it.");
     constexpr auto available=halljoy::keyboard_support::ImplementedModels;
     if(models && !(models & ~available))
-        return UiText(L"Support is implemented; hardware testing is incomplete. Analog range or behavior may need adjustment. Report problems on Discord.");
+        return UiText(L"Support is implemented; hardware testing is incomplete. Analog range or behavior may need adjustment. Report problems on GitHub.");
     if(models & available)
-        return UiText(L"Some connected keyboards have unverified support and may not work reliably. Other frozen support is unavailable in this build. Join Discord to help test.");
-    return UiText(L"Experimental support is frozen and unavailable in this build. Join Discord to help with testing and development.");
+        return UiText(L"Some connected keyboards have unverified support and may not work reliably. Other frozen support is unavailable in this build. Open GitHub to help test.");
+    return UiText(L"Experimental support is frozen and unavailable in this build. Open GitHub to help with testing and development.");
 }
 // Mouse settings currently work poorly and are disabled in the UI.
 // Keep the implementation as a foundation for future fixes; do not delete it.
@@ -574,7 +574,7 @@ static SupportBannerLayout SupportBanner_Layout(HDC dc, int width, UINT dpi,
     const auto buttonWidth = [&](const wchar_t* title, int minimum) {
         return std::max(scale(minimum), SupportBanner_TextWidth(dc, title) + scale(24));
     };
-    const int joinW = hasInvite ? buttonWidth(UiText(L"Join Discord"), 112) : 0;
+    const int joinW = hasInvite ? buttonWidth(UiText(L"Open GitHub"), 112) : 0;
     const int copyW = hasInvite ? buttonWidth(UiText(L"Copy link"), 88) : 0;
     const int logW = buttonWidth(UiText(L"Open log"), 96);
     const int modeW = kind == SupportBannerKind::ModeAndLog
@@ -588,7 +588,8 @@ static SupportBannerLayout SupportBanner_Layout(HDC dc, int width, UINT dpi,
     if (showClose)
         result.close = {width - scale(34), scale(10), width - scale(6), scale(38)};
     const int qrRight = width - closeWidth - scale(10);
-    const bool showQr = hasInvite && qrRight - qrSize - 2 * pad >= std::max({joinW, copyW, logW});
+    // Pulse: no QR code; the buttons open and copy the project link.
+    const bool showQr = false && hasInvite && qrRight - qrSize - 2 * pad >= std::max({joinW, copyW, logW});
     const int textRight = std::max(pad + 1, (showQr ? qrRight - qrSize : width - closeWidth) - pad);
     result.title = {pad, scale(9), textRight, titleBottom};
 
@@ -659,7 +660,7 @@ bool KeyboardUI_TestSupportBannerButtonWidths()
                         SupportBannerKind::LogOnly, SupportBannerKind::ModeAndLog}) {
                     const bool dismissible = kind == SupportBannerKind::Details;
                     const auto layout = SupportBanner_Layout(dc, width, dpi, kind, dismissible, dismissible);
-                    const std::array buttons{std::pair{layout.join, UiText(L"Join Discord")},
+                    const std::array buttons{std::pair{layout.join, UiText(L"Open GitHub")},
                         std::pair{layout.copy, UiText(L"Copy link")},
                         std::pair{layout.log, UiText(L"Open log")},
                         std::pair{layout.mode, UiText(L"Analog mode")}};
@@ -766,7 +767,7 @@ static LRESULT CALLBACK SupportBannerProc(HWND hWnd, UINT msg, WPARAM wParam, LP
         if (!ready && GetTickCount64() < g_supportLogDeadline) return 0;
         KillTimer(hWnd, kSupportLogTimer);
         if (ready) {
-            const auto argument = L"\"" + SupportLog_Directory() + L"\\HallJoy.log\"";
+            const auto argument = L"\"" + SupportLog_Directory() + L"\\Pulse.log\"";
             wchar_t system[MAX_PATH]{};
             GetSystemDirectoryW(system, _countof(system));
             const auto editor = std::wstring(system) + L"\\notepad.exe";
@@ -822,12 +823,12 @@ static LRESULT CALLBACK SupportBannerProc(HWND hWnd, UINT msg, WPARAM wParam, LP
         SelectObject(hdc, headingFont ? headingFont : GetStockObject(SYSTEM_FONT));
         Gdiplus::Graphics g(hdc);
         g.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
-        CustomPage_DrawRoundRect(g, rc, (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(53, 42, 24) : RGB(35, 38, 44)) : RGB(51, 30, 35), (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(140, 102, 40) : RGB(100, 110, 125)) : RGB(118, 61, 72),
+        CustomPage_DrawRoundRect(g, rc, (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(53, 42, 24) : RGB(35, 38, 44)) : RGB(24, 16, 36), (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(140, 102, 40) : RGB(100, 110, 125)) : RGB(76, 52, 120),
             (float)S(hWnd, 8));
         RECT accent{S(hWnd, 1), S(hWnd, 13), S(hWnd, 4), rc.bottom - S(hWnd, 13)};
-        CustomPage_DrawRoundRect(g, accent, (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(239, 179, 70) : RGB(163, 155, 181)) : RGB(214, 103, 122), (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(239, 179, 70) : RGB(163, 155, 181)) : RGB(214, 103, 122), 1.0f);
+        CustomPage_DrawRoundRect(g, accent, (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(239, 179, 70) : RGB(163, 155, 181)) : RGB(240, 71, 154), (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(239, 179, 70) : RGB(163, 155, 181)) : RGB(240, 71, 154), 1.0f);
         CustomPage_DrawText(hdc, FrozenSupportVisible() ? FrozenSupportTitle() : UnsupportedVisible() ? UnsupportedTitle() : std::wstring(UiText(L"No supported analogue keyboard detected")), layout.title,
-            (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(255, 205, 112) : RGB(210, 218, 230)) : RGB(245, 164, 182), DT_LEFT | DT_TOP | DT_SINGLELINE | DT_END_ELLIPSIS);
+            (FrozenSupportVisible() && !KnownLimitedVisible()) ? (ImplementedSupportVisible() ? RGB(255, 205, 112) : RGB(210, 218, 230)) : RGB(249, 168, 212), DT_LEFT | DT_TOP | DT_SINGLELINE | DT_END_ELLIPSIS);
 
         SelectObject(hdc, bodyFont ? bodyFont : GetStockObject(SYSTEM_FONT));
         CustomPage_DrawText(hdc, FrozenSupportVisible() ? FrozenSupportBody() : UnsupportedVisible() ? UnsupportedBody() : SupportPrompt(), layout.body, UiTheme::Color_Text(),
@@ -840,7 +841,7 @@ static LRESULT CALLBACK SupportBannerProc(HWND hWnd, UINT msg, WPARAM wParam, LP
         CustomPage_DrawButton(g, hdc, layout.log, UiText(L"Open log"),
             g_supportBannerHot == SupportBannerAction::Log, g_supportBannerPressed == SupportBannerAction::Log, true);
         if (!ActionableSupportVisible() && !Mix87LimitedVisible() && !UnsupportedVisible()) {
-        CustomPage_DrawButton(g, hdc, layout.join, UiText(L"Join Discord"),
+        CustomPage_DrawButton(g, hdc, layout.join, UiText(L"Open GitHub"),
             g_supportBannerHot == SupportBannerAction::Join, g_supportBannerPressed == SupportBannerAction::Join, true);
         CustomPage_DrawButton(g, hdc, layout.copy, UiText(L"Copy link"),
             g_supportBannerHot == SupportBannerAction::Copy, g_supportBannerPressed == SupportBannerAction::Copy, true);
@@ -944,12 +945,12 @@ static LRESULT CALLBACK SupportBannerProc(HWND hWnd, UINT msg, WPARAM wParam, LP
             else if (hit == SupportBannerAction::Copy)
             {
                 if (!SupportBanner_CopyInvite(hWnd))
-                    MessageBoxW(hWnd, UiText(L"Could not copy the Discord invite. Please try again."), L"Pulse", MB_ICONWARNING);
+                    MessageBoxW(hWnd, UiText(L"Could not copy the link. Please try again."), L"Pulse", MB_ICONWARNING);
             }
             else if (reinterpret_cast<INT_PTR>(ShellExecuteW(hWnd, L"open", kDiscordInviteUrl,
                 nullptr, nullptr, SW_SHOWNORMAL)) <= 32)
             {
-                MessageBoxW(hWnd, UiText(L"Could not open the Discord invite. Please copy the link instead."), L"Pulse", MB_ICONWARNING);
+                MessageBoxW(hWnd, UiText(L"Could not open the link. Please copy it instead."), L"Pulse", MB_ICONWARNING);
             }
         }
         return 0;

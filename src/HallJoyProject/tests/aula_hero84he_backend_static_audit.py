@@ -52,7 +52,7 @@ checks = {
     "reply matched, foreign reports skipped": "HidD_FlushQueue(handle.v)" in source and has(r"accept\(\*response\)") and "++g_foreign" in source
         and "ParseDirectResponse(x, positions.data(), count, &samples)" in source,
     "identity retried": has(r"attempt\s*<\s*3\s*&&\s*!read") and "ParseIdentityResponse(x, &uuid)" in source,
-    "not-ready stages reach HallJoy.log": all(m in source for m in (
+    "not-ready stages reach Pulse.log": all(m in source for m in (
         '"hero84.not_ready"', '"hero84.session_ready"', '"hero84.no_exact_interface"', "HeroStage::SessionLost")),
     "freshness fails neutral": "kFreshMs = 750" in source and ".Read(hid, GetTickCount64(), kFreshMs)" in source and ".Owns(hid)" in source,
     "adaptive range is observed": "g_top" in source and "g_bottom" in source and has(r"top\s*>\s*bottom\s*\+\s*32"),

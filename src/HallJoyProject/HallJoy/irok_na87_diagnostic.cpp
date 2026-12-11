@@ -632,9 +632,9 @@ void Na87Diagnostic_Stop() noexcept {
 void Na87Diagnostic_UpdateWindow(HWND window) noexcept {
     static unsigned previous=99;const unsigned state=uiState.load();if(state==previous)return;previous=state;
     const wchar_t* title=state==1?L"Pulse - NA87: press keys individually and together (up to 60 s)":
-        state==2?L"Pulse - NA87: sufficient data collected. Close and send HallJoy.log":
-        state==3?L"Pulse - NA87: test completed with limitations. Send HallJoy.log":
-        state==4?L"Pulse - NA87: diagnostic error. Check HallJoy.log":L"Pulse";
+        state==2?L"Pulse - NA87: sufficient data collected. Close and send Pulse.log":
+        state==3?L"Pulse - NA87: test completed with limitations. Send Pulse.log":
+        state==4?L"Pulse - NA87: diagnostic error. Check Pulse.log":L"Pulse";
     SetWindowTextW(window,title);
 }
 void Na87Diagnostic_ObserveRawInput(HRAWINPUT input) noexcept {

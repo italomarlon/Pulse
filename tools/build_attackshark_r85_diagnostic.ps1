@@ -25,7 +25,7 @@ foreach ($check in @('--halljoy-require-k4-onboard', '--halljoy-support-self-tes
 $process = Start-Process -FilePath $candidate -ArgumentList '--halljoy-r85-log-self-test' -WindowStyle Hidden -PassThru
 if (-not $process.WaitForExit(30000)) { Stop-Process -InputObject $process -Force; throw 'R85 log test timed out.' }
 if ($process.ExitCode -ne 0) { throw 'R85 log test failed.' }
-$log = Get-Content -LiteralPath (Join-Path $candidateDir 'HallJoy.log') -Raw
+$log = Get-Content -LiteralPath (Join-Path $candidateDir 'Pulse.log') -Raw
 foreach ($required in @('R85_LOG_SELF_TEST=PASS','SHARK_DELAY_TEST=PASS timer_failure_continues=1 cancellation_preserved=1','SHARK_OPEN_TEST=PASS real_win32_errors=32,2','expected_id=3123','r85_wire direction=rx command=143','bytes=008f330c','r85_wire direction=rx command=229','zero_depth_despite_digital_presses','r85_wire direction=tx command=143','bytes=008f','exclusive_open_failed error=32','get_feature_failed error=5','r85_identity_mismatch expected=3123 actual=9999','page_rejected page=2')) {
     if (-not $log.Contains($required)) { throw "R85 actual-file log lost evidence: $required" }
 }

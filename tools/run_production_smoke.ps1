@@ -122,7 +122,7 @@ $trace = Join-Path $output 'HallJoyStabilityTrace.log'
 $forbiddenProductionLogs = @(
     (Join-Path $output 'HallJoyDiagnostic.log'),
     (Join-Path $output 'HallJoyAddressedAnalogTrace.log'),
-    (Join-Path $output 'HallJoyCrash.txt')
+    (Join-Path $output 'PulseCrash.txt')
 )
 if (Test-Path -LiteralPath $trace) {
     Remove-Item -LiteralPath $trace -Force

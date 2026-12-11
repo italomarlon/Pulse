@@ -559,7 +559,7 @@ foreach ($forbiddenDiagnosticMarker in @(
         throw "Production image contains isolated Aula diagnostic telemetry: $forbiddenDiagnosticMarker"
     }
 }
-if (-not $productionWideStrings.Contains('HallJoyCrash.txt')) {
+if (-not $productionWideStrings.Contains('PulseCrash.txt')) {
     throw 'Production image is missing its crash-only report marker.'
 }
 foreach ($requiredVigemMarker in @(

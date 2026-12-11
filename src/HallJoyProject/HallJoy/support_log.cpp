@@ -406,7 +406,7 @@ DWORD WINAPI Run(void*) noexcept {
                 auto& retryPending = state.retryPending;
                 auto& retryAfter = state.retryAfter;
                 auto& fileBytes = state.fileBytes;
-                const auto path = directory + L"\\HallJoy.log";
+                const auto path = directory + L"\\Pulse.log";
                 if (((shouldWrite && (count || trigger)) || retryPending) && GetTickCount64() >= retryAfter) {
                     retryPending=true;
                     retryAfter=GetTickCount64()+5000; // Retain failed automatic reports; no tight retry loop.

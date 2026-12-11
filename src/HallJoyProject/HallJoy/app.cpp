@@ -2054,6 +2054,8 @@ static LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM l
         if (g_hSidebar)
         {
             TabDark::SidebarMode = true;
+            pulse::sidebar::StatusSource = [] { return static_cast<int>(halljoy::pause_hotkey::state.load()); };
+            pulse::sidebar::TogglePause = [] { ShortcutDispatch(halljoy::shortcuts::Action::PauseToggle); };
             KeyboardPageMain_SetNavChanged([] { if (g_hSidebar) InvalidateRect(g_hSidebar, nullptr, FALSE); });
         }
         ResizeChildren(hwnd);

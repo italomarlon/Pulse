@@ -647,7 +647,7 @@ void TestOrdinaryFailureLog(){
  Require(GetTempPathW(MAX_PATH,temp)!=0);
  Require(GetTempFileNameW(temp,L"hjs",0,directory)!=0);
  Require(DeleteFileW(directory) && CreateDirectoryW(directory,nullptr));
- const std::wstring path=std::wstring(directory)+L"\\HallJoy.log";
+ const std::wstring path=std::wstring(directory)+L"\\Pulse.log";
  Require(SupportLog_Start(directory,directory));
  ReceiveLine("inventory eligible=0 vendor_collections=7 metadata_errors=2 busy=1 rejected=5 paths_logged=0");
  ReceiveLine("inventory_busy collections=1 retry_ms=1000");
@@ -914,8 +914,8 @@ void SharkDiagnostic_UpdateWindow(HWND window) noexcept {
  if(previous==state)return;previous=state;
  const wchar_t* titles[]={L"Pulse",L"Pulse - ATTACK SHARK test: connect by USB; close the vendor driver",
   L"Pulse - ATTACK SHARK: analog active; diagnostic log recording",
-  L"Pulse - ATTACK SHARK: movement recorded; close and send HallJoy.log",
-  L"Pulse - ATTACK SHARK: cannot write HallJoy.log; use a writable folder",
+  L"Pulse - ATTACK SHARK: movement recorded; close and send Pulse.log",
+  L"Pulse - ATTACK SHARK: cannot write Pulse.log; use a writable folder",
   L"Pulse - ATTACK SHARK: device busy or revision unrecognized; close driver; log retained",
   L"Pulse - ATTACK SHARK: read interrupted; retrying; log retained"};
  SetWindowTextW(window,titles[std::min(state,6u)]);
