@@ -599,14 +599,20 @@ int WINAPI wWinMain(
         extern bool KeyboardRender_TestLivePreviewResize();
         extern bool OverlayCustom_TestViewportCache();
         extern bool App_TestRawMouseSubscription();
-        if (!App_TestRawMouseSubscription() || !halljoy_ui_compositor_verify_v1() || !ProfileSelector_TestReflow() ||
-            !KeyboardPageMain_TestRustTabStrip() || !halljoy::tab_transition::TestRustAnimation() ||
-            !CustomPageSurface_TestRustScroll() || !CustomPageSurface_TestRetainedCache() || !CustomPage_TestRustControls() ||
-            !PremiumCombo_TestRustPopup() || !PremiumCombo_TestRustFace() || !KeyboardSubpages_TestConfigComboFace() ||
-            !KeySettingsPanel_TestRustGraph() || !KeyboardPageMain_TestRustResize() || !OverlayCustom_TestRustPalette() ||
-            !halljoy::keyboard_canvas::TestFramePacer() ||
-            !KeyboardRender_TestLivePreviewResize() || !OverlayCustom_TestViewportCache())
-            return ERROR_INVALID_DATA;
+        // Pulse: run each check alone so a failure names itself (exit 100 + index).
+        bool (*const checks[])() = {
+            [] { return App_TestRawMouseSubscription(); }, [] { return halljoy_ui_compositor_verify_v1() != 0; },
+            [] { return ProfileSelector_TestReflow(); }, [] { return KeyboardPageMain_TestRustTabStrip(); },
+            [] { return halljoy::tab_transition::TestRustAnimation(); }, [] { return CustomPageSurface_TestRustScroll(); },
+            [] { return CustomPageSurface_TestRetainedCache(); }, [] { return CustomPage_TestRustControls(); },
+            [] { return PremiumCombo_TestRustPopup(); }, [] { return PremiumCombo_TestRustFace(); },
+            [] { return KeyboardSubpages_TestConfigComboFace(); }, [] { return KeySettingsPanel_TestRustGraph(); },
+            [] { return KeyboardPageMain_TestRustResize(); }, [] { return OverlayCustom_TestRustPalette(); },
+            [] { return halljoy::keyboard_canvas::TestFramePacer(); }, [] { return KeyboardRender_TestLivePreviewResize(); },
+            [] { return OverlayCustom_TestViewportCache(); },
+        };
+        for (int i = 0; i < (int)(sizeof(checks) / sizeof(checks[0])); ++i)
+            if (!checks[i]()) return 100 + i;
         return halljoy_rust_ui_run_v1(1u);
     }
 #if defined(HALLJOY_RUST_UI_DEFAULT)
