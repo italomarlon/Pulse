@@ -144,7 +144,7 @@ inline void Paint(HWND hwnd, HDC target)
     HFONT title = Font(hwnd, 19, FW_BOLD);
     HFONT item = Font(hwnd, 14, FW_NORMAL);
     HFONT itemBold = Font(hwnd, 14, FW_SEMIBOLD);
-    HFONT small = Font(hwnd, 11, FW_NORMAL);
+    HFONT footerFont = Font(hwnd, 11, FW_NORMAL);
     HGDIOBJ oldFont = SelectObject(dc, title);
     SetTextColor(dc, UiTheme::Color_Text());
     RECT titleRc{ Px(hwnd, 58), Px(hwnd, 20), width - Px(hwnd, 8), Px(hwnd, 52) };
@@ -164,7 +164,7 @@ inline void Paint(HWND hwnd, HDC target)
         DrawTextW(dc, label, -1, &row, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS);
     }
 
-    SelectObject(dc, small);
+    SelectObject(dc, footerFont);
     SetTextColor(dc, UiTheme::Color_TextMuted());
     RECT footer{ Px(hwnd, 20), height - Px(hwnd, 52), width - Px(hwnd, 12), height - Px(hwnd, 12) };
     DrawTextW(dc, UiText(L"Based on HallJoy by PashOK7 (AGPL-3.0)"), -1, &footer,
@@ -174,7 +174,7 @@ inline void Paint(HWND hwnd, HDC target)
     DeleteObject(title);
     DeleteObject(item);
     DeleteObject(itemBold);
-    DeleteObject(small);
+    DeleteObject(footerFont);
 
     BitBlt(target, 0, 0, width, height, dc, 0, 0, SRCCOPY);
     SelectObject(dc, oldBitmap);
