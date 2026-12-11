@@ -181,18 +181,23 @@ void CustomPage_DrawCheckbox(Graphics& g, HDC hdc, HWND hWnd, const RECT& rc, co
         return;
     }
 #endif
+    // Pulse: a switch; must match halljoy_page_checkbox_plan_v1 exactly.
     int box = std::min((int)(rc.bottom - rc.top - 6), CpcScale(hWnd, 18));
-    RECT brc{ rc.left + 1, rc.top + ((rc.bottom - rc.top) - box) / 2, rc.left + 1 + box, rc.top + ((rc.bottom - rc.top) + box) / 2 };
+    RECT brc{ rc.left + 1, rc.top + ((rc.bottom - rc.top) - box) / 2, rc.left + 1 + box * 2, rc.top + ((rc.bottom - rc.top) + box) / 2 };
+    const BYTE alpha = enabled ? 255 : 150;
     CustomPage_DrawRoundRect(g, brc,
-        checked ? UiTheme::Color_Accent() : UiTheme::Color_ControlBg(),
-        checked ? UiTheme::Color_Accent() : UiTheme::Color_Border(),
-        2.0f,
-        enabled ? 255 : 150);
-    if (checked)
+        checked ? UiTheme::Color_Accent() : RGB(46, 37, 64),
+        checked ? UiTheme::Color_Accent() : RGB(58, 47, 82),
+        (float)box * 0.5f,
+        alpha);
     {
-        Pen check(CpcColor(RGB(255, 255, 255)), 2.0f);
-        g.DrawLine(&check, (INT)(brc.left + box / 4), (INT)(brc.top + box / 2), (INT)(brc.left + box / 2 - 1), (INT)(brc.bottom - box / 4));
-        g.DrawLine(&check, (INT)(brc.left + box / 2 - 1), (INT)(brc.bottom - box / 4), (INT)(brc.right - box / 5), (INT)(brc.top + box / 4));
+        const REAL knob = (REAL)std::max(box - 6, 2);
+        const REAL knobX = checked ? (REAL)(brc.right - 3) - knob : (REAL)(brc.left + 3);
+        const RectF knobRc(knobX, (REAL)(brc.top + 3), knob, knob);
+        SolidBrush knobFill(CpcColor(RGB(255, 255, 255), alpha));
+        Pen knobPen(CpcColor(RGB(255, 255, 255), alpha), 1.0f);
+        g.FillEllipse(&knobFill, knobRc);
+        g.DrawEllipse(&knobPen, knobRc);
     }
     RECT trc{ brc.right + CpcScale(hWnd, 8), rc.top, rc.right, rc.bottom };
     CustomPage_DrawText(hdc, text, trc, enabled ? UiTheme::Color_Text() : UiTheme::Color_TextMuted(),

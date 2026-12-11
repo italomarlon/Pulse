@@ -165,52 +165,44 @@ pub extern "C" fn halljoy_page_checkbox_plan_v1(
     enabled: bool,
     out: &mut PaintPlan,
 ) {
+    // Pulse: a switch instead of a check box. Track: two sides wide, round ends;
+    // knob: white circle on the right when on, on the left when off.
     let scale = |px| ((i64::from(dpi) * px + 48) / 96) as i32;
     let height = bounds.bottom - bounds.top;
     let side = (height - 6).min(scale(18));
     let box_rect = Rect::new(
         bounds.left + 1,
         bounds.top + (height - side) / 2,
-        bounds.left + 1 + side,
+        bounds.left + 1 + side * 2,
         bounds.top + (height + side) / 2,
     );
     let (fill, border) = if checked {
         (theme.accent, theme.accent)
     } else {
-        (theme.background, theme.border)
+        (rgb(46, 37, 64), rgb(58, 47, 82))
     };
     let alpha = if enabled { 255 } else { 150 };
     *out = PaintPlan::default();
-    out.push(face(box_rect, 2.0, fill, border, alpha));
-
-    if checked {
-        let line = |x1, y1, x2, y2| Command {
-            shape: Shape::Line,
-            bounds: BoxF {
-                x: x1 as f32,
-                y: y1 as f32,
-                width: (x2 - x1) as f32,
-                height: (y2 - y1) as f32,
-            },
-            stroke: 0xffffffff,
-            stroke_width: 2.0,
-            ..Command::default()
-        };
-        let joint_x = box_rect.left + side / 2 - 1;
-        let joint_y = box_rect.bottom - side / 4;
-        out.push(line(
-            box_rect.left + side / 4,
-            box_rect.top + side / 2,
-            joint_x,
-            joint_y,
-        ));
-        out.push(line(
-            joint_x,
-            joint_y,
-            box_rect.right - side / 5,
-            box_rect.top + side / 4,
-        ));
-    }
+    out.push(face(box_rect, side as f32 * 0.5, fill, border, alpha));
+    let knob = (side - 6).max(2) as f32;
+    let knob_x = if checked {
+        (box_rect.right - 3) as f32 - knob
+    } else {
+        (box_rect.left + 3) as f32
+    };
+    out.push(Command {
+        shape: Shape::Ellipse,
+        bounds: BoxF {
+            x: knob_x,
+            y: (box_rect.top + 3) as f32,
+            width: knob,
+            height: knob,
+        },
+        fill: argb(rgb(255, 255, 255), alpha),
+        stroke: argb(rgb(255, 255, 255), alpha),
+        stroke_width: 1.0,
+        ..Command::default()
+    });
     out.caption = theme.caption(
         Rect::new(
             box_rect.right + scale(8),
