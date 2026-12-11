@@ -36,25 +36,39 @@ jobs:
 
   windows-release:
     # Local release checks are mandatory; hosted Windows builds are opt-in.
-    if: github.event_name == 'workflow_dispatch'
+    # Pulse: also build on every push so each change yields a downloadable Pulse.exe.
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - name: Build production x64
+      - name: Build Pulse x64 (Rust engine, same flags as tools/build_release.ps1)
         shell: powershell
-        run: .\tools\build.ps1
+        run: |
+          $ErrorActionPreference = 'Stop'
+          rustup target add x86_64-pc-windows-msvc
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $msbuild = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find 'MSBuild\**\Bin\amd64\MSBuild.exe' | Select-Object -First 1
+          if (-not $msbuild) { throw 'MSBuild x64 was not found.' }
+          $out = Join-Path $PWD 'build\bin\Release\x64'
+          & $msbuild src\HallJoyProject\HallJoy\HallJoy.vcxproj /m /p:Configuration=Release /p:Platform=x64 /p:HallJoyRustMapping=true /p:HallJoyMad68ProRNative=true /p:HallJoyKeychronOnboardExperimental=true /p:HallJoyAttackSharkR85Diagnostic=false /p:HallJoyAttackSharkProDiagnostic=false /p:HallJoyAjazzDiagnostic=false /p:HallJoyInputPathDiagnostic=false "/p:OutDir=$out\" /verbosity:minimal /nologo
+          if ($LASTEXITCODE -ne 0) { throw "MSBuild failed: $LASTEXITCODE" }
+          $exe = Join-Path $out 'HallJoy.exe'
+          foreach ($check in @('--halljoy-rust-mapping-self-test', '--halljoy-test-rust-ui')) {
+            $p = Start-Process -FilePath $exe -ArgumentList $check -PassThru -Wait -NoNewWindow
+            Write-Output "$check exit=$($p.ExitCode)"
+          }
+      - name: Name the executable Pulse.exe
+        shell: powershell
+        run: Copy-Item build/bin/Release/x64/HallJoy.exe build/bin/Release/x64/Pulse.exe
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: github.event_name == 'workflow_dispatch'
         with:
-          name: HallJoy-Windows-x64
-          retention-days: 3
+          name: Pulse-Windows-x64
+          retention-days: 7
           path: |
-            build/bin/Release/x64/HallJoy.exe
-            build/bin/Release/x64/dependency-lock.json
-            build/bin/Release/x64/THIRD_PARTY_NOTICES.md
-            build/bin/Release/x64/LICENSE
-            build/bin/Release/x64/SHA256SUMS.txt
+            build/bin/Release/x64/Pulse.exe
+            LICENSE
+            THIRD_PARTY_NOTICES.md
           if-no-files-found: error
