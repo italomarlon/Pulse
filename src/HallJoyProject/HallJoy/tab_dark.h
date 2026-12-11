@@ -301,6 +301,26 @@ namespace TabDark
     }
 
 #if defined(HALLJOY_RUST_MAPPING)
+    // Pulse: the page title in sidebar mode uses a larger semibold font.
+    static HFONT TitleFont(HWND tab)
+    {
+        static HFONT font = nullptr;
+        static UINT fontDpi = 0;
+        const UINT dpi = WinUtil_GetDpiForWindowCompat(tab);
+        if (!font || fontDpi != dpi)
+        {
+            if (font) DeleteObject(font);
+            LOGFONTW lf{};
+            lf.lfHeight = -MulDiv(16, static_cast<int>(dpi), 96);
+            lf.lfWeight = FW_SEMIBOLD;
+            lf.lfQuality = CLEARTYPE_QUALITY;
+            lstrcpynW(lf.lfFaceName, L"Segoe UI", LF_FACESIZE);
+            font = CreateFontIndirectW(&lf);
+            fontDpi = dpi;
+        }
+        return font;
+    }
+
     static bool PaintTabControlRust(HWND tab, HDC target, const RECT& damage)
     {
         if (IsRectEmpty(&damage)) return true;
@@ -351,6 +371,7 @@ namespace TabDark
             items[0].bounds = RECT{first.left, first.top, first.left + WinUtil_ScalePx(tab, 200), first.bottom};
             frame.selected = -1;
             frame.camera = -1.f;
+            if (HFONT title = TitleFont(tab)) frame.font = title;
             drawCount = 1;
         }
         halljoy_tab_strip_draw_v1(buffer, &frame, items, drawCount);

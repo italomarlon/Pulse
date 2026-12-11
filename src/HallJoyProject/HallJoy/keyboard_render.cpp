@@ -1185,23 +1185,13 @@ void KeyboardRender_DrawKeyD2D(ID2D1RenderTarget* rt, const KeyboardRenderKey& k
         const float top = (float)inner.top;
         const auto fill = RectF(inner);
         const float whole = plan.wholeRows, partial = plan.partialRow;
-        if (whole > 0.0f)
-            rt->FillRectangle(D2D1::RectF(fill.left, top, fill.right, top + whole), Brush(rt, Rgb(UiTheme::Color_DepthAt(v01))));
-        if (partial > 0.002f)
-            rt->FillRectangle(D2D1::RectF(fill.left, top + whole, fill.right, top + whole + 1.0f),
-                Brush(rt, Rgb(UiTheme::Color_DepthAt(v01), partial)));
-        const float flashRows = whole + (partial > 0.002f ? 1.0f : 0.0f); // pixel-aligned height
-        if (flashAlpha > 0.01f && flashRows > 0.0f) {
-            if (auto* flash = FlashBrush(rt, flashAlpha * 200.0f / 255.0f)) {
-                // Map the unit-square gradient onto the fill rectangle.
-                D2D1_MATRIX_3X2_F saved{};
-                rt->GetTransform(&saved);
-                rt->SetTransform(D2D1::Matrix3x2F::Scale(fill.right - fill.left, flashRows) *
-                    D2D1::Matrix3x2F::Translation(fill.left, top) * saved);
-                rt->FillRectangle(D2D1::RectF(0, 0, 1, 1), flash);
-                rt->SetTransform(saved);
-            }
-        }
+        // Pulse: a soft tint plus a gradient bar along the bottom of the key.
+        (void)whole; (void)partial; (void)top; (void)flashAlpha;
+        rt->FillRectangle(fill, Brush(rt, Rgb(UiTheme::Color_DepthAt(v01), 0.10f + 0.18f * v01)));
+        const float barH = std::max(2.0f, 3.0f * (float)dpi / 96.0f);
+        const float barW = (fill.right - fill.left) * v01;
+        rt->FillRectangle(D2D1::RectF(fill.left, fill.bottom - barH, fill.left + barW, fill.bottom),
+            Brush(rt, Rgb(UiTheme::Color_DepthAt(v01))));
     }
     if (innerLayer) { rt->PopLayer(); innerLayer->Release(); }
     SafeRelease(innerShape);
