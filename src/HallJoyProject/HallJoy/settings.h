@@ -129,6 +129,11 @@ UINT Settings_GetSparkRowLimit();
 void Settings_SetBlockMouseInput(bool on);
 bool Settings_GetBlockMouseInput();
 
+// Mouse buttons -> gamepad without Mouse to Stick. Bound mouse buttons are
+// withheld from other apps so a game sees only the virtual controller.
+void Settings_SetMouseButtonBinds(bool on);
+bool Settings_GetMouseButtonBinds();
+
 // Mouse -> gamepad stick emulation
 // When enabled, mouse delta is mapped to selected stick axes.
 void Settings_SetMouseToStickEnabled(bool on);

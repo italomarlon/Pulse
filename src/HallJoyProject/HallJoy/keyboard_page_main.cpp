@@ -504,7 +504,7 @@ static bool KeyDrawnByCanvas(HWND button)
 
 static bool MouseSlotsShouldBeVisible()
 {
-    return Settings_GetMouseToStickEnabled();
+    return Settings_GetMouseToStickEnabled() || Settings_GetMouseButtonBinds();
 }
 
 static void ComputeMousePanelRect(HWND hWnd, RECT& outRc);

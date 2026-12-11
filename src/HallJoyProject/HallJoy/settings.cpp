@@ -95,6 +95,7 @@ static std::atomic<bool> g_blockBoundKeys{ false };
 static std::atomic<bool> g_blockKeysAllowAltTab{ true };
 static std::atomic<UINT> g_blockKeysHotkey{ 0 };
 static std::atomic<bool> g_blockMouseInput{ false };
+static std::atomic<bool> g_mouseButtonBinds{ false };
 static std::atomic<UINT> g_sparkPollMode{ SettingsSparkPollMode_MaxBurst };
 static std::atomic<UINT> g_sparkRowLimit{ 0 };
 static std::atomic<bool> g_mouseToStickEnabled{ false };
@@ -401,6 +402,16 @@ void Settings_SetBlockMouseInput(bool on)
 bool Settings_GetBlockMouseInput()
 {
     return g_blockMouseInput.load(std::memory_order_acquire);
+}
+
+void Settings_SetMouseButtonBinds(bool on)
+{
+    g_mouseButtonBinds.store(on, std::memory_order_release);
+}
+
+bool Settings_GetMouseButtonBinds()
+{
+    return g_mouseButtonBinds.load(std::memory_order_acquire);
 }
 
 

@@ -474,7 +474,73 @@ static bool NeedMouseHookNow()
     // Mouse LL hook is expensive on some systems; enable only for mouse-to-stick path.
     return !g_engineUiInputPassThrough.load(std::memory_order_acquire) &&
            (Settings_GetMouseToStickEnabled() ||
-            Settings_GetBlockMouseInput());
+            Settings_GetBlockMouseInput() ||
+            Settings_GetMouseButtonBinds());
+}
+
+// Mouse buttons -> gamepad without Mouse to Stick. A bound button is withheld
+// from the foreground app so a game sees only the virtual controller and does
+// not keep switching between keyboard/mouse and controller prompts. The press
+// that was withheld also withholds its release, even if the binding or the
+// foreground window changes while the button is held.
+static bool IsOwnForegroundWindow();
+static std::atomic<std::uint32_t> g_mouseBindSuppressedMask{ 0 };
+
+static int MouseBindSlot(WPARAM message, const MSLLHOOKSTRUCT* m, uint16_t& hid, bool& isDown, bool& isButton)
+{
+    isButton = true;
+    switch (message)
+    {
+    case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: hid = kMouseBindHidLButton; isDown = true; return 0;
+    case WM_LBUTTONUP: hid = kMouseBindHidLButton; isDown = false; return 0;
+    case WM_RBUTTONDOWN: case WM_RBUTTONDBLCLK: hid = kMouseBindHidRButton; isDown = true; return 1;
+    case WM_RBUTTONUP: hid = kMouseBindHidRButton; isDown = false; return 1;
+    case WM_MBUTTONDOWN: case WM_MBUTTONDBLCLK: hid = kMouseBindHidMButton; isDown = true; return 2;
+    case WM_MBUTTONUP: hid = kMouseBindHidMButton; isDown = false; return 2;
+    case WM_XBUTTONDOWN: case WM_XBUTTONDBLCLK: case WM_XBUTTONUP:
+    {
+        isDown = message != WM_XBUTTONUP;
+        const WORD xb = HIWORD(m->mouseData);
+        if (xb == XBUTTON1) { hid = kMouseBindHidX1; return 3; }
+        if (xb == XBUTTON2) { hid = kMouseBindHidX2; return 4; }
+        return -1;
+    }
+    case WM_MOUSEWHEEL:
+    {
+        isButton = false; isDown = true;
+        const short d = GET_WHEEL_DELTA_WPARAM(m->mouseData);
+        if (d > 0) { hid = kMouseBindHidWheelUp; return 5; }
+        if (d < 0) { hid = kMouseBindHidWheelDown; return 6; }
+        return -1;
+    }
+    default:
+        return -1;
+    }
+}
+
+static bool ShouldWithholdBoundMouseEvent(WPARAM message, const MSLLHOOKSTRUCT* m)
+{
+    uint16_t hid = 0;
+    bool isDown = false;
+    bool isButton = true;
+    const int slot = MouseBindSlot(message, m, hid, isDown, isButton);
+    if (slot < 0) return false;
+    const std::uint32_t bit = 1u << slot;
+
+    if (isButton && !isDown)
+    {
+        // Release follows its press, whatever changed meanwhile.
+        const std::uint32_t before = g_mouseBindSuppressedMask.fetch_and(~bit, std::memory_order_acq_rel);
+        return (before & bit) != 0;
+    }
+
+    const bool withhold = Settings_GetMouseButtonBinds() &&
+        !IsOwnForegroundWindow() &&
+        !g_mouseBlockPauseByRShift.load(std::memory_order_relaxed) &&
+        Bindings_IsHidBound(hid);
+    if (withhold && isButton)
+        g_mouseBindSuppressedMask.fetch_or(bit, std::memory_order_acq_rel);
+    return withhold;
 }
 
 #if defined(HALLJOY_RUST_MAPPING)
@@ -1151,6 +1217,9 @@ static LRESULT CALLBACK MouseBlockHookProc(int nCode, WPARAM wParam, LPARAM lPar
 
         bool blockNow = IsMouseBlockingActiveNow();
         UpdateMouseCursorLockState(blockNow);
+
+        if ((m->flags & LLMHF_INJECTED) == 0 && ShouldWithholdBoundMouseEvent(wParam, m))
+            return 1;
 
         if ((m->flags & LLMHF_INJECTED) == 0 && blockNow)
         {

@@ -9675,6 +9675,7 @@ static constexpr int MOUSE_ID_BLOCK_MOUSE_INPUT = 7804;
 static constexpr int MOUSE_ID_AGGR_SLIDER = 7807;
 static constexpr int MOUSE_ID_MAX_OFFSET_SLIDER = 7808;
 static constexpr int MOUSE_ID_FOLLOW_SPEED_SLIDER = 7809;
+static constexpr int MOUSE_ID_BUTTON_BINDS = 7810;
 static constexpr UINT_PTR MOUSE_STATUS_TIMER_ID = 7805;
 static constexpr UINT_PTR MOUSE_VIS_TIMER_ID = 7806;
 static constexpr int MOUSE_VIS_FIXED_W = 420;
@@ -10082,6 +10083,15 @@ static void MouseCustom_RebuildLayout(HWND hWnd, MouseCustomState* st)
     int btnH = S(hWnd, 30);
     int btnW = std::min(S(hWnd, 220), w);
 
+    MouseCustom_AddItem(st, 7, MouseCustomKind::Label, RECT{ x, y, x + w, y + labelH }, L"Mouse buttons");
+    y += labelH + S(hWnd, 6);
+    MouseCustom_AddItem(st, 8, MouseCustomKind::Hint, RECT{ x, y, x + w, y + S(hWnd, 34) },
+        L"Bind mouse buttons in Remap. Bound buttons go only to the controller, so games see one device.");
+    y += S(hWnd, 34) + S(hWnd, 8);
+    MouseCustom_AddItem(st, MOUSE_ID_BUTTON_BINDS, MouseCustomKind::Button, RECT{ x, y, x + btnW, y + btnH },
+        Settings_GetMouseButtonBinds() ? L"Mouse buttons to controller: ON" : L"Mouse buttons to controller: OFF");
+    y += btnH + rowGap + S(hWnd, 6);
+
     MouseCustom_AddItem(st, 1, MouseCustomKind::Label, RECT{ x, y, x + w, y + labelH }, L"Mouse to stick");
     y += labelH + S(hWnd, 6);
     MouseCustom_AddItem(st, 2, MouseCustomKind::Hint, RECT{ x, y, x + w, y + S(hWnd, 34) },
@@ -10242,6 +10252,9 @@ static void MouseCustom_Activate(HWND hWnd, MouseCustomState* st, int id)
         break;
     case MOUSE_ID_BLOCK_MOUSE_INPUT:
         Settings_SetBlockMouseInput(!Settings_GetBlockMouseInput());
+        break;
+    case MOUSE_ID_BUTTON_BINDS:
+        Settings_SetMouseButtonBinds(!Settings_GetMouseButtonBinds());
         break;
     case MOUSE_ID_TARGET_COMBO:
         Settings_SetMouseToStickTarget(Settings_GetMouseToStickTarget() == 1 ? 0 : 1);

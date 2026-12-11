@@ -504,6 +504,7 @@ static bool SettingsIni_Load_Core(const wchar_t* path, bool loadWindow, bool loa
     float lkpSensDef = profileOnly ? 0.12f : Settings_GetLastKeyPrioritySensitivity();
     int blockDef = profileOnly ? 0 : (Settings_GetBlockBoundKeys() ? 1 : 0);
     int blockMouseDef = profileOnly ? 0 : (Settings_GetBlockMouseInput() ? 1 : 0);
+    int mouseButtonBindsDef = profileOnly ? 0 : (Settings_GetMouseButtonBinds() ? 1 : 0);
     int padsDef = profileOnly ? 1 : Settings_GetVirtualGamepadCount();
     int padsEnabledDef = profileOnly ? 1 : (Settings_GetVirtualGamepadsEnabled() ? 1 : 0);
     UINT sparkPollModeDef = profileOnly ? 0u : Settings_GetSparkPollMode();
@@ -557,6 +558,7 @@ static bool SettingsIni_Load_Core(const wchar_t* path, bool loadWindow, bool loa
         lkpSensDef, path);
     int blockBoundKeys = IniReadI32(L"Input", L"BlockBoundKeys", blockDef, path);
     int blockMouseInput = IniReadI32(L"Input", L"BlockMouseInput", blockMouseDef, path);
+    int mouseButtonBinds = IniReadI32(L"Input", L"MouseButtonBinds", mouseButtonBindsDef, path);
 
     int vpadCount = IniReadI32(L"Main", L"VirtualGamepads", padsDef, path);
     int vpadEnabled = IniReadI32(L"Main", L"VirtualGamepadsEnabled", padsEnabledDef, path);
@@ -696,6 +698,7 @@ static bool SettingsIni_Load_Core(const wchar_t* path, bool loadWindow, bool loa
     Settings_SetLastKeyPrioritySensitivity(lastKeyPrioritySensitivity);
     Settings_SetBlockBoundKeys(blockBoundKeys != 0);
     Settings_SetBlockMouseInput(blockMouseInput != 0);
+    Settings_SetMouseButtonBinds(mouseButtonBinds != 0);
     halljoy::perf::Mark("apply.input");
 
     Settings_SetVirtualGamepadCount(vpadCount);
@@ -859,6 +862,7 @@ static bool SettingsIni_Save_Internal(
     ok &= IniWriteFloat1000(L"Input", L"LastKeyPrioritySensitivity", Settings_GetLastKeyPrioritySensitivity(), tmpPath);
     ok &= IniWriteI32(L"Input", L"BlockBoundKeys", Settings_GetBlockBoundKeys() ? 1 : 0, tmpPath);
     ok &= IniWriteI32(L"Input", L"BlockMouseInput", Settings_GetBlockMouseInput() ? 1 : 0, tmpPath);
+    ok &= IniWriteI32(L"Input", L"MouseButtonBinds", Settings_GetMouseButtonBinds() ? 1 : 0, tmpPath);
 
     ok &= halljoy::ini::WriteBatch::Put(L"Main", L"PollingMs", nullptr, tmpPath) != FALSE;
     ok &= halljoy::ini::WriteBatch::Put(L"Main", L"UIRefreshMs", nullptr, tmpPath) != FALSE;
