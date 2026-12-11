@@ -69,6 +69,8 @@ static halljoy::tray::Window g_tray;
 #include "win_util.h"
 #include "app_paths.h"
 #include "ui_theme.h"
+#include "sidebar_nav.h"
+#include "tab_dark.h"
 #include "debug_log.h"
 #include "mouse_ipc.h"
 #include "overlay_server.h"
@@ -159,6 +161,7 @@ static bool g_windowPlacementReady = false, g_windowMoving = false, g_windowAppl
 static bool g_windowPlacementDirty = false;
 
 static HWND g_hPageMain = nullptr;
+static HWND g_hSidebar = nullptr; // Pulse navigation
 static HWND g_hMainWnd = nullptr;
 static halljoy::block_keys::KeyboardHookThread g_keyboardHookThread;
 static HHOOK g_hMouseHook = nullptr;
@@ -1299,7 +1302,9 @@ static void ResizeChildren(HWND hwnd)
     int w = rc.right - rc.left;
     int h = rc.bottom - rc.top;
 
-    SetWindowPos(g_hPageMain, nullptr, 0, 0, w, h, SWP_NOZORDER);
+    const int sidebar = g_hSidebar ? std::min(pulse::sidebar::Width(hwnd), std::max(0, w / 3)) : 0;
+    if (g_hSidebar) SetWindowPos(g_hSidebar, nullptr, 0, 0, sidebar, h, SWP_NOZORDER);
+    SetWindowPos(g_hPageMain, nullptr, sidebar, 0, w - sidebar, h, SWP_NOZORDER);
 }
 
 struct AppBackendStartupProgress
@@ -2045,6 +2050,12 @@ static LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM l
             return -1; // abort window creation
         }
 
+        g_hSidebar = pulse::sidebar::Create(hwnd, hInst);
+        if (g_hSidebar)
+        {
+            TabDark::SidebarMode = true;
+            KeyboardPageMain_SetNavChanged([] { if (g_hSidebar) InvalidateRect(g_hSidebar, nullptr, FALSE); });
+        }
         ResizeChildren(hwnd);
         ShowWindow(g_hPageMain, SW_SHOW);
 

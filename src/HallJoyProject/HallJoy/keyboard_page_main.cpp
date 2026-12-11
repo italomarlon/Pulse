@@ -1920,10 +1920,13 @@ static void ApplySubPageVisibility(int idx)
 
 // Logical switch happens at once (selection, live-refresh gating); the
 // visible change is animated by tab_transition when `animate` is set.
+static void (*g_navChanged)() = nullptr;
+
 static void ShowSubPage(int idx, bool animate = false)
 {
     const int shown = g_activeSubTab;
     g_activeSubTab = idx;
+    if (g_navChanged) g_navChanged();
 
     // NEW: clear selection when leaving Configuration tab
     if (idx != 1 && g_selectedHid != 0)
@@ -1938,6 +1941,43 @@ static void ShowSubPage(int idx, bool animate = false)
     if (!halljoy::tab_transition::SwitchTo(shown, idx))
         ApplySubPageVisibility(idx);
     if (g_hSubTab) InvalidateRect(g_hSubTab, nullptr, FALSE);
+}
+
+int KeyboardPageMain_NavCount()
+{
+    return g_hSubTab ? TabCtrl_GetItemCount(g_hSubTab) : 0;
+}
+
+bool KeyboardPageMain_NavLabel(int index, wchar_t* text, int capacity)
+{
+    if (!g_hSubTab || !text || capacity <= 0) return false;
+    text[0] = L'\0';
+    TCITEMW item{};
+    item.mask = TCIF_TEXT;
+    item.pszText = text;
+    item.cchTextMax = capacity;
+    return TabCtrl_GetItem(g_hSubTab, index, &item) != FALSE;
+}
+
+int KeyboardPageMain_NavSelected()
+{
+    return g_hSubTab ? TabCtrl_GetCurSel(g_hSubTab) : -1;
+}
+
+void KeyboardPageMain_NavSelect(int index)
+{
+    if (!g_hSubTab || index < 0 || index >= TabCtrl_GetItemCount(g_hSubTab)) return;
+    if (TabCtrl_GetCurSel(g_hSubTab) == index) return;
+    TabCtrl_SetCurSel(g_hSubTab, index);
+    ShowSubPage(index, true);
+    if (g_activeSubTab == 2 && g_hPageTester)
+        InvalidateRect(g_hPageTester, nullptr, FALSE);
+    InvalidateRect(g_hSubTab, nullptr, FALSE);
+}
+
+void KeyboardPageMain_SetNavChanged(void (*callback)())
+{
+    g_navChanged = callback;
 }
 
 static void ResizeSubUi(HWND hWnd, bool tabSetChanged)
@@ -1994,6 +2034,7 @@ static void ResizeSubUi(HWND hWnd, bool tabSetChanged)
         ProfileSelector_Place(g_hProfileSelector, g_hSubTab, tabSetChanged);
     }
     halljoy::tab_transition::OnLayout();
+    if (g_navChanged) g_navChanged();
 }
 
 #ifndef HALLJOY_DISABLE_MIDI

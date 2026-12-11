@@ -9,6 +9,7 @@
 #include <windowsx.h>
 #include <algorithm>
 #include <array>
+#include <iterator>
 
 #include "ui_theme.h"
 #include "ui_paint_audit.h"
@@ -26,6 +27,10 @@
 
 namespace TabDark
 {
+    // Pulse: with the sidebar active the tab row only shows the current page
+    // title and ignores clicks; pages are switched from the sidebar.
+    inline bool SidebarMode = false;
+
 #if defined(HALLJOY_RUST_MAPPING)
     // The native control still stores labels and selection. Its multiline
     // style omits the native scrolling arrows.
@@ -176,6 +181,31 @@ namespace TabDark
         int curSel = TabCtrl_GetCurSel(hTab);
         int count = TabCtrl_GetItemCount(hTab);
 
+        if (SidebarMode)
+        {
+            // Pulse: only the current page title; the sidebar switches pages.
+            RECT first{};
+            if (count > 0 && TabCtrl_GetItemRect(hTab, 0, &first))
+            {
+                wchar_t text[128]{};
+                TCITEMW it{};
+                it.mask = TCIF_TEXT;
+                it.pszText = text;
+                it.cchTextMax = (int)(sizeof(text) / sizeof(text[0]));
+                TabCtrl_GetItem(hTab, curSel < 0 ? 0 : curSel, &it);
+                RECT title{ first.left, first.top, first.left + MulDiv(200, GetDeviceCaps(hdc, LOGPIXELSX), 96), first.bottom };
+                SetTextColor(hdc, UiTheme::Color_Text());
+                DrawTextW(hdc, text, -1, &title, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS);
+            }
+            HGDIOBJ oldPen = SelectObject(hdc, PenBorder());
+            HGDIOBJ oldBrush = SelectObject(hdc, GetStockObject(HOLLOW_BRUSH));
+            Rectangle(hdc, rcPage.left, rcPage.top, rcPage.right, rcPage.bottom);
+            SelectObject(hdc, oldBrush);
+            SelectObject(hdc, oldPen);
+            SelectObject(hdc, oldFont);
+            return;
+        }
+
         // Highlight position: the camera while a transition runs, else the selection.
         float pos = IndicatorSource ? IndicatorSource() : -1.f;
         if (pos < 0.f) pos = (float)(curSel < 0 ? 0 : curSel);
@@ -311,7 +341,19 @@ namespace TabDark
             item.cchTextMax = static_cast<int>(_countof(items[i].title));
             TabCtrl_GetItem(tab, i, &item);
         }
-        halljoy_tab_strip_draw_v1(buffer, &frame, items, count);
+        int drawCount = count;
+        if (SidebarMode && count > 0)
+        {
+            const int selected = frame.selected < 0 ? 0 : (frame.selected < count ? frame.selected : count - 1);
+            RECT first = items[0].bounds;
+            if (selected != 0)
+                std::copy(std::begin(items[selected].title), std::end(items[selected].title), std::begin(items[0].title));
+            items[0].bounds = RECT{first.left, first.top, first.left + WinUtil_ScalePx(tab, 200), first.bottom};
+            frame.selected = -1;
+            frame.camera = -1.f;
+            drawCount = 1;
+        }
+        halljoy_tab_strip_draw_v1(buffer, &frame, items, drawCount);
         // The tab painter owns the border but not the page interior. The
         // reusable buffer can contain a previous page, so exclude it from the copy.
         if (frame.page.right - frame.page.left > 2 && frame.page.bottom - frame.page.top > 2)
@@ -395,6 +437,7 @@ namespace TabDark
         case WM_LBUTTONDOWN:
         case WM_LBUTTONDBLCLK:
         {
+            if (SidebarMode) return 0;
             layout->Update(hWnd);
             const int index = layout->Hit({GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)});
             if (index >= 0)
@@ -456,6 +499,7 @@ namespace TabDark
         case WM_KEYDOWN:
         case WM_KEYUP:
         {
+            if (SidebarMode && (msg == WM_LBUTTONDOWN || msg == WM_LBUTTONUP)) return 0;
             int oldSel = TabCtrl_GetCurSel(hWnd);
             LRESULT r = DefSubclassProc(hWnd, msg, wParam, lParam);
             PostSelChangedIfNeeded(hWnd, oldSel);

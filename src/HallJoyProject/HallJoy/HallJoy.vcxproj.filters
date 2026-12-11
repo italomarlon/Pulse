@@ -706,6 +706,9 @@
     <ClInclude Include="settings_ini.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="sidebar_nav.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="tab_dark.h">
       <Filter>Header Files</Filter>
     </ClInclude>

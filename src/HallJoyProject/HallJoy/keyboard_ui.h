@@ -8,6 +8,14 @@ static constexpr UINT WM_APP_PROFILE_RUNTIME_APPLIED = WM_APP + 483;
 #include <cstdint>
 
 HWND KeyboardUI_CreatePage(HWND hParent, HINSTANCE hInst);
+
+// Pulse sidebar navigation over the existing page switcher (UI thread only).
+int KeyboardPageMain_NavCount();
+bool KeyboardPageMain_NavLabel(int index, wchar_t* text, int capacity);
+int KeyboardPageMain_NavSelected();
+void KeyboardPageMain_NavSelect(int index);
+// Called after the shown page or the page list changes.
+void KeyboardPageMain_SetNavChanged(void (*callback)());
 void KeyboardUI_OnTimerTick(HWND hPage);
 bool KeyboardUI_TestNativeSupportNotices() noexcept;
 void KeyboardUI_OnEngineStateChanged();
